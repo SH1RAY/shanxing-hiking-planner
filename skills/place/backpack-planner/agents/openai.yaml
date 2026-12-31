@@ -1,0 +1,4 @@
+interface:
+  display_name: "山行 · 地点查装备"
+  short_description: "输入一个徒步地点就出装备清单，按路线与过夜方式增减，也能核算背重"
+  default_prompt: "请用 $backpack-planner 进入地点查装备模式。我只发地点时，直接给我一份能勾选的徒步装备清单。"
