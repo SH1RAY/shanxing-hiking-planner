@@ -1,4 +1,0 @@
-interface:
-  display_name: "山行 · 重装徒步规划师"
-  short_description: "分日安排重装徒步，核算沿途负重、补给、过夜营地和撤退时间"
-  default_prompt: "请用 $backpack-planner 帮我规划一次多日重装徒步，先理清路线、营地和补给，再计算每天最重的时候和需要调整的地方。"
