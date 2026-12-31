@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>上海往返雨崩 · 山行</title><style>*{box-sizing:border-box}
+:root{--deep:#113f3b;--ink:#203934;--mid:#236959;--line:#cfddd6;--quiet:#526964;--mist:#eaf3ee;--cream:#fffefa;scroll-padding-top:78px}
+body{margin:0;background:#e2ebe6;color:var(--ink);font:15px/1.65 "Microsoft YaHei","PingFang SC",system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+h1,h2,h3,p,dd,dl{margin:0}
+p,td,th,.simmsg{white-space:pre-line}
+h1,h2,h3{color:var(--deep);line-height:1.38}
+a{color:#116458;text-underline-offset:3px;text-decoration-color:#7eafa1}
+a:hover{color:#8a3919}
+button,input{font:inherit}
+button{border:none;border-radius:5px;background:var(--deep);color:white;font-size:14px;cursor:pointer;padding:.45em .8em}
+input[type=checkbox]{accent-color:var(--mid);cursor:pointer;width:17px;height:17px;flex:none;margin:0;vertical-align:middle}
+:focus-visible{outline:3px solid #ce853c;outline-offset:2px}
+nav{position:sticky;top:0;z-index:5;background:#0d3735}
+nav>div{display:flex;align-items:center;gap:19px;margin:auto;max-width:1010px;padding:8px 16px;white-space:nowrap}
+.anchors{display:flex;align-items:center;gap:20px;flex:1;overflow-x:auto;scrollbar-width:thin;padding:4px}
+nav b{color:#ffd495}nav a{font-size:14px;color:#fff;text-decoration:none}nav a:hover,nav a:focus{color:#ffd495}nav button{background:#f7ce8f;color:var(--deep);font-size:13px}
+main{width:min(96%,960px);margin:20px auto 50px}
+.sheet,footer{background:var(--cream);padding:28px 45px 32px;margin-bottom:17px;box-shadow:0 5px 18px #22423810}
+header,footer,.gear-tools{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap}
+header{padding-bottom:10px;margin-bottom:17px;border-bottom:1px solid #aac4bc;color:var(--mid);font-size:13px}
+header span,.hint,footer{font-size:13px;color:var(--quiet)}
+.hero{background:var(--deep);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);color:#fff;border-radius:6px;overflow:hidden}
+.hero-text{padding:24px 0 26px 24px;align-self:center}
+.hero-text>div{color:#ffda95;font-size:13px;font-weight:600;letter-spacing:2px}
+.hero h1{font-size:clamp(30px,3.3vw,39px);color:white;margin:5px 0 7px;letter-spacing:.04em}
+.hero p{font-size:14px;color:#f1f7ef}
+.hero svg{width:100%;align-self:end}
+.decision,.warn-block,.note-block,.cases-block{padding:14px 16px;border-left:4px solid var(--mid);background:var(--mist)}
+.decision,.warn-block{color:#68331f;background:#fff0de;border-color:#c16339}
+.decision h2,.warn-block h3{color:#8d3517;font-size:17px;margin-bottom:4px}
+.decision,.stats{margin-top:14px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(148px,100%),1fr));background:var(--mist);gap:1px}
+.stats>div{padding:12px 5px;text-align:center;display:flex;flex-direction:column-reverse;justify-content:space-between}
+.stats dt{font-size:12px;color:var(--quiet)}
+.stats dd{font-size:23px;font-weight:bold;color:var(--deep);line-height:1.38}
+.section-name{font-size:24px;margin:0 0 14px}
+#s1 .section-name{margin-top:22px}
+.section-name>span{color:var(--mid);font:bold 14px Arial;margin-right:12px;letter-spacing:1.2px}
+.block+.block{margin-top:14px}
+.block h3{font-size:17px;margin:0 0 7px}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.47}
+td,th{padding:8px 9px;text-align:left;border-bottom:1px solid var(--line)}
+th{font-size:13px;font-weight:500;background:#1b4d46;color:white}
+tr:nth-child(even) td{background:#f1f6f2}
+.data td:first-child{color:#174b40;font-weight:600}
+.gear td,.gear th{padding:5px 6px;font-size:13px}
+.gear td:first-child{width:30px}
+.gear td:nth-child(2){width:17%;font-weight:600}
+.gear td:nth-child(3){width:39%}
+.gear td:nth-child(4){width:8%}
+.gear td:nth-child(6),.gear th:nth-child(6),
+.gear td:nth-child(7),.gear th:nth-child(7){text-align:right}
+.gear td:nth-child(7){width:12%}
+.gear label,.checks-block label{cursor:pointer}
+.gear tr:has(:checked) td,.checks-block label:has(:checked){background:#d1e9db}
+.gear-tools{margin-top:14px;color:white;background:var(--deep);padding:12px 15px;font-size:14px}
+.gear-tools button{background:var(--cream);color:var(--deep);font-size:13px}
+.checks-block,.entry{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 13px}
+.checks-block h3{grid-column:1/-1}
+.checks-block label{display:flex;align-items:flex-start;gap:9px;background:#f0f5ee;padding:10px 12px;font-size:14px}
+.checks-block input{margin-top:3px}
+.entry label{display:flex;align-items:baseline;gap:9px;padding:7px 0}
+.entry span{max-width:56%;flex-shrink:0}
+.entry input{width:100%;min-width:40px;padding:4px 0;border:none;border-bottom:1px solid #739987;background:transparent}
+.hint{margin-top:12px}
+.links-block{font-size:13px;color:var(--quiet)}
+.links-block span{display:inline-block;max-width:100%;margin:0 1.1em .25em 0}
+.cases-block button{background:white;color:var(--deep);border:1px solid var(--mid);margin-right:6px;margin-bottom:9px}
+.cases-block button[aria-pressed=true]{background:var(--deep);color:white}
+.simmsg strong{display:block;color:var(--deep)}
+@media screen{
+.cases-block.active .simmsg:not(.selected),.cases-block.active .simmsg strong{display:none}
+}
+@media screen and (max-width:760px){
+main{width:100%;margin:0 auto}
+nav>div{padding:6px 10px;gap:10px;flex-wrap:wrap}
+nav button{margin-left:auto}
+.anchors{order:3;flex:1 0 100%;gap:16px;padding:2px;scrollbar-width:none}
+.anchors::-webkit-scrollbar{display:none}
+.anchors a{font-size:13px;line-height:24px}
+:root{scroll-padding-top:90px}
+.sheet,footer{margin-bottom:9px;padding:20px 16px}
+header{font-size:12px;margin-bottom:14px}
+header span{font-size:11px}
+.hero{display:block}
+.hero-text{padding:16px 16px 4px}
+.hero svg{width:75%;max-height:113px;margin-left:auto;display:block}
+.hero h1{font-size:27px}
+.hero p{font-size:13px}
+.decision,.warn-block,.note-block,.cases-block{padding:12px}
+.section-name{font-size:21px}
+.block h3{font-size:16px}
+.stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+.stats dd{font-size:21px}
+.checks-block,.entry{grid-template-columns:1fr}
+td,th{font-size:13px;padding:7px 6px}
+.wide,.gear,.wide tbody,.gear tbody{display:block;width:100%}
+.wide thead,.gear thead{display:none}
+.gear tr,.wide tr{border-bottom:1px solid #c1d8ce;padding:10px 8px;display:grid;gap:4px 10px}
+.gear td,.wide td{width:auto!important;padding:0;font-size:13px;background:none!important;border:none}
+.gear tr:nth-child(even),.wide tr:nth-child(even){background:#f0f5f2}
+.gear tr{grid-template-columns:20px 1fr auto auto;align-items:center}
+.gear tr:has(:checked){background:#d1e9db}
+.gear td:nth-child(2){font-size:15px}
+.gear td:nth-child(3){grid-column:2/-1;grid-row:2}
+.gear td:nth-child(4){grid-column:2;grid-row:3;color:var(--quiet)}
+.gear td:nth-child(5){grid-column:3/-1;grid-row:3;text-align:right;color:var(--quiet)}
+.gear td:nth-child(6){grid-column:3;grid-row:1}
+.gear td:nth-child(7){grid-column:4;grid-row:1}
+.gear input{width:19px;height:19px}
+.wide td{display:grid;grid-template-columns:31% minmax(0,1fr);gap:12px}
+.wide td:before{content:attr(data-label);color:var(--quiet);font-size:12px;font-weight:500}
+}
+@page{size:A4;margin:12mm 13mm 13mm}
+@media print{
+body{background:white;font-size:10.2pt;line-height:1.53;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.screen{display:none!important}
+main{width:auto;margin:0}
+.sheet{box-shadow:none;margin:0;padding:0;background:white}
+.sheet+.sheet{break-before:page}
+.hero,.stats,.decision,.checks-block label,.entry label,tr,.simmsg,.gear-tools{break-inside:avoid}
+.hero-text{padding:19px 0 19px 19px}
+.hero h1{font-size:32px}
+.hero p{font-size:13px}
+.decision,.warn-block,.note-block,.cases-block{padding:9px 13px}
+header{margin-bottom:13px;padding-bottom:7px;font-size:12px}
+h1,h2,h3,header{break-after:avoid}
+.section-name{font-size:22px;margin-bottom:11px}
+.stats>div{padding:9px 5px}
+.stats dd{font-size:21px}
+.block+.block{margin-top:11px}
+.block h3{font-size:15px}
+td,th,.checks-block label{font-size:12.5px;padding:6px}
+.gear td,.gear th{font-size:12px;padding:4px;line-height:1.3}
+input[type=checkbox]{width:14px;height:14px}
+.simmsg strong{display:inline;margin-right:1em}.simmsg+.simmsg{margin-top:3px}.cases-block,.note-block,.warn-block{break-inside:avoid}.cases-block p{font-size:12.5px}.data td,.data th{padding:4px 6px;line-height:1.37}.checks-block{gap:5px 10px}
+.entry input{font-size:12px}
+thead{display:table-header-group}tr:nth-last-child(2){break-after:avoid}
+}
+
+
+
+
+</style></head>
+<body data-plan="7c200cdab54f9bf5744330822025e41648d4dee48f51e506f85e03e2bdf0db23"><nav class="screen" aria-label="行程目录"><div><b>山行</b>
+<div class="anchors"><a href="#s1">总览</a><a href="#s2">去程</a><a href="#s3">返程</a><a href="#s4">D5</a><a href="#s5">天气</a><a href="#s6">穿戴</a><a href="#s7">装备</a><a href="#s8">预算</a><a href="#s9">求助</a></div><button data-action="print">打印 / 保存 PDF</button></div></nav>
+<main><article class="sheet" id="s1" data-group="main">
+<header><b>山行　/　总览</b><span>V5.0 · 2026-12-31</span></header>
+<div class="hero"><div class="hero-text"><div>山行　/　徒步计划</div>
+<h1>上海往返雨崩</h1><p>2027-01-04 至 2027-01-10　公共交通与景区接驳　村内客栈</p></div><svg viewBox="0 0 410 174" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
+<circle cx="309" cy="68" r="44" fill="#f3c983"/><path fill="#387168" d="M0 148L59 112 80 117 145 77 182 106 215 79 279 125 364 68 414 96V181H0Z"/>
+<path fill="#97bba9" d="M35 162L117 127 168 84 181 94 239 24 254 44 268 58 283 83 292 79 342 127 410 103V175H32Z"/>
+<path fill="#fcf7e6" d="M108 134L168 84 181 94 239 24 256 45 268 58 284 85 255 64 249 76 240 51 208 103 216 77 195 104 182 101 170 108 166 100Z"/>
+<path fill="#276057" d="M120 174L194 117 220 82 211 121 239 65 263 109 294 81 315 100 334 88 358 110 409 84V174Z"/>
+<path fill="#123e3a" d="M0 152L111 138 173 146 214 136 246 147 316 120 338 123 407 92 410 180H0Z"/>
+<path fill="none" stroke="#efd09c" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="2 5" d="M113 172Q218 158 218 141T266 124Q294 120 286 110T304 102L343 111"/><circle cx="343" cy="111" r="4" fill="#f8d494"/></svg>
+</div>
+<div class="decision"><h2>历史复测 · 原计划暂缓</h2><p>1 月 7 日与 9 日西当温泉两端的客运和景交未确认。1 月 8 日高处有雪，暂缓神瀑线。下面的时间仅比较步道完全干燥且获准通行时的表现。</p></div><dl class="stats"><div><dt>行程</dt><dd>7 天</dd></div><div><dt>徒步段</dt><dd>1 天</dd></div><div><dt>徒步峰值</dt><dd>8.268 kg</dd></div><div><dt>费用估算</dt><dd>¥5,719</dd></div></dl>
+<h2 class="section-name"><span>01</span>行程总览</h2>
+<div class="block text-block"><p>模拟资料 · 装备 55 条，履历 3 条。本次仅作对比，不能用作当日放行依据。未代订、联络或投保。</p></div><div class="block warn-block"><h3>优先核对</h3><p>天气路况要求停行　通行许可待核　往返衔接待核　住宿补给待核　队伍状态待核</p></div><div class="block text-block"><h3>采用的条件</h3><p>沿用 V4 的同一份历史天气和班次资料。始终点为虹桥 2 号航站楼站，村内连住两晚。所有重量、体能和个人预算均为模拟。</p></div><div class="block table-block"><h3>每天去哪里</h3><table class="data"><thead><tr><th scope="col">日期</th><th scope="col">路段或活动</th><th scope="col">过夜或返程</th></tr></thead><tbody><tr><td data-label="日期"><span>D1 · 01-04</span></td><td data-label="路段或活动"><span>上海 → 丽江</span></td><td data-label="过夜或返程"><span>丽江站附近 · 丽庭大酒店候选</span></td></tr><tr><td data-label="日期"><span>D2 · 01-05</span></td><td data-label="路段或活动"><span>丽江适应海拔</span></td><td data-label="过夜或返程"><span>原酒店续住</span></td></tr><tr><td data-label="日期"><span>D3 · 01-06</span></td><td data-label="路段或活动"><span>丽江 → 香格里拉</span></td><td data-label="过夜或返程"><span>客运站附近 · 格林豪泰候选</span></td></tr><tr><td data-label="日期"><span>D4 · 01-07</span></td><td data-label="路段或活动"><span>香格里拉 → 西当温泉 → 下村</span></td><td data-label="过夜或返程"><span>日月星客栈候选</span></td></tr><tr><td data-label="日期"><span>D5 · 01-08</span></td><td data-label="路段或活动"><span>下雨崩 ⇄ 神瀑允许观景处</span></td><td data-label="过夜或返程"><span>下雨崩原客栈</span></td></tr><tr><td data-label="日期"><span>D6 · 01-09</span></td><td data-label="路段或活动"><span>下村 → 西当温泉 → 香格里拉</span></td><td data-label="过夜或返程"><span>香格里拉站旁 · 麗枫候选</span></td></tr><tr><td data-label="日期"><span>D7 · 01-10</span></td><td data-label="路段或活动"><span>香格里拉 → 丽江 → 浦东 → 虹桥</span></td><td data-label="过夜或返程"><span>回到上海</span></td></tr></tbody></table></div><div class="block checks-block"><h3>出发前确认</h3><label><input type="checkbox" data-gate><span>实名预约，确认入园与多日停留条件。</span></label><label><input type="checkbox" data-gate><span>查双向车位、实际停车点、首末班、停运退改。</span></label><label><input type="checkbox" data-gate><span>核实供暖寄存与食水。安排向导或同伴，确认留守人和保险。</span></label><label><input type="checkbox" data-gate><span>临行核实官方公告、天气、路面和本人状态。</span></label></div></article><article class="sheet" id="s2" data-group="main">
+<header><b>山行　/　去程</b><span>V5.0 · 2026-12-31</span></header>
+
+<h2 class="section-name"><span>02</span>出发与抵达</h2>
+<div class="block text-block"><h3>D1　2027-01-04　上海 → 丽江</h3><p>05:25 到虹桥 2 号航站楼站，05:45 市域机场线，约 06:25 到浦东机场。预留托运和安检。候选 9C6733，09:30 至 13:45。机场快线先询高铁站点，无则经古城南门按站牌转 18 或 105 路到丽江站。目标 17:30 入住。</p></div><div class="block note-block"><p>食宿　丽江站附近 · 丽庭大酒店候选。过检后装水，机场午餐，抵达后晚餐。
+退出　赶不上首班车则提前住机场或改签。</p></div><div class="block links-block"><span><a href="https://www.shanghai.gov.cn/nw17239/20260401/5131b375c3d44c22a2222266ede0a326.html" rel="noopener noreferrer" target="_blank">上海机场线</a></span><span><a href="https://flights.ch.com/flight-date/SHA-LJG/" rel="noopener noreferrer" target="_blank">航班</a></span><span><a href="https://m.ctrip.com/html5/hotel/hoteldetail/1880835.html" rel="noopener noreferrer" target="_blank">住宿</a></span><span><a href="https://www.sohu.com/a/818162298_121117449" rel="noopener noreferrer" target="_blank">机场快线</a></span></div><div class="block text-block"><h3>D2　2027-01-05　丽江适应海拔</h3><p>10:00 后视情况坐公交至古城南门，在忠义市场附近短走 30 至 60 分钟，其余时间休息、试装和晾晒。</p></div><div class="block note-block"><p>食宿　原酒店续住。市区三餐，买耐放路餐和应急粮。
+退出　不适就取消外出，必要时就医。</p></div><div class="block links-block"><span><a href="https://travelnews.qunar.com/qa_strategy/lijiang-attractions-public-transport-flight-booking-guide" rel="noopener noreferrer" target="_blank">公交参考</a></span></div><div class="block text-block"><h3>D3　2027-01-06　丽江 → 香格里拉</h3><p>06:35 入站。D3429 07:30 至 08:54。询问 13 或 1 路至市客运中心。10:00 在汽车站核对迪庆交运双向车票和停车点，午后休息。</p></div><div class="block note-block"><p>食宿　客运站附近 · 格林豪泰候选。提前买早餐，在城内吃午晚餐，补齐进村午餐。
+退出　返程不明则取消进村。</p></div><div class="block links-block"><span><a href="https://train.qunar.com/train/tickets/lijiang-to-xianggelila/2027-01-06" rel="noopener noreferrer" target="_blank">动车</a></span><span><a href="https://mobile.12306.cn/weixin/wxcore/init" rel="noopener noreferrer" target="_blank">12306</a></span><span><a href="https://www.maigoo.com/goomai/735488.html" rel="noopener noreferrer" target="_blank">公交</a></span><span><a href="https://hotels.ctrip.com/hotels/6728164.html" rel="noopener noreferrer" target="_blank">住宿</a></span></div><div class="block text-block"><h3>D4　2027-01-07　香格里拉 → 西当温泉 → 下村</h3><p>目标 08:15 到汽车站。09:00 发、14:00 到西当温泉仅有旅客案例，冬季待核。抵达不晚于 14:30 且距景交末班至少一小时。凭实名预约核验身份，另买到下村的景交票，留候车及 45–60 分钟车程，目标 16:30 入住。</p></div><div class="block note-block"><p>食宿　日月星客栈候选。带路餐，向客栈落实晚饭、饮水、供暖及寄存。
+退出　仅当早班经德钦全段核实且赶得上景交时分段走，否则留香格里拉。</p></div><div class="block links-block"><span><a href="https://trailheadchina.com/hikes/yubeng-village-trek/" rel="noopener noreferrer" target="_blank">旅客案例</a></span><span><a href="https://www.yndaily.com/html/2026/yunxinwen_1030/145995.html" rel="noopener noreferrer" target="_blank">城际客运</a></span><span><a href="https://www.thepaper.cn/newsDetail_forward_34124897" rel="noopener noreferrer" target="_blank">景交</a></span><span><a href="https://hotels.ctrip.com/hotels/123447074.html" rel="noopener noreferrer" target="_blank">住宿</a></span></div><div class="block links-block"><h3>交通依据</h3><span><a href="https://www.ch.com/News/5731a668a0ad420495148307ed9049e2.html" rel="noopener noreferrer" target="_blank">电池要求</a></span><span><a href="https://help.ch.com/List/4cfd1a8a9ebe45b1b2ddf33788f0e5f5.html" rel="noopener noreferrer" target="_blank">行李规则</a></span><span><a href="https://www.thepaper.cn/newsDetail_forward_34124897" rel="noopener noreferrer" target="_blank">接驳运营采访</a></span></div><div class="block links-block"><h3>许可依据</h3><span><a href="https://www.thepaper.cn/newsDetail_forward_34784666" rel="noopener noreferrer" target="_blank">实名预约公告</a></span><span><a href="https://www.thepaper.cn/newsDetail_forward_33085173" rel="noopener noreferrer" target="_blank">禁入通告</a></span></div></article><article class="sheet" id="s3" data-group="main">
+<header><b>山行　/　返程</b><span>V5.0 · 2026-12-31</span></header>
+
+<h2 class="section-name"><span>03</span>在地活动与返程</h2>
+<div class="block text-block"><h3>D5　2027-01-08　下雨崩 ⇄ 神瀑允许观景处</h3><p>标识步道经林地、草坪和石板路，止于当日允许边界。资料约 12 公里，预算取 13 公里，下降按回程估。不得接近冰挂或瀑布下方。冰湖、神湖、尼色湖等禁入。</p></div><div class="block note-block"><p>食宿　下雨崩原客栈。早晚餐在店，带两升水和免煮午餐与备用粮。
+退出　遇冰雪、预警、未知路况或不适即取消，留在客栈，18:00 前复核出村车。</p></div><div class="block links-block"><span><a href="https://www.thepaper.cn/newsDetail_forward_32754016" rel="noopener noreferrer" target="_blank">路线边界</a></span></div><div class="block text-block"><h3>D6　2027-01-09　下村 → 西当温泉 → 香格里拉</h3><p>07:00 早餐取行李，目标 08:00 到站，最迟 08:30 已发车，09:30 抵停车场，优先直达。分段算例为 10:15 到 12:15 西当温泉往德钦，13:30 到 17:30 德钦往香格里拉。均为倒推询票目标，未核售票。</p></div><div class="block note-block"><p>食宿　香格里拉站旁 · 麗枫候选。带午餐和应急粮，晚餐在城里。
+退出　停运则就近安全加住，通知留守人并改签。不要走峡谷追车。</p></div><div class="block links-block"><span><a href="https://www.reddit.com/r/chinatravel/comments/1wpx2a8/yubeng_road_update_25_september_xidangyubeng_road/" rel="noopener noreferrer" target="_blank">乘客案例</a></span><span><a href="https://hotels.ctrip.com/hotels/125606449.html" rel="noopener noreferrer" target="_blank">住宿</a></span></div><div class="block text-block"><h3>D7　2027-01-10　香格里拉 → 丽江 → 浦东 → 虹桥</h3><p>06:30 到站。D3416 07:22 至 08:32。丽江站乘公交到古城南门换机场大巴，约 12:00 到机场。9C6734 14:30 至 17:45。取包后乘市域机场线，预计 19:30 回虹桥。</p></div><div class="block note-block"><p>食宿　回到上海。打包早餐，机场午餐，抵沪后晚餐。
+退出　若换 D640 晚车须先改签航班。晚抵防错过 22:15 机场线末班。</p></div><div class="block links-block"><span><a href="https://train.qunar.com/train/tickets/xianggelila-to-lijiang/2027-01-10" rel="noopener noreferrer" target="_blank">动车</a></span><span><a href="https://flights.ch.com/flight-date/LJG-SHA/" rel="noopener noreferrer" target="_blank">航班</a></span><span><a href="https://www.lijiang.cn/news/other/article/143597.html" rel="noopener noreferrer" target="_blank">机场巴士</a></span><span><a href="https://www.shanghai.gov.cn/nw17239/20260401/5131b375c3d44c22a2222266ede0a326.html" rel="noopener noreferrer" target="_blank">末班车</a></span></div><div class="block links-block"><h3>住宿依据</h3><span><a href="https://hotels.ctrip.com/hotels/2230101.html" rel="noopener noreferrer" target="_blank">下村备选客栈</a></span></div></article><article class="sheet" id="s4" data-group="main">
+<header><b>山行　/　D5</b><span>V5.0 · 2026-12-31</span></header>
+
+<h2 class="section-name"><span>04</span>D5　下雨崩 ⇄ 神瀑允许观景处</h2>
+<div class="block warn-block"><h3>若当天条件不满足</h3><p>遇冰雪、预警、未知路况或不适即取消，留在客栈，18:00 前复核出村车。</p></div><div class="block table-block"><h3>徒步段预算</h3><table class="data wide"><thead><tr><th scope="col">里程km</th><th scope="col">升m</th><th scope="col">降m</th><th scope="col">最高m</th><th scope="col">路面</th><th scope="col">计划峰值</th></tr></thead><tbody><tr><td data-label="里程km"><span>13</span></td><td data-label="升m"><span>700</span></td><td data-label="降m"><span>700</span></td><td data-label="最高m"><span>3800</span></td><td data-label="路面"><span>石阶栈道</span></td><td data-label="计划峰值"><span>8.268 kg</span></td></tr></tbody></table></div><div class="block note-block"><h3>时间试算</h3><p>起步 09:10，预计抵达 15:40，时限 17:00。最晚起步 09:30。净走 330 分钟，停留 60 分钟，另留机动 60 分钟，还余 20 分钟。</p></div><div class="block text-block"><h3>何时折返</h3><p>最迟 12:50。从 17:00 扣除保守回程 165 分钟、途中停留 25 分钟和机动 60 分钟。 若实际返回预计需 195 分钟，应提前至 12:20 折返，已到时限即便未到观景点也要回头。</p></div><div class="block text-block"><h3>沿路检查点</h3><p>07:30 早餐，检查公告、全员状态和装备。09:10 报平安出发。10:10 复核最慢成员。去程净走 180 分钟，休息 35 分钟，计划 12:45 回转。返程净走 150 分钟，停留 25 分钟。抵达即报平安。</p></div><div class="block table-block"><h3>参照与排除的记录</h3><table class="data wide"><thead><tr><th scope="col">履历</th><th scope="col">km</th><th scope="col">升m</th><th scope="col">降m</th><th scope="col">kg</th><th scope="col">净走分</th><th scope="col">判断</th></tr></thead><tbody><tr><td data-label="履历"><span>模拟·白栎岭</span></td><td data-label="km"><span>12.5</span></td><td data-label="升m"><span>680</span></td><td data-label="降m"><span>680</span></td><td data-label="kg"><span>8</span></td><td data-label="净走分"><span>300</span></td><td data-label="判断"><span>折算 312 分钟</span></td></tr><tr><td data-label="履历"><span>模拟·青瓦垭</span></td><td data-label="km"><span>13</span></td><td data-label="升m"><span>750</span></td><td data-label="降m"><span>750</span></td><td data-label="kg"><span>8.5</span></td><td data-label="净走分"><span>330</span></td><td data-label="判断"><span>折算 330 分钟</span></td></tr><tr><td data-label="履历"><span>下撤或未完成样本</span></td><td data-label="km"><span>7</span></td><td data-label="升m"><span>440</span></td><td data-label="降m"><span>440</span></td><td data-label="kg"><span>8</span></td><td data-label="净走分"><span>140</span></td><td data-label="判断"><span>提前下撤，排除</span></td></tr></tbody></table></div><div class="block text-block"><p>最高海拔超出所选样本，估时只供比较，先核对更短的备选段。 有下撤、未完成或力竭记录，先复盘当时的限制。</p></div><div class="block cases-block"><h3>条件变化时如何调整</h3><div class="screen"><button data-sim="0" aria-controls="s4b8-0">原条件</button><button data-sim="1" aria-controls="s4b8-1">冰雪</button><button data-sim="2" aria-controls="s4b8-2">晚出发 30 分钟</button><button data-sim="3" aria-controls="s4b8-3">无法寄存</button></div><div aria-live="polite"><p id="s4b8-0" class="simmsg"><strong>原条件</strong>起步 09:10，预计抵达 15:40，时限 17:00。最晚起步 09:30。净走 330 分钟，停留 60 分钟，另留机动 60 分钟，还余 20 分钟。</p><p id="s4b8-1" class="simmsg"><strong>冰雪</strong>不沿用原路面成绩。停止自动估时，改用备用安排。</p><p id="s4b8-2" class="simmsg"><strong>晚出发 30 分钟</strong>机动缺 10 分钟，放弃原全程。最迟折返不顺延。</p><p id="s4b8-3" class="simmsg"><strong>无法寄存</strong>9.694 kg · 出发，超限 694 g。重新比较后的预计到达为 15:40。如超限或失去可比履历，先调整计划，不减必要食水和保暖。</p></div></div><div class="block links-block"><h3>路线依据</h3><span><a href="https://www.thepaper.cn/newsDetail_forward_32754016" rel="noopener noreferrer" target="_blank">文旅部门说明</a></span><span><a href="https://www.2bulu.com/community/gotohuatinfo.htm?id=SNigJn5Iet1w7i76dm%2Fh3w%3D%3D" rel="noopener noreferrer" target="_blank">神瀑路线数据</a></span><span><a href="https://pjhubs.com/2026/11/10/travel52/" rel="noopener noreferrer" target="_blank">徒步实记</a></span><span><a href="https://www.ctdsb.net/c1716_202502/2372027.html" rel="noopener noreferrer" target="_blank">冬季风险案例</a></span></div></article><article class="sheet" id="s5" data-group="main">
+<header><b>山行　/　天气</b><span>V5.0 · 2026-12-31</span></header>
+
+<h2 class="section-name"><span>05</span>天气、预警与备选安排</h2>
+<div class="block warn-block"><p>下村有雨，高处有结冰可能，下一天出村也有降雪信号。若有道路预警，未入村则取消入村。</p></div><div class="block warn-block"><p>出现积冰、落冰、雪崩风险、持续降水、能见度低或开放不明，留在安全住宿点。不得把装备当成通行许可。</p></div><div class="block table-block"><h3>天气与装备调整</h3><table class="data wide"><thead><tr><th scope="col">日期</th><th scope="col">地点及海拔</th><th scope="col">温度</th><th scope="col">降水或雪</th><th scope="col">阵风及预警</th><th scope="col">应对</th></tr></thead><tbody><tr><td data-label="日期"><span>01-04</span></td><td data-label="地点及海拔"><span>丽江 2400m</span></td><td data-label="温度"><span>1.6～18.0℃</span></td><td data-label="降水或雪"><span>0.0 mm
+雪 0.0 cm</span></td><td data-label="阵风及预警"><span>51.5 km/h
+预警待查</span></td><td data-label="应对"><span>防风防晒</span></td></tr><tr><td data-label="日期"><span>01-05</span></td><td data-label="地点及海拔"><span>丽江 2400m</span></td><td data-label="温度"><span>1.8～16.4℃</span></td><td data-label="降水或雪"><span>0.0 mm
+雪 0.0 cm</span></td><td data-label="阵风及预警"><span>52.6 km/h
+预警待查</span></td><td data-label="应对"><span>防风防晒</span></td></tr><tr><td data-label="日期"><span>01-06</span></td><td data-label="地点及海拔"><span>香格里拉 3200m</span></td><td data-label="温度"><span>-3.7～7.5℃</span></td><td data-label="降水或雪"><span>0.0 mm
+雪 0.0 cm</span></td><td data-label="阵风及预警"><span>47.2 km/h
+预警待查</span></td><td data-label="应对"><span>保暖与适应</span></td></tr><tr><td data-label="日期"><span>01-07</span></td><td data-label="地点及海拔"><span>下村 3050m</span></td><td data-label="温度"><span>-6.0～8.7℃</span></td><td data-label="降水或雪"><span>2.7 mm
+雪 1.89 cm</span></td><td data-label="阵风及预警"><span>37.4 km/h
+预警待查</span></td><td data-label="应对"><span>查道路及停运</span></td></tr><tr><td data-label="日期"><span>01-08</span></td><td data-label="地点及海拔"><span>下村 3050m</span></td><td data-label="温度"><span>1.1～7.7℃</span></td><td data-label="降水或雪"><span>4.5 mm
+雪 0.0 cm</span></td><td data-label="阵风及预警"><span>42.8 km/h
+预警待查</span></td><td data-label="应对"><span>查道路及停运</span></td></tr><tr><td data-label="日期"><span>01-08</span></td><td data-label="地点及海拔"><span>高处 3800m</span></td><td data-label="温度"><span>-4.5～1.4℃</span></td><td data-label="降水或雪"><span>1.5 mm
+雪 0.49 cm</span></td><td data-label="阵风及预警"><span>38.5 km/h
+预警待查</span></td><td data-label="应对"><span>暂缓徒步</span></td></tr><tr><td data-label="日期"><span>01-09</span></td><td data-label="地点及海拔"><span>下村 3050m</span></td><td data-label="温度"><span>-5.1～8.1℃</span></td><td data-label="降水或雪"><span>10.2 mm
+雪 2.45 cm</span></td><td data-label="阵风及预警"><span>37.1 km/h
+预警待查</span></td><td data-label="应对"><span>查道路及停运</span></td></tr><tr><td data-label="日期"><span>01-09</span></td><td data-label="地点及海拔"><span>香格里拉 3200m</span></td><td data-label="温度"><span>-3.9～8.1℃</span></td><td data-label="降水或雪"><span>0.0 mm
+雪 0.0 cm</span></td><td data-label="阵风及预警"><span>38.2 km/h
+预警待查</span></td><td data-label="应对"><span>保暖与适应</span></td></tr><tr><td data-label="日期"><span>01-10</span></td><td data-label="地点及海拔"><span>丽江 2400m</span></td><td data-label="温度"><span>1.1～16.2℃</span></td><td data-label="降水或雪"><span>0.0 mm
+雪 0.0 cm</span></td><td data-label="阵风及预警"><span>51.8 km/h
+预警待查</span></td><td data-label="应对"><span>防风防晒</span></td></tr></tbody></table></div><div class="block text-block"><p>2026 年 12 月 31 日 16:50 获取 Open-Meteo 数据，依 CC BY 4.0 摘取。下村参考点 28.39261°N、98.79272°E，以不同高度估算。高处并非神瀑观测点，新雪量不是积雪深度。1 月 8 日下村理论日出 08:18，日落 18:44，山谷可能提前变暗。提前 72 小时、24 小时及当天复核。 本页不会后台更新。</p></div><div class="block links-block"><h3>天气依据</h3><span><a href="https://open-meteo.com/en/docs" rel="noopener noreferrer" target="_blank">Open-Meteo</a></span><span><a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener noreferrer" target="_blank">CC许可</a></span><span><a href="https://www.weather.com.cn/alarm/index.shtml" rel="noopener noreferrer" target="_blank">官方预警</a></span><span><a href="https://mapcarta.com/N1693407321" rel="noopener noreferrer" target="_blank">下村参考点</a></span><span><a href="https://api.open-meteo.com/v1/forecast?latitude=26.87&amp;longitude=100.23&amp;elevation=2400&amp;daily=temperature_2m_max,temperature_2m_min,weather_code,precipitation_sum,snowfall_sum,wind_gusts_10m_max,sunrise,sunset&amp;timezone=Asia%2FShanghai&amp;forecast_days=15&amp;wind_speed_unit=kmh" rel="noopener noreferrer" target="_blank">丽江</a></span><span><a href="https://api.open-meteo.com/v1/forecast?latitude=27.82&amp;longitude=99.7&amp;elevation=3200&amp;daily=temperature_2m_max,temperature_2m_min,weather_code,precipitation_sum,snowfall_sum,wind_gusts_10m_max,sunrise,sunset&amp;timezone=Asia%2FShanghai&amp;forecast_days=15&amp;wind_speed_unit=kmh" rel="noopener noreferrer" target="_blank">香格里拉</a></span><span><a href="https://api.open-meteo.com/v1/forecast?latitude=28.39261&amp;longitude=98.79272&amp;elevation=3050&amp;daily=temperature_2m_max,temperature_2m_min,weather_code,precipitation_sum,snowfall_sum,wind_gusts_10m_max,sunrise,sunset&amp;timezone=Asia%2FShanghai&amp;forecast_days=15&amp;wind_speed_unit=kmh" rel="noopener noreferrer" target="_blank">下村</a></span><span><a href="https://api.open-meteo.com/v1/forecast?latitude=28.39261&amp;longitude=98.79272&amp;elevation=3800&amp;daily=temperature_2m_max,temperature_2m_min,weather_code,precipitation_sum,snowfall_sum,wind_gusts_10m_max,sunrise,sunset&amp;timezone=Asia%2FShanghai&amp;forecast_days=15&amp;wind_speed_unit=kmh" rel="noopener noreferrer" target="_blank">高处模拟</a></span></div></article><article class="sheet" id="s6" data-group="main">
+<header><b>山行　/　穿戴</b><span>V5.0 · 2026-12-31</span></header>
+
+<h2 class="section-name"><span>06</span>分区装包与穿戴</h2>
+<div class="block text-block"><p>住店，无露营与炊事装备。按品类和模拟实物计重，寄存袋在下村客栈。 羽绒和备用干衣独立防水。重物贴背，壳衣、雨裤、手套和头灯放外侧，水瓶左右配平。 提前核托运和杖的收纳。充电宝验清晰 3C 标识、容量和召回批次，备用锂电池随身防短路。34 升容积待试装。</p></div><div class="block gear-block"><h3>穿戴</h3><table class="gear"><thead><tr>
+<th aria-label="勾选"></th><th>品名</th><th>品牌型号或规格</th>
+<th>安排</th><th>来源</th><th>数量</th><th>合计</th>
+</tr></thead><tbody><tr class="item">
+<td><input id="s6b2-0" type="checkbox" data-zone="穿戴" data-mass="970"></td>
+<td><label for="s6b2-0">防水鞋 · 双</label></td>
+<td><a href="https://www.merrell.com/US/en/moab-3-mid-waterproof/52470M.html" rel="noopener noreferrer" target="_blank">Merrell Men&#x27;s Moab 3 Mid Waterproof</a></td>
+<td>穿戴</td><td>模拟</td><td>×1</td><td>970 g</td></tr><tr class="item">
+<td><input id="s6b2-1" type="checkbox" data-zone="穿戴" data-mass="58"></td>
+<td><label for="s6b2-1">袜 · 双</label></td>
+<td><a href="https://darntough.com/products/mens-merino-wool-hiker-micro-crew-cushioned-midweight-hiking-socks" rel="noopener noreferrer" target="_blank">Darn Tough Men&#x27;s Hiker Micro Crew Midweight Hiking Socks (1466)</a></td>
+<td>穿戴</td><td>模拟</td><td>×1</td><td>58 g</td></tr><tr class="item">
+<td><input id="s6b2-2" type="checkbox" data-zone="穿戴" data-mass="165"></td>
+<td><label for="s6b2-2">排汗上衣</label></td>
+<td><a href="https://rab.equipment/us/mens-force-ls-tee-qcc-22" rel="noopener noreferrer" target="_blank">Rab Men&#x27;s Force LS Tee</a></td>
+<td>穿戴</td><td>模拟</td><td>×1</td><td>165 g</td></tr><tr class="item">
+<td><input id="s6b2-3" type="checkbox" data-zone="穿戴" data-mass="350"></td>
+<td><label for="s6b2-3">长裤</label></td>
+<td><a href="https://rab.equipment/us/incline-pants" rel="noopener noreferrer" target="_blank">Rab Men&#x27;s Incline Pants</a></td>
+<td>穿戴</td><td>模拟</td><td>×1</td><td>350 g</td></tr><tr class="item">
+<td><input id="s6b2-4" type="checkbox" data-zone="穿戴" data-mass="160"></td>
+<td><label for="s6b2-4">保暖打底裤</label></td>
+<td><a href="https://www.patagonia.com/product/mens-capilene-midweight-bottoms/44488.html" rel="noopener noreferrer" target="_blank">Patagonia Men’s Capilene Midweight Bottoms（44488）</a></td>
+<td>穿戴</td><td>模拟</td><td>×1</td><td>160 g</td></tr><tr class="item">
+<td><input id="s6b2-5" type="checkbox" data-zone="穿戴" data-mass="70"></td>
+<td><label for="s6b2-5">遮阳帽</label></td>
+<td><a href="https://www.outdoorresearch.com/products/sun-runner-cap-300299" rel="noopener noreferrer" target="_blank">Outdoor Research Sun Runner Cap</a></td>
+<td>穿戴</td><td>模拟</td><td>×1</td><td>70 g</td></tr><tr class="item">
+<td><input id="s6b2-6" type="checkbox" data-zone="穿戴" data-mass="30"></td>
+<td><label for="s6b2-6">太阳镜</label></td>
+<td><a href="https://www.julbo.com/en_gb/p/shield-m-spectron?v=J5441120" rel="noopener noreferrer" target="_blank">Julbo SHIELD M SPECTRON（J5441120）</a></td>
+<td>穿戴</td><td>模拟</td><td>×1</td><td>30 g</td></tr><tr class="item">
+<td><input id="s6b2-7" type="checkbox" data-zone="穿戴" data-mass="75"></td>
+<td><label for="s6b2-7">内衣</label></td>
+<td>快干平角内裤 M</td>
+<td>穿戴</td><td>模拟</td><td>×1</td><td>75 g</td></tr><tr class="item">
+<td><input id="s6b2-8" type="checkbox" data-zone="穿戴" data-mass="225"></td>
+<td><label for="s6b2-8">手机</label></td>
+<td>iPhone 15 含壳</td>
+<td>穿戴</td><td>模拟</td><td>×1</td><td>225 g</td></tr><tr class="item">
+<td><input id="s6b2-9" type="checkbox" data-zone="穿戴" data-mass="40"></td>
+<td><label for="s6b2-9">证件袋</label></td>
+<td>身份证原件、现金及票据</td>
+<td>穿戴</td><td>模拟</td><td>×1</td><td>40 g</td></tr><tr class="item">
+<td><input id="s6b2-10" type="checkbox" data-zone="穿戴" data-mass="13"></td>
+<td><label for="s6b2-10">哨</label></td>
+<td><a href="https://www.lifesystems.co.uk/products/safety-whistle" rel="noopener noreferrer" target="_blank">Lifesystems Safety Whistle</a></td>
+<td>穿戴</td><td>模拟</td><td>×1</td><td>13 g</td></tr><tr class="item">
+<td><input id="s6b2-11" type="checkbox" data-zone="穿戴" data-mass="8"></td>
+<td><label for="s6b2-11">防水联络卡</label></td>
+<td>A7 纸卡＋密封套</td>
+<td>穿戴</td><td>模拟</td><td>×1</td><td>8 g</td></tr></tbody></table></div><div class="block gear-block"><h3>背负</h3><table class="gear"><thead><tr>
+<th aria-label="勾选"></th><th>品名</th><th>品牌型号或规格</th>
+<th>安排</th><th>来源</th><th>数量</th><th>合计</th>
+</tr></thead><tbody><tr class="item">
+<td><input id="s6b3-0" type="checkbox" data-zone="背负" data-mass="1430"></td>
+<td><label for="s6b3-0">背包</label></td>
+<td><a href="https://www.osprey.com/eu/stratos-34-s26" rel="noopener noreferrer" target="_blank">Osprey Stratos 34（含雨罩）</a></td>
+<td>背负</td><td>模拟</td><td>×1</td><td>1,430 g</td></tr><tr class="item">
+<td><input id="s6b3-1" type="checkbox" data-zone="背负" data-mass="60"></td>
+<td><label for="s6b3-1">内衬袋</label></td>
+<td>35 L 防水内胆</td>
+<td>背负</td><td>模拟</td><td>×1</td><td>60 g</td></tr><tr class="item">
+<td><input id="s6b3-2" type="checkbox" data-zone="背负" data-mass="67"></td>
+<td><label for="s6b3-2">干衣袋</label></td>
+<td><a href="https://seatosummit.com/products/lightweight-dry-bag" rel="noopener noreferrer" target="_blank">Sea to Summit Lightweight Dry Bag</a></td>
+<td>背负</td><td>模拟</td><td>×1</td><td>67 g</td></tr><tr class="item">
+<td><input id="s6b3-3" type="checkbox" data-zone="背负" data-mass="490"></td>
+<td><label for="s6b3-3">杖 · 一对</label></td>
+<td><a href="https://blackdiamondequipment.com/products/trail-trekking-poles" rel="noopener noreferrer" target="_blank">Black Diamond Trail Trekking Poles</a></td>
+<td>背负</td><td>模拟</td><td>×1</td><td>490 g</td></tr><tr class="item">
+<td><input id="s6b3-4" type="checkbox" data-zone="背负" data-mass="410"></td>
+<td><label for="s6b3-4">防水壳</label></td>
+<td><a href="https://www.outdoorresearch.com/products/mens-foray-3l-jacket-322088" rel="noopener noreferrer" target="_blank">Outdoor Research Men&#x27;s Foray 3L Rain Jacket</a></td>
+<td>背负</td><td>模拟</td><td>×1</td><td>410 g</td></tr><tr class="item">
+<td><input id="s6b3-5" type="checkbox" data-zone="背负" data-mass="300"></td>
+<td><label for="s6b3-5">雨裤</label></td>
+<td><a href="https://www.outdoorresearch.com/products/mens-foray-3l-pants-322089" rel="noopener noreferrer" target="_blank">Outdoor Research Men&#x27;s Foray 3L Rain Pant</a></td>
+<td>背负</td><td>模拟</td><td>×1</td><td>300 g</td></tr><tr class="item">
+<td><input id="s6b3-6" type="checkbox" data-zone="背负" data-mass="295"></td>
+<td><label for="s6b3-6">抓绒</label></td>
+<td><a href="https://rab.equipment/us/mens-nexus-pull-on" rel="noopener noreferrer" target="_blank">Rab Men&#x27;s Nexus Pull-On</a></td>
+<td>背负</td><td>模拟</td><td>×1</td><td>295 g</td></tr><tr class="item">
+<td><input id="s6b3-7" type="checkbox" data-zone="背负" data-mass="430"></td>
+<td><label for="s6b3-7">保暖羽绒服</label></td>
+<td><a href="https://rab.equipment/us/mens-microlight-alpine-down-jacket" rel="noopener noreferrer" target="_blank">Rab Men&#x27;s Microlight Alpine Down Hoody</a></td>
+<td>背负</td><td>模拟</td><td>×1</td><td>430 g</td></tr><tr class="item">
+<td><input id="s6b3-8" type="checkbox" data-zone="背负" data-mass="64"></td>
+<td><label for="s6b3-8">内手套</label></td>
+<td><a href="https://www.outdoorresearch.com/products/mens-vigor-lightweight-sensor-gloves-300560" rel="noopener noreferrer" target="_blank">Outdoor Research Men&#x27;s Vigor Lightweight Sensor Glove</a></td>
+<td>背负</td><td>模拟</td><td>×1</td><td>64 g</td></tr><tr class="item">
+<td><input id="s6b3-9" type="checkbox" data-zone="背负" data-mass="132"></td>
+<td><label for="s6b3-9">外手套</label></td>
+<td>带保温层的防水连指手套</td>
+<td>背负</td><td>模拟</td><td>×1</td><td>132 g</td></tr><tr class="item">
+<td><input id="s6b3-10" type="checkbox" data-zone="背负" data-mass="96"></td>
+<td><label for="s6b3-10">保暖帽</label></td>
+<td><a href="https://www.patagonia.com/product/everyday-beanie/33431.html" rel="noopener noreferrer" target="_blank">Patagonia Everyday Beanie（33431）</a></td>
+<td>背负</td><td>模拟</td><td>×1</td><td>96 g</td></tr><tr class="item">
+<td><input id="s6b3-11" type="checkbox" data-zone="背负" data-mass="46"></td>
+<td><label for="s6b3-11">面巾</label></td>
+<td><a href="https://www.buff.com/gb/windproof-neckwear-buff-logo-black-black-132576999.html" rel="noopener noreferrer" target="_blank">BUFF Windproof Neckwear Logo Black</a></td>
+<td>背负</td><td>模拟</td><td>×1</td><td>46 g</td></tr><tr class="item">
+<td><input id="s6b3-12" type="checkbox" data-zone="背负" data-mass="58"></td>
+<td><label for="s6b3-12">干袜 · 双</label></td>
+<td><a href="https://darntough.com/products/mens-merino-wool-hiker-micro-crew-cushioned-midweight-hiking-socks" rel="noopener noreferrer" target="_blank">Darn Tough Men’s Hiker Micro Crew Midweight（1466）</a></td>
+<td>背负</td><td>模拟</td><td>×1</td><td>58 g</td></tr><tr class="item">
+<td><input id="s6b3-13" type="checkbox" data-zone="背负" data-mass="145"></td>
+<td><label for="s6b3-13">干上衣</label></td>
+<td><a href="https://www.patagonia.com/product/mens-capilene-cool-daily-shirt/45216.html" rel="noopener noreferrer" target="_blank">Patagonia Men’s Capilene Cool Daily Shirt（45216）</a></td>
+<td>背负</td><td>模拟</td><td>×1</td><td>145 g</td></tr></tbody></table></div><div class="screen gear-tools"><span class="tally" aria-live="polite"></span>
+<button data-action="clear">清除装备勾选</button></div></article><article class="sheet" id="s7" data-group="main">
+<header><b>山行　/　装备</b><span>V5.0 · 2026-12-31</span></header>
+
+<h2 class="section-name"><span>07</span>分区装包与缺件</h2>
+<div class="block gear-block"><h3>随行</h3><table class="gear"><thead><tr>
+<th aria-label="勾选"></th><th>品名</th><th>品牌型号或规格</th>
+<th>安排</th><th>来源</th><th>数量</th><th>合计</th>
+</tr></thead><tbody><tr class="item">
+<td><input id="s7b1-0" type="checkbox" data-zone="随行" data-mass="88"></td>
+<td><label for="s7b1-0">头灯</label></td>
+<td><a href="https://www.petzl.com/int/en/sport/products/multisport-headlamps/actik-core/ACTIK-CORE_SPO_a2mTx000000o12YIAQ.html" rel="noopener noreferrer" target="_blank">Petzl ACTIK CORE 625 lm（E065AB02）</a></td>
+<td>随行</td><td>模拟</td><td>×1</td><td>88 g</td></tr><tr class="item">
+<td><input id="s7b1-1" type="checkbox" data-zone="随行" data-mass="23"></td>
+<td><label for="s7b1-1">备用电池</label></td>
+<td><a href="https://www.petzl.com/int/en/sport/products/rechargeable-batteries/core/CORE_SPO_a2mTx000000nGhyIAE.html" rel="noopener noreferrer" target="_blank">Petzl CORE 1250 mAh（E099EB00）</a></td>
+<td>随行</td><td>模拟</td><td>×1</td><td>23 g</td></tr><tr class="item">
+<td><input id="s7b1-2" type="checkbox" data-zone="随行" data-mass="217"></td>
+<td><label for="s7b1-2">充电宝</label></td>
+<td>10,000 mAh / 37 Wh，3C 合规样品</td>
+<td>随行</td><td>模拟</td><td>×1</td><td>217 g</td></tr><tr class="item">
+<td><input id="s7b1-3" type="checkbox" data-zone="随行" data-mass="28"></td>
+<td><label for="s7b1-3">充电线</label></td>
+<td><a href="https://www.apple.com.cn/shop/product/mw493fe/a" rel="noopener noreferrer" target="_blank">Apple 60W USB-C 充电线（1 米）</a></td>
+<td>随行</td><td>模拟</td><td>×1</td><td>28 g</td></tr><tr class="item">
+<td><input id="s7b1-4" type="checkbox" data-zone="随行" data-mass="28"></td>
+<td><label for="s7b1-4">纸图</label></td>
+<td>当天开放步道和原路退出图 A4</td>
+<td>随行</td><td>模拟</td><td>×1</td><td>28 g</td></tr><tr class="item">
+<td><input id="s7b1-5" type="checkbox" data-zone="随行" data-mass="30"></td>
+<td><label for="s7b1-5">指北针</label></td>
+<td><a href="https://www.suunto.com/Products/Compasses/Suunto-A-10/Suunto-A-10-NH-Compass/" rel="noopener noreferrer" target="_blank">Suunto A-10 NH Compass</a></td>
+<td>随行</td><td>模拟</td><td>×1</td><td>30 g</td></tr><tr class="item">
+<td><input id="s7b1-6" type="checkbox" data-zone="随行" data-mass="240"></td>
+<td><label for="s7b1-6">急救包</label></td>
+<td><a href="https://www.lifesystems.co.uk/products/trek" rel="noopener noreferrer" target="_blank">Lifesystems Trek First Aid Kit</a></td>
+<td>随行</td><td>模拟</td><td>×1</td><td>240 g</td></tr><tr class="item">
+<td><input id="s7b1-7" type="checkbox" data-zone="随行" data-mass="42"></td>
+<td><label for="s7b1-7">个人用药</label></td>
+<td>按个人医嘱备妥的随身药盒</td>
+<td>随行</td><td>模拟</td><td>×1</td><td>42 g</td></tr><tr class="item">
+<td><input id="s7b1-8" type="checkbox" data-zone="随行" data-mass="18"></td>
+<td><label for="s7b1-8">防磨贴</label></td>
+<td><a href="https://www.compeed.co.uk/blisters/products/compeed-medium-blister-plasters" rel="noopener noreferrer" target="_blank">Compeed Medium Blister Plasters</a></td>
+<td>随行</td><td>模拟</td><td>×1</td><td>18 g</td></tr><tr class="item">
+<td><input id="s7b1-9" type="checkbox" data-zone="随行" data-mass="110"></td>
+<td><label for="s7b1-9">应急保温袋</label></td>
+<td><a href="https://www.lifesystems.co.uk/products/bivi-bag" rel="noopener noreferrer" target="_blank">Lifesystems Heatshield Thermal Bag</a></td>
+<td>随行</td><td>模拟</td><td>×1</td><td>110 g</td></tr><tr class="item">
+<td><input id="s7b1-10" type="checkbox" data-zone="随行" data-mass="22"></td>
+<td><label for="s7b1-10">修补贴</label></td>
+<td><a href="https://www.gearaid.com/products/tenacious-tape-repair" rel="noopener noreferrer" target="_blank">GEAR AID Tenacious Tape Repair Tape</a></td>
+<td>随行</td><td>模拟</td><td>×1</td><td>22 g</td></tr><tr class="item">
+<td><input id="s7b1-11" type="checkbox" data-zone="随行" data-mass="70"></td>
+<td><label for="s7b1-11">防晒霜</label></td>
+<td><a href="https://www.lifesystems.co.uk/products/sports-sun-cream-factor-50" rel="noopener noreferrer" target="_blank">Lifesystems Sports Sun Cream Factor 50+（50 ml）</a></td>
+<td>随行</td><td>模拟</td><td>×1</td><td>70 g</td></tr><tr class="item">
+<td><input id="s7b1-12" type="checkbox" data-zone="随行" data-mass="18"></td>
+<td><label for="s7b1-12">垃圾袋</label></td>
+<td>加厚密封袋 3 L</td>
+<td>随行</td><td>模拟</td><td>×1</td><td>18 g</td></tr><tr class="item">
+<td><input id="s7b1-13" type="checkbox" data-zone="随行" data-mass="45"></td>
+<td><label for="s7b1-13">食品包装</label></td>
+<td>午餐和备用餐包装，全部带回</td>
+<td>随行</td><td>模拟</td><td>×1</td><td>45 g</td></tr><tr class="item">
+<td><input id="s7b1-14" type="checkbox" data-zone="随行" data-mass="106"></td>
+<td><label for="s7b1-14">饮水瓶</label></td>
+<td><a href="https://nalgene.com/product/32oz-wide-mouth-ultralite-bottle/" rel="noopener noreferrer" target="_blank">Nalgene 32oz Wide Mouth Ultralite Bottle</a></td>
+<td>随行</td><td>模拟</td><td>×1</td><td>106 g</td></tr><tr class="item">
+<td><input id="s7b1-15" type="checkbox" data-zone="随行" data-mass="410"></td>
+<td><label for="s7b1-15">保温瓶</label></td>
+<td>真空不锈钢 1 L</td>
+<td>随行</td><td>模拟</td><td>×1</td><td>410 g</td></tr><tr class="item">
+<td><input id="s7b1-16" type="checkbox" data-zone="随行" data-mass="50"></td>
+<td><label for="s7b1-16">备用水袋</label></td>
+<td>软水袋 0.5 L，空袋留余量</td>
+<td>随行</td><td>模拟</td><td>×1</td><td>50 g</td></tr><tr class="item">
+<td><input id="s7b1-17" type="checkbox" data-zone="随行" data-mass="2000"></td>
+<td><label for="s7b1-17">初始水量</label></td>
+<td>2,000 mL，仅作重量演算</td>
+<td>随行</td><td>模拟</td><td>×1</td><td>2,000 g</td></tr><tr class="item">
+<td><input id="s7b1-18" type="checkbox" data-zone="随行" data-mass="260"></td>
+<td><label for="s7b1-18">午餐</label></td>
+<td>即食卷饼 2 份合计</td>
+<td>随行</td><td>模拟</td><td>×1</td><td>260 g</td></tr><tr class="item">
+<td><input id="s7b1-19" type="checkbox" data-zone="随行" data-mass="190"></td>
+<td><label for="s7b1-19">行进补给</label></td>
+<td>坚果、果干和能量棒合计</td>
+<td>随行</td><td>模拟</td><td>×1</td><td>190 g</td></tr><tr class="item">
+<td><input id="s7b1-20" type="checkbox" data-zone="随行" data-mass="250"></td>
+<td><label for="s7b1-20">备用餐</label></td>
+<td>独立免煮备用餐一份</td>
+<td>随行</td><td>模拟</td><td>×1</td><td>250 g</td></tr></tbody></table></div><div class="block gear-block"><h3>寄存</h3><table class="gear"><thead><tr>
+<th aria-label="勾选"></th><th>品名</th><th>品牌型号或规格</th>
+<th>安排</th><th>来源</th><th>数量</th><th>合计</th>
+</tr></thead><tbody><tr class="item">
+<td><input id="s7b2-0" type="checkbox" data-zone="寄存" data-mass="225"></td>
+<td><label for="s7b2-0">洗漱袋</label></td>
+<td>牙刷、牙膏、毛巾、洗漱用品</td>
+<td>寄存</td><td>模拟</td><td>×1</td><td>225 g</td></tr><tr class="item">
+<td><input id="s7b2-1" type="checkbox" data-zone="寄存" data-mass="346"></td>
+<td><label for="s7b2-1">睡衣</label></td>
+<td>干燥长袖睡衣套装</td>
+<td>寄存</td><td>模拟</td><td>×1</td><td>346 g</td></tr><tr class="item">
+<td><input id="s7b2-2" type="checkbox" data-zone="寄存" data-mass="225"></td>
+<td><label for="s7b2-2">换洗内衣</label></td>
+<td>速干内衣 M</td>
+<td>寄存</td><td>模拟</td><td>×3</td><td>225 g</td></tr><tr class="item">
+<td><input id="s7b2-3" type="checkbox" data-zone="寄存" data-mass="110"></td>
+<td><label for="s7b2-3">换洗袜 · 双</label></td>
+<td>长途换洗中筒袜</td>
+<td>寄存</td><td>模拟</td><td>×2</td><td>110 g</td></tr><tr class="item">
+<td><input id="s7b2-4" type="checkbox" data-zone="寄存" data-mass="320"></td>
+<td><label for="s7b2-4">换洗裤</label></td>
+<td>轻便长裤 M</td>
+<td>寄存</td><td>模拟</td><td>×1</td><td>320 g</td></tr><tr class="item">
+<td><input id="s7b2-5" type="checkbox" data-zone="寄存" data-mass="90"></td>
+<td><label for="s7b2-5">充电器</label></td>
+<td>USB-C 双口 35 W</td>
+<td>寄存</td><td>模拟</td><td>×1</td><td>90 g</td></tr><tr class="item">
+<td><input id="s7b2-6" type="checkbox" data-zone="寄存" data-mass="68"></td>
+<td><label for="s7b2-6">寄存袋</label></td>
+<td>可上锁行李袋 12 L</td>
+<td>寄存</td><td>模拟</td><td>×1</td><td>68 g</td></tr><tr class="item">
+<td><input id="s7b2-7" type="checkbox" data-zone="寄存" data-mass="42"></td>
+<td><label for="s7b2-7">洗衣包</label></td>
+<td>旅行洗衣片、晾衣绳和夹子</td>
+<td>寄存</td><td>模拟</td><td>×1</td><td>42 g</td></tr></tbody></table></div><div class="screen gear-tools"><span class="tally" aria-live="polite"></span>
+<button data-action="clear">清除装备勾选</button></div></article><article class="sheet" id="s8" data-group="main">
+<header><b>山行　/　预算</b><span>V5.0 · 2026-12-31</span></header>
+
+<h2 class="section-name"><span>08</span>补给、负重和预算</h2>
+<div class="block table-block"><h3>背包核算</h3><table class="data wide"><thead><tr><th scope="col">日期</th><th scope="col">峰值与节点</th><th scope="col">固定</th><th scope="col">穿戴另计</th></tr></thead><tbody><tr><td data-label="日期"><span>D1</span></td><td data-label="峰值与节点"><span>8.694 kg · 出发，余 306 g</span></td><td data-label="固定"><span>6.994 kg</span></td><td data-label="穿戴另计"><span>2.164 kg</span></td></tr><tr><td data-label="日期"><span>D2</span></td><td data-label="峰值与节点"><span>8.694 kg · 出发，余 306 g</span></td><td data-label="固定"><span>6.994 kg</span></td><td data-label="穿戴另计"><span>2.164 kg</span></td></tr><tr><td data-label="日期"><span>D3</span></td><td data-label="峰值与节点"><span>8.694 kg · 出发，余 306 g</span></td><td data-label="固定"><span>6.994 kg</span></td><td data-label="穿戴另计"><span>2.164 kg</span></td></tr><tr><td data-label="日期"><span>D4</span></td><td data-label="峰值与节点"><span>8.694 kg · 出发，余 306 g</span></td><td data-label="固定"><span>6.994 kg</span></td><td data-label="穿戴另计"><span>2.164 kg</span></td></tr><tr><td data-label="日期"><span>D5</span></td><td data-label="峰值与节点"><span>8.268 kg · 出发，余 732 g</span></td><td data-label="固定"><span>5.568 kg</span></td><td data-label="穿戴另计"><span>2.164 kg</span></td></tr><tr><td data-label="日期"><span>D6</span></td><td data-label="峰值与节点"><span>8.694 kg · 出发，余 306 g</span></td><td data-label="固定"><span>6.994 kg</span></td><td data-label="穿戴另计"><span>2.164 kg</span></td></tr><tr><td data-label="日期"><span>D7</span></td><td data-label="峰值与节点"><span>8.694 kg · 出发，余 306 g</span></td><td data-label="固定"><span>6.994 kg</span></td><td data-label="穿戴另计"><span>2.164 kg</span></td></tr></tbody></table></div><div class="block table-block"><h3>D5　最高储水量 2000 mL，容器容量 2500 mL</h3><table class="data wide"><thead><tr><th scope="col">节点</th><th scope="col">食品g</th><th scope="col">水mL</th><th scope="col">燃料g</th><th scope="col">总重g</th></tr></thead><tbody><tr><td data-label="节点"><span>出发</span></td><td data-label="食品g"><span>700</span></td><td data-label="水mL"><span>2000</span></td><td data-label="燃料g"><span>0</span></td><td data-label="总重g"><span>8268</span></td></tr><tr><td data-label="节点"><span>回转前累计消耗（示例）</span></td><td data-label="食品g"><span>410</span></td><td data-label="水mL"><span>1200</span></td><td data-label="燃料g"><span>0</span></td><td data-label="总重g"><span>7178</span></td></tr><tr><td data-label="节点"><span>回下村后累计再扣（示例）</span></td><td data-label="食品g"><span>250</span></td><td data-label="水mL"><span>500</span></td><td data-label="燃料g"><span>0</span></td><td data-label="总重g"><span>6318</span></td></tr></tbody></table></div><div class="block text-block"><h3>补给断点与备用量</h3><p>转场用寄存袋加 1 L 水和 700 g 食品举例，每天重补，尚未实测。D5 早饭后备卷饼 260 g、果干与能量棒等 190 g、独立备用餐 250 g，包装随身带回。回村若剩应急餐 250 g，次日需补 450 g 食物。全段不指望路边补给。若只有 1 L 可靠饮水，按示例差 1 L，先补齐再走。若需 3 L，缺 0.5 L 容量且至少超出 268 g，应重新安排。食水按个人实际需求核算。</p></div><div class="block table-block"><h3>费用估算</h3><table class="data"><thead><tr><th scope="col">费用</th><th scope="col">金额</th><th scope="col">口径</th></tr></thead><tbody><tr><td data-label="费用"><span>往返机票及行李</span></td><td data-label="金额"><span>2000</span></td><td data-label="口径"><span>模拟</span></td></tr><tr><td data-label="费用"><span>动车</span></td><td data-label="金额"><span>133</span></td><td data-label="口径"><span>63 + 70</span></td></tr><tr><td data-label="费用"><span>住宿</span></td><td data-label="金额"><span>1500</span></td><td data-label="口径"><span>6 晚 × 250</span></td></tr><tr><td data-label="费用"><span>餐饮</span></td><td data-label="金额"><span>840</span></td><td data-label="口径"><span>7 天 × 120</span></td></tr><tr><td data-label="费用"><span>山区公路客运</span></td><td data-label="金额"><span>400</span></td><td data-label="口径"><span>预留</span></td></tr><tr><td data-label="费用"><span>机场及市内公交</span></td><td data-label="金额"><span>200</span></td><td data-label="口径"><span>预留</span></td></tr><tr><td data-label="费用"><span>门票</span></td><td data-label="金额"><span>100</span></td><td data-label="口径"><span>预留</span></td></tr><tr><td data-label="费用"><span>景交</span></td><td data-label="金额"><span>396</span></td><td data-label="口径"><span>试行价 198 × 2</span></td></tr><tr><td data-label="费用"><span>保险</span></td><td data-label="金额"><span>150</span></td><td data-label="口径"><span>预留</span></td></tr></tbody></table></div><div class="block note-block"><h3>费用合计</h3><p>¥5,719。另留 ¥1,000，已计部分加机动金 ¥6,719。人民币，按一人独住估算。向导、装备、住处至虹桥及潜在救援费用另计。</p></div></article><article class="sheet" id="s9" data-group="main">
+<header><b>山行　/　求助</b><span>V5.0 · 2026-12-31</span></header>
+
+<h2 class="section-name"><span>09</span>求助、联络和保险</h2>
+<div class="block warn-block"><h3>遇险优先求助</h3><p>在中国大陆遇险立即呼叫 110、119，伤病同时联系 120。不等约定时间，优先脱离眼前危险并听从调度。</p></div><div class="block text-block"><h3>求救话术</h3><p>云南省迪庆州德钦县云岭乡，下雨崩往神瀑的标识步道。最近路牌____。手机地图与坐标系____，经度____，纬度____，定位时间及精度____。全队____人，伤病____人，意识呼吸____。附近危险____，保暖和通信____，回拨____。勿把天气点当求救坐标。</p></div><div class="block text-block"><h3>高原不适与撤离</h3><p>开始两天轻活动。新发头痛伴恶心、眩晕或异常乏力，停止上升并求医。症状加重、静息气促、走不稳或意识异常应立即求救，在专业人员指导陪护下尽快安全下降。回香格里拉的公路不能当成下降路线。</p></div><div class="block text-block"><h3>客运询问草稿</h3><p>1 月 7 日从香格里拉到西当温泉停车场，9 日反向，是否有按座班车？请告知站点、换乘、行李与退改规则。公开线索为香格里拉 0887-8223501，德钦 0887-8413322，未致电核实。</p></div><div class="block text-block"><h3>向导与救援咨询草稿</h3><p>请确认神瀑开放边界、合规向导资质与收费、行程登记、救援值守和最近医疗点。景区票务咨询线索 0887-8414949，非救援电话。当天拍下入口救援牌，提前保存离线地图，备纸图。无信号时用可用卫星求救或请旁人代报，避免独自找路。</p></div><div class="block text-block"><h3>保险核实草稿</h3><p>本次 1 月 4–10 日，最高徒步约 3,800 米，交通可能更高。是否覆盖开放线路徒步、高原病、医疗、搜救和转运？请确认全程最高点、生效日期、限额、免责、事先授权、报案及延误续保。未投保。</p></div><div class="block text-block"><h3>给留守人</h3><p>每日抵店报平安。8 日 09:10 计划从下村出发，12:45 争取报告回转，原路返回。17:00 未报平安请立即联系同伴、客栈及景区。17:15 仍不明即报警，有异常立即报警，不等到点。</p></div><div class="block fields-block"><h3>随身联络卡，填写后打印</h3><div class="entry"><label><span>留守人及电话</span><input autocomplete="off" spellcheck="false"></label><label><span>同伴及电话</span><input autocomplete="off" spellcheck="false"></label><label><span>过夜点与电话</span><input autocomplete="off" spellcheck="false"></label><label><span>向导及电话</span><input autocomplete="off" spellcheck="false"></label><label><span>本地救援值守</span><input autocomplete="off" spellcheck="false"></label><label><span>报案电话与保单号</span><input autocomplete="off" spellcheck="false"></label></div>
+<p class="screen hint">这里的文字不会写入勾选记录。填好后请打印或另存 PDF，分享前核对个人信息。</p></div><div class="block links-block"><h3>应急依据</h3><span><a href="https://www.dpxq.gov.cn/xxgk/wgk/glgk/jgxxgk/aqsc/content/post_13018013.html" rel="noopener noreferrer" target="_blank">紧急求助</a></span><span><a href="https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/high-altitude-travel-and-altitude-illness.html" rel="noopener noreferrer" target="_blank">高海拔指南</a></span><span><a href="https://touch.go.qunar.com/utilinfo/502?destId=297141&amp;destType=1" rel="noopener noreferrer" target="_blank">客运站</a></span><span><a href="https://www.sohu.com/a/819303272_635242" rel="noopener noreferrer" target="_blank">德钦站</a></span><span><a href="https://you.ctrip.com/sight/deqin2178/75427.html" rel="noopener noreferrer" target="_blank">景区咨询</a></span></div><div class="block links-block"><h3>保险依据</h3><span><a href="https://www.cpic.com.cn/c/2020-09-04/1606030.shtml?catalogId=17767" rel="noopener noreferrer" target="_blank">条款提示</a></span><span><a href="https://www.2bulu.com/insurance/insurance_type_search.htm" rel="noopener noreferrer" target="_blank">险种查询</a></span></div></article><footer class="screen"><span id="saved" aria-live="polite"></span>
+<button data-action="reset">重置全部勾选</button></footer></main>
+<script>(() => {
+  const all = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+  const checks = all("input[type=checkbox]");
+  const gear = all("[data-mass]");
+  const group = item => item.closest(".sheet").dataset.group;
+  const sameKit = element => gear.filter(box => group(box) === group(element));
+  const key = "shanxing.plan.v5." + document.body.dataset.plan;
+  const saved = document.querySelector("#saved");
+  const transient = "本次勾选仅在此页面有效，离开前请打印或保存 PDF。";
+  let local = true;
+
+  try {
+    const flags = JSON.parse(localStorage.getItem(key) || "[]");
+    if (Array.isArray(flags) && flags.length === checks.length)
+      checks.forEach((box, i) => box.checked = flags[i] === true);
+  } catch {
+    local = false;
+  }
+
+  function update(write) {
+    const checked = checks.filter(box => box.checked).length;
+    if (write && local) {
+      try {
+        localStorage.setItem(key, JSON.stringify(checks.map(box => box.checked)));
+      } catch {
+        local = false;
+      }
+    }
+    saved.textContent = checks.length
+      ? "全部核对项 " + checked + " / " + checks.length + "　" + (local ? "勾选保存在当前浏览器。" : transient)
+      : "";
+    for (const tally of all(".tally")) {
+      const list = sameKit(tally);
+      const selected = list.filter(box => box.checked);
+      const packed = selected.filter(box => ["背负", "随行"].includes(box.dataset.zone));
+      const unknown = packed.filter(box => box.dataset.mass === "").length;
+      const grams = packed.reduce((s, box) => s + Number(box.dataset.mass), 0);
+      tally.textContent = "本组装备已核对 " + selected.length + " / " + list.length + " 项　已勾选入包物品 " +
+        (grams / 1000).toFixed(3) + " kg" + (unknown ? "，另有 " + unknown + " 项待称" : "") +
+        "（只算背负和随行）";
+    }
+  }
+  checks.forEach(box => box.addEventListener("change", () => update(true)));
+  update(false);
+
+  function reset(list, question) {
+    if (!window.confirm(question)) return;
+    for (const box of list) box.checked = false;
+    update(true);
+  }
+  const resetAll = document.querySelector("[data-action=reset]");
+  resetAll.hidden = !checks.length;
+  resetAll.onclick = () => reset(checks, "重置本计划全部勾选？联络卡文字会保留。");
+  for (const btn of all("[data-action=clear]")) {
+    btn.onclick = () => reset(sameKit(btn), "清除本组装备勾选？其他核对项会保留。");
+  }
+
+  for (const group of all(".cases-block")) {
+    const buttons = all("[data-sim]", group);
+    const show = selected => {
+      for (const button of buttons) {
+        const active = button === selected;
+        button.setAttribute("aria-pressed", String(active));
+        document.getElementById(button.getAttribute("aria-controls")).classList.toggle("selected", active);
+      }
+    };
+    buttons.forEach(button => button.onclick = () => show(button));
+    show(buttons[0]);
+    group.classList.add("active");
+  }
+
+  document.querySelector("[data-action=print]").onclick = () => window.print();
+})();
+</script></body></html>

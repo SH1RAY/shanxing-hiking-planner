@@ -1,0 +1,23 @@
+[
+  {
+    "width": 320,
+    "checks": 55,
+    "mass": 8268,
+    "scenarios": 4,
+    "errors": []
+  },
+  {
+    "width": 390,
+    "checks": 55,
+    "mass": 8268,
+    "scenarios": 4,
+    "errors": []
+  },
+  {
+    "width": 1280,
+    "checks": 55,
+    "mass": 8268,
+    "scenarios": 4,
+    "errors": []
+  }
+]

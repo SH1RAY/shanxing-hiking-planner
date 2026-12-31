@@ -1,0 +1,167 @@
+{
+  "version": "5.0",
+  "simulated": true,
+  "replay": true,
+  "options": {
+    "mode": "往返班车，虚构时刻",
+    "stay": "当日返家",
+    "party": "只按已给的一人试算"
+  },
+  "issues": [
+    "通行许可待核",
+    "往返衔接待核",
+    "天气路况待核",
+    "住宿补给待核",
+    "队伍状态待核",
+    "无可核实天气资料",
+    "需补路线与交通依据",
+    "装备尚待核齐",
+    "无个人装备档案",
+    "D1 穿戴重量待核"
+  ],
+  "blocked": [
+    "D1 本段暂缓，采用备用安排"
+  ],
+  "days": [
+    {
+      "day": 1,
+      "date": "2027-03-20",
+      "load": {
+        "最高储水量_ml": 1500,
+        "储水峰值节点": "出发",
+        "可用容量_ml": null,
+        "容量缺口_ml": null,
+        "固定背重_g": 4000,
+        "穿戴不计入_g": null,
+        "自设上限_g": null,
+        "峰值_g": 6000,
+        "峰值节点": "出发",
+        "是否超限": null,
+        "超出上限_g": null,
+        "明细": [
+          {
+            "节点": "出发",
+            "食物_g": 500,
+            "水_ml": 1500,
+            "燃料_g": 0,
+            "背包重量_g": 6000,
+            "是否超限": null
+          }
+        ],
+        "book": {
+          "base_g": 4000,
+          "shared_g": 0,
+          "camera_g": 0,
+          "worn_g": 0,
+          "start": {
+            "food_g": 500,
+            "water_ml": 1500,
+            "fuel_g": 0
+          },
+          "events": []
+        }
+      },
+      "time": {
+        "day": 1,
+        "hold": false,
+        "limitsHit": [],
+        "comp": {
+          "samples": [
+            {
+              "idx": 0,
+              "label": "虚构的旧山径",
+              "minutes": 288
+            }
+          ],
+          "risks": [],
+          "reject": {},
+          "explain": [
+            "仅一条可比实绩，无法判断波动。",
+            "有记录日期缺失或距今超过一年，请复核近期状态。",
+            "里程、上升、下降、最高海拔超出所选样本，估时只供比较，先核对更短的备选段。"
+          ],
+          "low": 288,
+          "high": 288
+        },
+        "start": 540,
+        "end": 930,
+        "binding": "返程接驳",
+        "move": 288,
+        "budget": 280,
+        "arrive": 878,
+        "latest": 532,
+        "slack": -8,
+        "blocked": true,
+        "extra": [
+          "接驳比计划起步晚 30 分钟，已按接驳重排。",
+          "现有时限冲突。先改接驳、另择经核实的短段或改期，保留休息和机动。"
+        ],
+        "turn": 690
+      },
+      "alternate": {
+        "day": 1,
+        "hold": false,
+        "limitsHit": [],
+        "comp": {
+          "samples": [],
+          "risks": [],
+          "reject": {},
+          "explain": [
+            "冰雪或未分类路面不自动推算，需另做路线与能力评估。"
+          ],
+          "low": null,
+          "high": null
+        },
+        "start": 540,
+        "end": 930,
+        "binding": "返程接驳",
+        "move": null,
+        "budget": 280,
+        "arrive": null,
+        "latest": null,
+        "slack": null,
+        "blocked": false,
+        "extra": [
+          "接驳比计划起步晚 30 分钟，已按接驳重排。",
+          "缺可比实绩，可填独立核实的净行走分钟。"
+        ],
+        "turn": null
+      }
+    }
+  ],
+  "items": [
+    {
+      "brand": "",
+      "model": "总重扣除水与路餐，明细未知",
+      "url": "",
+      "qty": 1,
+      "role": "base",
+      "grams": 4000,
+      "name": "其余实背物合计",
+      "source": "估算",
+      "zone": "背负"
+    },
+    {
+      "brand": "",
+      "model": "总重内已含",
+      "url": "",
+      "qty": 1,
+      "role": "food",
+      "grams": 500,
+      "name": "路餐",
+      "source": "本次提供",
+      "zone": "背负"
+    },
+    {
+      "brand": "",
+      "model": "总重内已含，容器待核",
+      "url": "",
+      "qty": 1,
+      "role": "water",
+      "grams": 1500,
+      "name": "饮水",
+      "source": "本次提供",
+      "zone": "背负"
+    }
+  ]
+}

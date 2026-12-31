@@ -1,0 +1,4 @@
+interface:
+  display_name: "山行 · 徒步规划师"
+  short_description: "给出出发地、目的地和时间，结合装备与爬山履历生成往返徒步计划"
+  default_prompt: "请用 $backpack-planner 根据出发地、目的地和时间，读取我的山行资料，生成含交通、住宿、逐日装包和撤退方案的完整计划。"

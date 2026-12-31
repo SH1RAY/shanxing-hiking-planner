@@ -1,0 +1,7 @@
+用雨崩的真实路线再测一遍，装备库和爬山履历先用虚构数据，给我生成一份从出发到返程的完整徒步计划。上海往返，选一个近期出发日，按7天安排，公共交通＋景区接驳，村内住客栈。
+
+为复现固定为2027年1月4日至10日。历史样本使用2026年12月31日的预报，原版见旧版/原始测试包.zip。仅用于对照。fixtures/rain.json 是固定的路线、天气、交通和分装输入，sample.json 是浏览器导出的虚构档案，peak.json 是历史天气响应。day.json 与 hiker.json 供独立单日试验。公开点查询样本是另一次联网取数，未替换已冻结的案例。
+
+预报数据来自 Open-Meteo，按 CC BY 4.0 摘取整理。
+https://open-meteo.com/en/docs
+https://creativecommons.org/licenses/by/4.0/
