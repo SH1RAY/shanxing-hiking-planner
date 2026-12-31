@@ -1,0 +1,40 @@
+{
+  "base_g": 5800,
+  "shared_g": 900,
+  "camera_g": 1250,
+  "capacity_ml": 3000,
+  "limit_g": 12000,
+  "start": {
+    "food_g": 2100,
+    "water_ml": 2200,
+    "fuel_g": 180
+  },
+  "events": [
+    {
+      "name": "D1 抵达松谷",
+      "food_g": -600,
+      "water_ml": -1900,
+      "fuel_g": -45
+    },
+    {
+      "name": "D1 松谷补水",
+      "water_ml": 2500
+    },
+    {
+      "name": "D2 抵达石岭",
+      "food_g": -600,
+      "water_ml": -1900,
+      "fuel_g": -45
+    },
+    {
+      "name": "D2 石岭补水",
+      "water_ml": 1500
+    },
+    {
+      "name": "D3 抵达出口",
+      "food_g": -600,
+      "water_ml": -1900,
+      "fuel_g": -45
+    }
+  ]
+}
