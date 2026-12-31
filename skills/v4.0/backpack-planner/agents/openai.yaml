@@ -1,0 +1,4 @@
+interface:
+  display_name: "山行 · 重装徒步规划师"
+  short_description: "按地点配装，结合爬山履历、背重和往返交通排出每天的行程与备选"
+  default_prompt: "请用 $backpack-planner 根据我的爬山履历、出行方式和装备安排徒步，核对每日负荷和返程时限。只有地点时先给装包清单。"

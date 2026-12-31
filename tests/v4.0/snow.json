@@ -1,0 +1,45 @@
+{
+  "ready": null,
+  "exit": null,
+  "results": [
+    {
+      "day": 1,
+      "hold": false,
+      "limitsHit": [],
+      "comp": {
+        "samples": [],
+        "risks": [
+          {
+            "idx": 2,
+            "label": "模拟·寒杉坡 · 中途折返",
+            "reason": "提前下撤"
+          }
+        ],
+        "reject": {
+          "未完成、力竭或仅记山名": 1
+        },
+        "explain": [
+          "冰雪或未分类路面不自动推算，需另做路线与能力评估。",
+          "有下撤、未完成或力竭记录，先复盘当时的限制。"
+        ],
+        "low": null,
+        "high": null
+      },
+      "start": 550,
+      "end": 1020,
+      "binding": "当日时限",
+      "move": null,
+      "budget": 350,
+      "arrive": null,
+      "latest": null,
+      "slack": null,
+      "blocked": false,
+      "extra": [
+        "净走时间待核，尚不能与自设上限比较。",
+        "首日抵达时间和进山接驳待核。",
+        "返程时限与出山接驳待核。",
+        "缺可比实绩，可填独立核实的净行走分钟。"
+      ]
+    }
+  ]
+}

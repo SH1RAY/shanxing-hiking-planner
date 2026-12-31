@@ -1,0 +1,48 @@
+{
+  "today": "2026-12-31",
+  "trip": {
+    "out": "高铁 / 火车",
+    "arrive": "08:10",
+    "approach": 60,
+    "back": "高铁 / 火车",
+    "depart": "17:00",
+    "transfer": 90,
+    "maxUp": 650,
+    "condition": "与平时相近"
+  },
+  "days": [
+    {
+      "route": "虚构松影山",
+      "km": 12,
+      "up": 720,
+      "down": 480,
+      "load": 11,
+      "high": 1500,
+      "terrain": "普通山径",
+      "limit": "17:30",
+      "stop": 50,
+      "reserve": 45
+    }
+  ],
+  "log": [
+    {
+      "name": "虚构青叶岭",
+      "date": "2026-11-21",
+      "km": 10,
+      "up": 600,
+      "down": 400,
+      "high": 1400,
+      "load": 10,
+      "minutes": 250,
+      "terrain": "普通山径",
+      "outcome": "完成",
+      "effort": "适中",
+      "day": 1
+    },
+    {
+      "name": "下撤练习",
+      "minutes": 120,
+      "outcome": "提前下撤"
+    }
+  ]
+}

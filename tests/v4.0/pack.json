@@ -1,0 +1,27 @@
+{
+  "base_g": 5568,
+  "shared_g": 0,
+  "camera_g": 0,
+  "worn_g": 2164,
+  "limit_g": 9000,
+  "capacity_ml": 2500,
+  "start": {
+    "food_g": 700,
+    "water_ml": 2000,
+    "fuel_g": 0
+  },
+  "events": [
+    {
+      "name": "回转前累计消耗（示例）",
+      "food_g": -290,
+      "water_ml": -800,
+      "fuel_g": 0
+    },
+    {
+      "name": "回下村后累计再扣（示例）",
+      "food_g": -160,
+      "water_ml": -700,
+      "fuel_g": 0
+    }
+  ]
+}
