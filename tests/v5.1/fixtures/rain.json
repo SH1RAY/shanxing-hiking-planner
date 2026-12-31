@@ -1,0 +1,584 @@
+{
+  "origin": "上海",
+  "destination": "雨崩",
+  "start": "2027-01-04",
+  "end": "2027-01-10",
+  "profile": "6562f3a08b15b712394a",
+  "checked": "2026-12-31",
+  "options": {
+    "mode": "公共交通与景区接驳",
+    "stay": "村内客栈",
+    "party": "按一人核价，结伴行走",
+    "capacity_ml": 2500,
+    "limit_g": 9000,
+    "maxKm": 14,
+    "maxUp": 800,
+    "maxMove": 360,
+    "condition": "与平时相近"
+  },
+  "summary": "1 月 7 日与 9 日西当温泉两端的客运和景交未确认。1 月 8 日高处有雪，暂缓神瀑线。下面的时间仅比较步道完全干燥且获准通行时的表现。",
+  "gates": {
+    "通行许可": "待核",
+    "往返衔接": "待核",
+    "天气路况": "停行",
+    "住宿补给": "待核",
+    "队伍状态": "待核"
+  },
+  "checks": [
+    "实名预约，确认入园与多日停留条件。",
+    "查双向车位、实际停车点、首末班、停运退改。",
+    "核实供暖寄存与食水。安排向导或同伴，确认留守人和保险。",
+    "临行核实官方公告、天气、路面和本人状态。"
+  ],
+  "sources": {
+    "许可": [
+      [
+        "实名预约公告",
+        "https://www.thepaper.cn/newsDetail_forward_34784666"
+      ],
+      [
+        "禁入通告",
+        "https://www.thepaper.cn/newsDetail_forward_33085173"
+      ]
+    ],
+    "路线": [
+      [
+        "文旅部门说明",
+        "https://www.thepaper.cn/newsDetail_forward_32754016"
+      ],
+      [
+        "神瀑路线数据",
+        "https://www.2bulu.com/community/gotohuatinfo.htm?id=SNigJn5Iet1w7i76dm%2Fh3w%3D%3D"
+      ],
+      [
+        "徒步实记",
+        "https://pjhubs.com/2026/11/10/travel52/"
+      ],
+      [
+        "冬季风险案例",
+        "https://www.ctdsb.net/c1716_202502/2372027.html"
+      ]
+    ],
+    "交通": [
+      [
+        "电池要求",
+        "https://www.ch.com/News/5731a668a0ad420495148307ed9049e2.html"
+      ],
+      [
+        "行李规则",
+        "https://help.ch.com/List/4cfd1a8a9ebe45b1b2ddf33788f0e5f5.html"
+      ],
+      [
+        "接驳运营采访",
+        "https://www.thepaper.cn/newsDetail_forward_34124897"
+      ]
+    ],
+    "住宿": [
+      [
+        "下村备选客栈",
+        "https://hotels.ctrip.com/hotels/2230101.html"
+      ]
+    ],
+    "天气": [
+      [
+        "Open-Meteo",
+        "https://open-meteo.com/en/docs"
+      ],
+      [
+        "CC许可",
+        "https://creativecommons.org/licenses/by/4.0/"
+      ],
+      [
+        "官方预警",
+        "https://www.weather.com.cn/alarm/index.shtml"
+      ],
+      [
+        "下村参考点",
+        "https://mapcarta.com/N1693407321"
+      ],
+      [
+        "丽江",
+        "https://api.open-meteo.com/v1/forecast?latitude=26.87&longitude=100.23&elevation=2400&daily=temperature_2m_max,temperature_2m_min,weather_code,precipitation_sum,snowfall_sum,wind_gusts_10m_max,sunrise,sunset&timezone=Asia%2FShanghai&forecast_days=15&wind_speed_unit=kmh"
+      ],
+      [
+        "香格里拉",
+        "https://api.open-meteo.com/v1/forecast?latitude=27.82&longitude=99.7&elevation=3200&daily=temperature_2m_max,temperature_2m_min,weather_code,precipitation_sum,snowfall_sum,wind_gusts_10m_max,sunrise,sunset&timezone=Asia%2FShanghai&forecast_days=15&wind_speed_unit=kmh"
+      ],
+      [
+        "下村",
+        "https://api.open-meteo.com/v1/forecast?latitude=28.39261&longitude=98.79272&elevation=3050&daily=temperature_2m_max,temperature_2m_min,weather_code,precipitation_sum,snowfall_sum,wind_gusts_10m_max,sunrise,sunset&timezone=Asia%2FShanghai&forecast_days=15&wind_speed_unit=kmh"
+      ],
+      [
+        "高处模拟",
+        "https://api.open-meteo.com/v1/forecast?latitude=28.39261&longitude=98.79272&elevation=3800&daily=temperature_2m_max,temperature_2m_min,weather_code,precipitation_sum,snowfall_sum,wind_gusts_10m_max,sunrise,sunset&timezone=Asia%2FShanghai&forecast_days=15&wind_speed_unit=kmh"
+      ]
+    ],
+    "应急": [
+      [
+        "紧急求助",
+        "https://www.dpxq.gov.cn/xxgk/wgk/glgk/jgxxgk/aqsc/content/post_13018013.html"
+      ],
+      [
+        "高海拔指南",
+        "https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/high-altitude-travel-and-altitude-illness.html"
+      ],
+      [
+        "客运站",
+        "https://touch.go.qunar.com/utilinfo/502?destId=297141&destType=1"
+      ],
+      [
+        "德钦站",
+        "https://www.sohu.com/a/819303272_635242"
+      ],
+      [
+        "景区咨询",
+        "https://you.ctrip.com/sight/deqin2178/75427.html"
+      ]
+    ],
+    "保险": [
+      [
+        "条款提示",
+        "https://www.cpic.com.cn/c/2020-09-04/1606030.shtml?catalogId=17767"
+      ],
+      [
+        "险种查询",
+        "https://www.2bulu.com/insurance/insurance_type_search.htm"
+      ]
+    ]
+  },
+  "notes": [
+    "沿用 V4 的同一份历史天气和班次资料。始终点为虹桥 2 号航站楼站，村内连住两晚。所有重量、体能和个人预算均为模拟。"
+  ],
+  "weather": [
+    [
+      "01-04",
+      "丽江 2400m",
+      "1.6～18.0℃",
+      "0.0 mm\n雪 0.0 cm",
+      "51.5 km/h\n预警待查",
+      "防风防晒"
+    ],
+    [
+      "01-05",
+      "丽江 2400m",
+      "1.8～16.4℃",
+      "0.0 mm\n雪 0.0 cm",
+      "52.6 km/h\n预警待查",
+      "防风防晒"
+    ],
+    [
+      "01-06",
+      "香格里拉 3200m",
+      "-3.7～7.5℃",
+      "0.0 mm\n雪 0.0 cm",
+      "47.2 km/h\n预警待查",
+      "保暖与适应"
+    ],
+    [
+      "01-07",
+      "下村 3050m",
+      "-6.0～8.7℃",
+      "2.7 mm\n雪 1.89 cm",
+      "37.4 km/h\n预警待查",
+      "查道路及停运"
+    ],
+    [
+      "01-08",
+      "下村 3050m",
+      "1.1～7.7℃",
+      "4.5 mm\n雪 0.0 cm",
+      "42.8 km/h\n预警待查",
+      "查道路及停运"
+    ],
+    [
+      "01-08",
+      "高处 3800m",
+      "-4.5～1.4℃",
+      "1.5 mm\n雪 0.49 cm",
+      "38.5 km/h\n预警待查",
+      "暂缓徒步"
+    ],
+    [
+      "01-09",
+      "下村 3050m",
+      "-5.1～8.1℃",
+      "10.2 mm\n雪 2.45 cm",
+      "37.1 km/h\n预警待查",
+      "查道路及停运"
+    ],
+    [
+      "01-09",
+      "香格里拉 3200m",
+      "-3.9～8.1℃",
+      "0.0 mm\n雪 0.0 cm",
+      "38.2 km/h\n预警待查",
+      "保暖与适应"
+    ],
+    [
+      "01-10",
+      "丽江 2400m",
+      "1.1～16.2℃",
+      "0.0 mm\n雪 0.0 cm",
+      "51.8 km/h\n预警待查",
+      "防风防晒"
+    ]
+  ],
+  "alerts": [
+    "下村有雨，高处有结冰可能，下一天出村也有降雪信号。若有道路预警，未入村则取消入村。",
+    "出现积冰、落冰、雪崩风险、持续降水、能见度低或开放不明，留在安全住宿点。不得把装备当成通行许可。"
+  ],
+  "gear": {
+    "穿戴": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "背负": [
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26
+    ],
+    "随行": [
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47
+    ],
+    "寄存": [
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55
+    ],
+    "不带": []
+  },
+  "missing": [],
+  "gearNotes": [
+    "住店，无露营与炊事装备。按品类和模拟实物计重，寄存袋在下村客栈。",
+    "羽绒和备用干衣独立防水。重物贴背，壳衣、雨裤、手套和头灯放外侧，水瓶左右配平。",
+    "提前核托运和杖的收纳。充电宝验清晰 3C 标识、容量和召回批次，备用锂电池随身防短路。34 升容积待试装。"
+  ],
+  "cost": [
+    [
+      "往返机票及行李",
+      2000,
+      "模拟"
+    ],
+    [
+      "动车",
+      133,
+      "63 + 70"
+    ],
+    [
+      "住宿",
+      1500,
+      "6 晚 × 250"
+    ],
+    [
+      "餐饮",
+      840,
+      "7 天 × 120"
+    ],
+    [
+      "山区公路客运",
+      400,
+      "预留"
+    ],
+    [
+      "机场及市内公交",
+      200,
+      "预留"
+    ],
+    [
+      "门票",
+      100,
+      "预留"
+    ],
+    [
+      "景交",
+      396,
+      "试行价 198 × 2"
+    ],
+    [
+      "保险",
+      150,
+      "预留"
+    ]
+  ],
+  "reserve": 1000,
+  "emergency": {
+    "紧急": "在中国大陆遇险立即呼叫 110、119，伤病同时联系 120。不等约定时间，优先脱离眼前危险并听从调度。",
+    "求救话术": "云南省迪庆州德钦县云岭乡，下雨崩往神瀑的标识步道。最近路牌____。手机地图与坐标系____，经度____，纬度____，定位时间及精度____。全队____人，伤病____人，意识呼吸____。附近危险____，保暖和通信____，回拨____。勿把天气点当求救坐标。",
+    "高原不适与撤离": "开始两天轻活动。新发头痛伴恶心、眩晕或异常乏力，停止上升并求医。症状加重、静息气促、走不稳或意识异常应立即求救，在专业人员指导陪护下尽快安全下降。回香格里拉的公路不能当成下降路线。",
+    "客运询问草稿": "1 月 7 日从香格里拉到西当温泉停车场，9 日反向，是否有按座班车？请告知站点、换乘、行李与退改规则。公开线索为香格里拉 0887-8223501，德钦 0887-8413322，未致电核实。",
+    "向导与救援咨询草稿": "请确认神瀑开放边界、合规向导资质与收费、行程登记、救援值守和最近医疗点。景区票务咨询线索 0887-8414949，非救援电话。当天拍下入口救援牌，提前保存离线地图，备纸图。无信号时用可用卫星求救或请旁人代报，避免独自找路。",
+    "保险核实草稿": "本次 1 月 4–10 日，最高徒步约 3,800 米，交通可能更高。是否覆盖开放线路徒步、高原病、医疗、搜救和转运？请确认全程最高点、生效日期、限额、免责、事先授权、报案及延误续保。未投保。",
+    "给留守人": "每日抵店报平安。8 日 09:10 计划从下村出发，12:45 争取报告回转，原路返回。17:00 未报平安请立即联系同伴、客栈及景区。17:15 仍不明即报警，有异常立即报警，不等到点。"
+  },
+  "days": [
+    {
+      "date": "2027-01-04",
+      "route": "上海 → 丽江",
+      "stay": "丽江站附近 · 丽庭大酒店候选",
+      "details": "05:25 到虹桥 2 号航站楼站，05:45 市域机场线，约 06:25 到浦东机场。预留托运和安检。候选 9C6733，09:30 至 13:45。机场快线先询高铁站点，无则经古城南门按站牌转 18 或 105 路到丽江站。目标 17:30 入住。",
+      "meals": "过检后装水，机场午餐，抵达后晚餐。",
+      "fallback": "赶不上首班车则提前住机场或改签。",
+      "hike": null,
+      "links": [
+        [
+          "上海机场线",
+          "https://www.shanghai.gov.cn/nw17239/20260401/5131b375c3d44c22a2222266ede0a326.html"
+        ],
+        [
+          "航班",
+          "https://flights.ch.com/flight-date/SHA-LJG/"
+        ],
+        [
+          "住宿",
+          "https://m.ctrip.com/html5/hotel/hoteldetail/1880835.html"
+        ],
+        [
+          "机场快线",
+          "https://www.sohu.com/a/818162298_121117449"
+        ]
+      ],
+      "weigh": true,
+      "carryStored": true,
+      "stock": {
+        "water_ml": 1000
+      }
+    },
+    {
+      "date": "2027-01-05",
+      "route": "丽江适应海拔",
+      "stay": "原酒店续住",
+      "details": "10:00 后视情况坐公交至古城南门，在忠义市场附近短走 30 至 60 分钟，其余时间休息、试装和晾晒。",
+      "meals": "市区三餐，买耐放路餐和应急粮。",
+      "fallback": "不适就取消外出，必要时就医。",
+      "hike": null,
+      "links": [
+        [
+          "公交参考",
+          "https://travelnews.qunar.com/qa_strategy/lijiang-attractions-public-transport-flight-booking-guide"
+        ]
+      ],
+      "weigh": true,
+      "carryStored": true,
+      "stock": {
+        "water_ml": 1000
+      }
+    },
+    {
+      "date": "2027-01-06",
+      "route": "丽江 → 香格里拉",
+      "stay": "客运站附近 · 格林豪泰候选",
+      "details": "06:35 入站。D3429 07:30 至 08:54。询问 13 或 1 路至市客运中心。10:00 在汽车站核对迪庆交运双向车票和停车点，午后休息。",
+      "meals": "提前买早餐，在城内吃午晚餐，补齐进村午餐。",
+      "fallback": "返程不明则取消进村。",
+      "hike": null,
+      "links": [
+        [
+          "动车",
+          "https://train.qunar.com/train/tickets/lijiang-to-xianggelila/2027-01-06"
+        ],
+        [
+          "12306",
+          "https://mobile.12306.cn/weixin/wxcore/init"
+        ],
+        [
+          "公交",
+          "https://www.maigoo.com/goomai/735488.html"
+        ],
+        [
+          "住宿",
+          "https://hotels.ctrip.com/hotels/6728164.html"
+        ]
+      ],
+      "weigh": true,
+      "carryStored": true,
+      "stock": {
+        "water_ml": 1000
+      }
+    },
+    {
+      "date": "2027-01-07",
+      "route": "香格里拉 → 西当温泉 → 下村",
+      "stay": "日月星客栈候选",
+      "details": "目标 08:15 到汽车站。09:00 发、14:00 到西当温泉仅有旅客案例，冬季待核。抵达不晚于 14:30 且距景交末班至少一小时。凭实名预约核验身份，另买到下村的景交票，留候车及 45–60 分钟车程，目标 16:30 入住。",
+      "meals": "带路餐，向客栈落实晚饭、饮水、供暖及寄存。",
+      "fallback": "仅当早班经德钦全段核实且赶得上景交时分段走，否则留香格里拉。",
+      "hike": null,
+      "links": [
+        [
+          "旅客案例",
+          "https://trailheadchina.com/hikes/yubeng-village-trek/"
+        ],
+        [
+          "城际客运",
+          "https://www.yndaily.com/html/2026/yunxinwen_1030/145995.html"
+        ],
+        [
+          "景交",
+          "https://www.thepaper.cn/newsDetail_forward_34124897"
+        ],
+        [
+          "住宿",
+          "https://hotels.ctrip.com/hotels/123447074.html"
+        ]
+      ],
+      "weigh": true,
+      "carryStored": true,
+      "stock": {
+        "water_ml": 1000
+      }
+    },
+    {
+      "date": "2027-01-08",
+      "route": "下雨崩 ⇄ 神瀑允许观景处",
+      "stay": "下雨崩原客栈",
+      "details": "标识步道经林地、草坪和石板路，止于当日允许边界。资料约 12 公里，预算取 13 公里，下降按回程估。不得接近冰挂或瀑布下方。冰湖、神湖、尼色湖等禁入。",
+      "meals": "早晚餐在店，带两升水和免煮午餐与备用粮。",
+      "fallback": "遇冰雪、预警、未知路况或不适即取消，留在客栈，18:00 前复核出村车。",
+      "hike": {
+        "route": "下雨崩至神瀑允许观景处原路往返（仅干燥开放情形）",
+        "km": 13,
+        "up": 700,
+        "down": 700,
+        "high": 3800,
+        "terrain": "石阶栈道",
+        "start": "09:10",
+        "limit": "17:00",
+        "stop": 60,
+        "reserve": 60,
+        "roundtrip": true,
+        "localStart": true,
+        "localEnd": true,
+        "returnMove": 165,
+        "returnStop": 25,
+        "alternateTerrain": "冰雪",
+        "timeline": "07:30 早餐，检查公告、全员状态和装备。09:10 报平安出发。10:10 复核最慢成员。去程净走 180 分钟，休息 35 分钟，计划 12:45 回转。返程净走 150 分钟，停留 25 分钟。抵达即报平安。",
+        "exit": "若实际返回预计需 195 分钟，应提前至 12:20 折返，已到时限即便未到观景点也要回头。"
+      },
+      "links": [
+        [
+          "路线边界",
+          "https://www.thepaper.cn/newsDetail_forward_32754016"
+        ]
+      ],
+      "events": [
+        {
+          "name": "回转前累计消耗（示例）",
+          "food_g": -290,
+          "water_ml": -800,
+          "fuel_g": 0
+        },
+        {
+          "name": "回下村后累计再扣（示例）",
+          "food_g": -160,
+          "water_ml": -700,
+          "fuel_g": 0
+        }
+      ]
+    },
+    {
+      "date": "2027-01-09",
+      "route": "下村 → 西当温泉 → 香格里拉",
+      "stay": "香格里拉站旁 · 麗枫候选",
+      "details": "07:00 早餐取行李，目标 08:00 到站，最迟 08:30 已发车，09:30 抵停车场，优先直达。分段算例为 10:15 到 12:15 西当温泉往德钦，13:30 到 17:30 德钦往香格里拉。均为倒推询票目标，未核售票。",
+      "meals": "带午餐和应急粮，晚餐在城里。",
+      "fallback": "停运则就近安全加住，通知留守人并改签。不要走峡谷追车。",
+      "hike": null,
+      "links": [
+        [
+          "乘客案例",
+          "https://www.reddit.com/r/chinatravel/comments/1wpx2a8/yubeng_road_update_25_september_xidangyubeng_road/"
+        ],
+        [
+          "住宿",
+          "https://hotels.ctrip.com/hotels/125606449.html"
+        ]
+      ],
+      "weigh": true,
+      "carryStored": true,
+      "stock": {
+        "water_ml": 1000
+      }
+    },
+    {
+      "date": "2027-01-10",
+      "route": "香格里拉 → 丽江 → 浦东 → 虹桥",
+      "stay": "回到上海",
+      "details": "06:30 到站。D3416 07:22 至 08:32。丽江站乘公交到古城南门换机场大巴，约 12:00 到机场。9C6734 14:30 至 17:45。取包后乘市域机场线，预计 19:30 回虹桥。",
+      "meals": "打包早餐，机场午餐，抵沪后晚餐。",
+      "fallback": "若换 D640 晚车须先改签航班。晚抵防错过 22:15 机场线末班。",
+      "hike": null,
+      "links": [
+        [
+          "动车",
+          "https://train.qunar.com/train/tickets/xianggelila-to-lijiang/2027-01-10"
+        ],
+        [
+          "航班",
+          "https://flights.ch.com/flight-date/LJG-SHA/"
+        ],
+        [
+          "机场巴士",
+          "https://www.lijiang.cn/news/other/article/143597.html"
+        ],
+        [
+          "末班车",
+          "https://www.shanghai.gov.cn/nw17239/20260401/5131b375c3d44c22a2222266ede0a326.html"
+        ]
+      ],
+      "weigh": true,
+      "carryStored": true,
+      "stock": {
+        "water_ml": 1000
+      }
+    }
+  ],
+  "weatherNote": "2026 年 12 月 31 日 16:50 获取 Open-Meteo 数据，依 CC BY 4.0 摘取。下村参考点 28.39261°N、98.79272°E，以不同高度估算。高处并非神瀑观测点，新雪量不是积雪深度。1 月 8 日下村理论日出 08:18，日落 18:44，山谷可能提前变暗。提前 72 小时、24 小时及当天复核。",
+  "costNote": "人民币，按一人独住估算。向导、装备、住处至虹桥及潜在救援费用另计。",
+  "supplyNote": "转场用寄存袋加 1 L 水和 700 g 食品举例，每天重补，尚未实测。D5 早饭后备卷饼 260 g、果干与能量棒等 190 g、独立备用餐 250 g，包装随身带回。回村若剩应急餐 250 g，次日需补 450 g 食物。全段不指望路边补给。若只有 1 L 可靠饮水，按示例差 1 L，先补齐再走。若需 3 L，缺 0.5 L 容量且至少超出 268 g，应重新安排。食水按个人实际需求核算。"
+}

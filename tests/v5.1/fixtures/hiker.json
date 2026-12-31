@@ -1,0 +1,23 @@
+{
+  "gear": [],
+  "log": [
+    {
+      "name": "虚构的旧山径",
+      "route": "",
+      "date": "",
+      "km": 10,
+      "up": 500,
+      "down": 500,
+      "high": 1400,
+      "load": 6,
+      "minutes": 240,
+      "terrain": "普通山径",
+      "effort": "适中",
+      "outcome": "完成",
+      "day": 1,
+      "notes": ""
+    }
+  ],
+  "preferences": {},
+  "simulated": true
+}

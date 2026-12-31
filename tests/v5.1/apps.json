@@ -1,0 +1,67 @@
+{
+  "checked": "2026-12-31",
+  "scope": "官网及中国区应用商店开发者说明。未安装应用或验证具体机型。",
+  "report": [
+    {
+      "url": "https://www.2bulu.com/about/app_download2.htm",
+      "opened": true,
+      "title": "户外助手官方下载，支持安卓和ios--两步路户外网"
+    },
+    {
+      "url": "https://apps.apple.com/cn/app/%E4%B8%AD%E5%9B%BD%E5%A4%A9%E6%B0%94-%E5%A4%A9%E6%B0%94%E9%A2%84%E6%8A%A5%E9%99%8D%E6%B0%B4%E7%B2%BE%E5%87%86%E6%9F%A5%E8%AF%A2/id457959333",
+      "opened": true,
+      "title": "‎中国天气-天气预报降水精准查询 App - App Store"
+    },
+    {
+      "url": "https://www.planitphoto.com/zh/live",
+      "opened": true,
+      "title": "PlanIt Live — Your sky, right here, right now"
+    },
+    {
+      "url": "https://www.nps.gov/articles/hiking-safety.htm",
+      "opened": true,
+      "title": "Hike Smart (U.S. National Park Service)"
+    },
+    {
+      "url": "https://www.nps.gov/articles/gtgtripplan.htm/index.htm",
+      "opened": true,
+      "title": "Trip Plan (U.S. National Park Service)"
+    },
+    {
+      "url": "https://www.sport.gov.cn/n20001280/n20001265/n20067533/c30279852/content.html",
+      "opened": true,
+      "title": "中国登山协会发布元旦登山户外安全提示_国家体育总局",
+      "method": "搜索结果正文已读，Invoke-WebRequest 复查 HTTP 200 和文章标题通过。"
+    },
+    {
+      "url": "https://www.conghua.gov.cn/zfjg/gzsgajchqfj/zwgk/zfxxgkml/gzdt/content/post_11034341.html",
+      "opened": true,
+      "title": "工作动态 - 广州市从化区人民政府门户网站"
+    },
+    {
+      "url": "https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/high-altitude-travel-and-altitude-illness.html",
+      "opened": true,
+      "title": "High-Altitude Travel and Altitude Illness | CDC Yellow Book™"
+    },
+    {
+      "url": "https://www.yantai.gov.cn/art/2024/1/19/art_81516_3172429.html",
+      "opened": true,
+      "title": "〖健康科普〗寒冷天气，长时间户外活动、徒步旅行时，警惕这个症状！"
+    },
+    {
+      "url": "https://www.2bulu.com/community/gotohuatinfo.htm?hotArticleId=14&id=18154",
+      "opened": true,
+      "title": "两步路离线地图使用说明。界面随版本而变，报告不写死按钮路径。"
+    },
+    {
+      "url": "https://apps.apple.com/cn/app/id646277024",
+      "opened": true,
+      "title": "两步路中国商店开发者页，核实免费和内购。"
+    },
+    {
+      "url": "https://apps.apple.com/cn/app/planit%E5%B7%A7%E6%91%84%E7%8E%B0%E5%9C%BA%E7%89%88-%E6%91%84%E5%BD%B1%E7%8E%B0%E5%9C%BA%E5%88%A9%E5%99%A8/id1455712879?platform=watch",
+      "opened": true,
+      "title": "巧摄现场版中国商店开发者页，核实日出日落与太阳方位说明。"
+    }
+  ]
+}

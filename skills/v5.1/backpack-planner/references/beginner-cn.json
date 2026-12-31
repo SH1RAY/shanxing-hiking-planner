@@ -1,0 +1,128 @@
+{
+  "checked": "2026-12-31",
+  "apps": [
+    {
+      "name": "两步路户外助手",
+      "job": "离线看路与记录轨迹",
+      "steps": "先核实开放路线，再下载轨迹和沿途离线地图。出发前关闭移动网络和 Wi-Fi，保留定位，重开应用并放大查看路口。测试后恢复联网。",
+      "limits": "免费下载，有内购。若地图空白，先补下载。旧轨迹不代表今天能走，另备纸图。",
+      "url": "https://www.2bulu.com/about/app_download2.htm"
+    },
+    {
+      "name": "中国天气",
+      "job": "逐小时预报与县级预警",
+      "steps": "搜索目的地所在县，看去程、徒步和返程各时段的预报及预警。出发前联网刷新，截图保留发布时间。",
+      "limits": "链接为中国区 iPhone 免费版。县城预报不能代替高处实况，断网后看不到新预警。",
+      "url": "https://apps.apple.com/cn/app/%E4%B8%AD%E5%9B%BD%E5%A4%A9%E6%B0%94-%E5%A4%A9%E6%B0%94%E9%A2%84%E6%8A%A5%E9%99%8D%E6%B0%B4%E7%B2%BE%E5%87%86%E6%9F%A5%E8%AF%A2/id457959333"
+    },
+    {
+      "name": "巧摄现场版",
+      "job": "查看日照方向与拍摄时段",
+      "steps": "到场先在安全位置站定，核对当前位置、日期、日出日落和太阳方位，再决定镜头朝向。",
+      "limits": "官网提供免费版。山脊和云层会遮光，错过好光也不越界、不推迟折返。",
+      "url": "https://www.planitphoto.com/zh/live"
+    }
+  ],
+  "tips": [
+    {
+      "stage": "出发前",
+      "title": "先选能退的短线",
+      "action": "第一次优先选开放、标识清楚、全队能完成的路线。先找好退出点，再决定要不要走全程。",
+      "url": "https://www.nps.gov/articles/hiking-safety.htm"
+    },
+    {
+      "stage": "出发前",
+      "title": "背齐装备试走",
+      "action": "穿实际鞋袜，背上装好水和路餐的包在住处附近试走。若磨脚或压肩，先调整，再决定路线长度。",
+      "url": "https://www.nps.gov/articles/hiking-safety.htm"
+    },
+    {
+      "stage": "出发前",
+      "title": "给留守人一份行程",
+      "action": "把入口、出口、同行者、预计返回时间和备用路线发给一位不同行的亲友，约好失联时怎么做。",
+      "url": "https://www.nps.gov/articles/gtgtripplan.htm/index.htm"
+    },
+    {
+      "stage": "上路",
+      "title": "问清当天能走到哪",
+      "action": "在入口核对公告和天气，问工作人员最晚返回时间。若遇管控，按现场要求调整或取消。",
+      "url": "https://www.sport.gov.cn/n20001280/n20001265/n20067533/c30279852/content.html"
+    },
+    {
+      "stage": "上路",
+      "title": "检查伸手能拿的物品",
+      "action": "试亮头灯，确认备用电源有电。水、路餐、防雨层和急救物品放在不用翻空背包就能拿到的位置。",
+      "url": "https://www.nps.gov/articles/hiking-safety.htm"
+    },
+    {
+      "stage": "途中",
+      "title": "按最慢队友的速度走",
+      "action": "让走得慢的同伴靠前，岔路口等齐再走。发现队友掉队，先在安全处停下联系，不分头冒进。",
+      "url": "https://www.nps.gov/articles/hiking-safety.htm"
+    },
+    {
+      "stage": "途中",
+      "title": "先算回程再拍照",
+      "action": "按实际速度复核余下返程时间，把休息、拍照和换车都算进去。到了折返时间就回头，即使还没到观景点。",
+      "url": "https://www.nps.gov/articles/hiking-safety.htm"
+    },
+    {
+      "stage": "途中",
+      "title": "离开湿滑边缘",
+      "action": "拍照先站稳再举手机。不要边取景边倒退，远离崖边、湿滑岩石和急流，不翻越护栏。",
+      "url": "https://www.nps.gov/articles/hiking-safety.htm"
+    },
+    {
+      "stage": "迷路",
+      "title": "停下并及时求助",
+      "action": "在中国大陆迷路或遇险，立即拨打 110，说明最后路标、定位和人员状况。在安全处等候并听从指引，不盲目下沟。",
+      "url": "https://www.conghua.gov.cn/zfjg/gzsgajchqfj/zwgk/zfxxgkml/gzdt/content/post_11034341.html"
+    },
+    {
+      "stage": "返程",
+      "title": "报平安别等回家",
+      "action": "到达约定出口就告诉留守人。若临时改走备用路线或改住别处，尽早同步新地点和下一次联络时间。",
+      "url": "https://www.nps.gov/articles/gtgtripplan.htm/index.htm"
+    }
+  ],
+  "highland": [
+    {
+      "stage": "高原",
+      "title": "先留出适应时间",
+      "action": "分阶段升高住宿海拔。刚到高处的前 48 小时只做轻活动，避免饮酒。平时走得快也可能出现高原反应。",
+      "url": "https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/high-altitude-travel-and-altitude-illness.html"
+    },
+    {
+      "stage": "高原",
+      "title": "头痛伴恶心时停升",
+      "action": "到高处后新发头痛，伴眩晕、恶心或异常乏力，停止上升，告知同伴并寻求医疗评估。症状未消退前不要继续上升。",
+      "url": "https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/high-altitude-travel-and-altitude-illness.html"
+    },
+    {
+      "stage": "高原",
+      "title": "识别紧急信号",
+      "action": "如出现静息气促、走不稳、意识异常或症状加重，立即求救，在专业指导和同伴陪护下尽快安全下降就医。",
+      "url": "https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/high-altitude-travel-and-altitude-illness.html"
+    }
+  ],
+  "winter": [
+    {
+      "stage": "冬季",
+      "title": "把天黑前撤离算进去",
+      "action": "冬季日照短，提前核实道路、积雪和结冰。缺乏冰雪经验时，若路况不明或步道结冰，取消该段。",
+      "url": "https://www.sport.gov.cn/n20001280/n20001265/n20067533/c30279852/content.html"
+    },
+    {
+      "stage": "冬季",
+      "title": "别穿着湿衣服挨冻",
+      "action": "备用干衣单独防水。衣物湿透或持续发抖时，尽快避风避雨，换上干衣保暖。疑似失温立即求救。",
+      "url": "https://www.yantai.gov.cn/art/2024/1/19/art_81516_3172429.html"
+    },
+    {
+      "stage": "冬季",
+      "title": "不靠近冰面和激流",
+      "action": "远离瀑布下方和湿滑岩石。遇结冰、暴涨或深浅不明的溪流不涉水，先在安全处重新评估撤离。",
+      "url": "https://www.nps.gov/articles/hiking-safety.htm"
+    }
+  ]
+}

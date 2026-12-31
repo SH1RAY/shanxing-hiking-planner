@@ -1,0 +1,4 @@
+interface:
+  display_name: "山行 · 徒步规划师"
+  short_description: "根据装备与履历安排徒步往返，含总预算、带图机位、户外 App 和新手提示"
+  default_prompt: "请用 $backpack-planner 结合我的山行资料，按出发地、目的地和时间制作含预算、拍摄机位参考图、户外 App、新手建议和撤退预案的完整计划。"
