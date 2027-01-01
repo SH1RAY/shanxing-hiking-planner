@@ -1,0 +1,743 @@
+{
+  "origin": "上海",
+  "destination": "雨崩",
+  "start": "2027-01-04",
+  "end": "2027-01-10",
+  "profile": "6562f3a08b15b712394a",
+  "checked": "2027-01-01",
+  "options": {
+    "mode": "公共交通与景区接驳",
+    "stay": "村内客栈",
+    "party": "按一人核价，结伴行走",
+    "capacity_ml": 2500,
+    "limit_g": 9000,
+    "maxKm": 14,
+    "maxUp": 800,
+    "maxMove": 360,
+    "condition": "与平时相近"
+  },
+  "summary": "第 5 天神瀑段暂缓。高处有雨雪和结冰风险，第 6 天出村也可能受雪影响。未确认双向车位和通行条件前，先留在香格里拉。",
+  "gates": {
+    "通行许可": "待核",
+    "往返衔接": "待核",
+    "天气路况": "停行",
+    "住宿补给": "待核",
+    "队伍状态": "待核"
+  },
+  "checks": [
+    "先确认 1 月 9 日能出村，再定进村车和实名预约。",
+    "查开闭园、步道边界、首末班与停运退改。",
+    "向客栈确认供暖、饮水、寄存和退房时间。",
+    "约好同伴和留守人，核实保险及应急联络。"
+  ],
+  "sources": {
+    "许可": [
+      [
+        "实名预约公告",
+        "https://www.thepaper.cn/newsDetail_forward_34784666"
+      ],
+      [
+        "禁入通告",
+        "https://www.thepaper.cn/newsDetail_forward_33085173"
+      ]
+    ],
+    "路线": [
+      [
+        "文旅部门说明",
+        "https://www.thepaper.cn/newsDetail_forward_32754016"
+      ],
+      [
+        "神瀑路线数据",
+        "https://www.2bulu.com/community/gotohuatinfo.htm?id=SNigJn5Iet1w7i76dm%2Fh3w%3D%3D"
+      ],
+      [
+        "徒步实记",
+        "https://pjhubs.com/2026/11/10/travel52/"
+      ],
+      [
+        "冬季风险案例",
+        "https://www.ctdsb.net/c1716_202502/2372027.html"
+      ]
+    ],
+    "交通": [
+      [
+        "民航局充电宝规定",
+        "https://www.caac.gov.cn/cms_files/filemanager/2113174473/caachistory/XWZX/MHYW/202506/t20250626_227805.html"
+      ],
+      [
+        "行李规则",
+        "https://help.ch.com/List/4cfd1a8a9ebe45b1b2ddf33788f0e5f5.html"
+      ],
+      [
+        "接驳运营采访",
+        "https://www.thepaper.cn/newsDetail_forward_34124897"
+      ]
+    ],
+    "住宿": [
+      [
+        "下村备选客栈",
+        "https://hotels.ctrip.com/hotels/2230101.html"
+      ],
+      [
+        "下雨崩日月星客栈",
+        "https://hotels.ctrip.com/hotels/123447074.html"
+      ]
+    ],
+    "天气": [
+      [
+        "Open-Meteo",
+        "https://open-meteo.com/en/docs"
+      ],
+      [
+        "CC许可",
+        "https://creativecommons.org/licenses/by/4.0/"
+      ],
+      [
+        "官方预警",
+        "https://www.weather.com.cn/alarm/index.shtml"
+      ],
+      [
+        "下村参考点",
+        "https://mapcarta.com/N1693407321"
+      ],
+      [
+        "丽江",
+        "https://api.open-meteo.com/v1/forecast?latitude=26.87&longitude=100.23&daily=temperature_2m_max%2Ctemperature_2m_min%2Cweather_code%2Cprecipitation_sum%2Csnowfall_sum%2Cwind_gusts_10m_max%2Csunrise%2Csunset&timezone=Asia%2FShanghai&forecast_days=16&wind_speed_unit=kmh&elevation=2400"
+      ],
+      [
+        "香格里拉",
+        "https://api.open-meteo.com/v1/forecast?latitude=27.82&longitude=99.7&daily=temperature_2m_max%2Ctemperature_2m_min%2Cweather_code%2Cprecipitation_sum%2Csnowfall_sum%2Cwind_gusts_10m_max%2Csunrise%2Csunset&timezone=Asia%2FShanghai&forecast_days=16&wind_speed_unit=kmh&elevation=3200"
+      ],
+      [
+        "下村",
+        "https://api.open-meteo.com/v1/forecast?latitude=28.39261&longitude=98.79272&daily=temperature_2m_max%2Ctemperature_2m_min%2Cweather_code%2Cprecipitation_sum%2Csnowfall_sum%2Cwind_gusts_10m_max%2Csunrise%2Csunset&timezone=Asia%2FShanghai&forecast_days=16&wind_speed_unit=kmh&elevation=3050"
+      ],
+      [
+        "高处模拟",
+        "https://api.open-meteo.com/v1/forecast?latitude=28.39261&longitude=98.79272&daily=temperature_2m_max%2Ctemperature_2m_min%2Cweather_code%2Cprecipitation_sum%2Csnowfall_sum%2Cwind_gusts_10m_max%2Csunrise%2Csunset&timezone=Asia%2FShanghai&forecast_days=16&wind_speed_unit=kmh&elevation=3800"
+      ],
+      [
+        "德钦县趋势",
+        "https://www.weather.com.cn/weather15d/101291302.shtml"
+      ]
+    ],
+    "应急": [
+      [
+        "云南省应急管理厅",
+        "https://yjglt.yn.gov.cn/html/2026/kpzrzh_0512/4033008.html"
+      ],
+      [
+        "高海拔指南",
+        "https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/high-altitude-travel-and-altitude-illness.html"
+      ],
+      [
+        "客运站",
+        "https://touch.go.qunar.com/utilinfo/502?destId=297141&destType=1"
+      ],
+      [
+        "德钦站",
+        "https://www.sohu.com/a/819303272_635242"
+      ],
+      [
+        "景区咨询",
+        "https://you.ctrip.com/sight/deqin2178/75427.html"
+      ]
+    ],
+    "保险": [
+      [
+        "条款提示",
+        "https://www.cpic.com.cn/c/2020-09-04/1606030.shtml?catalogId=17767"
+      ],
+      [
+        "险种查询",
+        "https://www.2bulu.com/insurance/insurance_type_search.htm"
+      ]
+    ],
+    "预算": [
+      [
+        "景交试行价",
+        "https://www.thepaper.cn/newsDetail_forward_34124897"
+      ],
+      [
+        "动车核价",
+        "https://mobile.12306.cn/weixin/wxcore/init"
+      ]
+    ],
+    "机位": [
+      [
+        "雨崩实拍图库 · 摄影地仅作区域参考",
+        "https://commons.wikimedia.org/wiki/Category:Yubeng_Village,_Deqin"
+      ],
+      [
+        "景区边界",
+        "https://www.thepaper.cn/newsDetail_forward_33085173"
+      ]
+    ]
+  },
+  "notes": [
+    "从上海虹桥 2 号航站楼站出发并返回。按 1 人独住核价，徒步须结伴。第 5 天的数据只用于模拟步道干燥、获准通行时的用时和背重。"
+  ],
+  "weather": [
+    [
+      "01-04",
+      "丽江 2400m",
+      "1.4～18.1℃",
+      "0 mm\n雪 0 cm",
+      "46.4 km/h\n预警待查",
+      "防风防晒"
+    ],
+    [
+      "01-05",
+      "丽江 2400m",
+      "1.8～17.2℃",
+      "0 mm\n雪 0 cm",
+      "59.8 km/h\n预警待查",
+      "防风防晒"
+    ],
+    [
+      "01-06",
+      "香格里拉 3200m",
+      "-4.3～4.6℃",
+      "3.9 mm\n雪 1.96 cm",
+      "39.6 km/h\n预警待查",
+      "查降雪和路况"
+    ],
+    [
+      "01-07",
+      "下村 3050m",
+      "-4.5～10.1℃",
+      "0 mm\n雪 0 cm",
+      "43.6 km/h\n预警待查",
+      "查道路及停运"
+    ],
+    [
+      "01-08",
+      "下村 3050m",
+      "-1.7～7.9℃",
+      "3 mm\n雪 0 cm",
+      "47.5 km/h\n预警待查",
+      "查道路及停运"
+    ],
+    [
+      "01-08",
+      "高处 3800m",
+      "-7.1～0.8℃",
+      "0.9 mm\n雪 0.63 cm",
+      "39.6 km/h\n预警待查",
+      "暂缓徒步"
+    ],
+    [
+      "01-09",
+      "下村 3050m",
+      "-4.9～7.5℃",
+      "8.7 mm\n雪 2.87 cm",
+      "36 km/h\n预警待查",
+      "查出村车"
+    ],
+    [
+      "01-09",
+      "香格里拉 3200m",
+      "-5.7～5.5℃",
+      "1.2 mm\n雪 0.7 cm",
+      "34.6 km/h\n预警待查",
+      "保暖与适应"
+    ],
+    [
+      "01-10",
+      "丽江 2400m",
+      "-0.4～16.1℃",
+      "0 mm\n雪 0 cm",
+      "42.1 km/h\n预警待查",
+      "防风防晒"
+    ]
+  ],
+  "alerts": [
+    "按本次测试，1 月 8 日不走神瀑线。1 月 9 日下村有降雪信号，若出村交通未确认，1 月 7 日就不要进村。",
+    "低温或降水时备好防水外层、手套、羽绒和干衣。遇结冰、落冰、能见度差、封闭或路况不明，留在安全住宿点。"
+  ],
+  "gear": {
+    "穿戴": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "背负": [
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26
+    ],
+    "随行": [
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47
+    ],
+    "寄存": [
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55
+    ],
+    "不带": []
+  },
+  "missing": [],
+  "gearNotes": [
+    "住客栈，不带帐篷、炉具和燃料。第 5 天按客栈可寄存 1.426 千克行李试算。无法寄存时背重 9.694 千克，超过模拟上限 694 克。",
+    "羽绒和备用干衣独立防水。重物贴背，壳衣、雨裤、手套和头灯放外侧，水瓶左右配平。",
+    "提前核托运和杖的收纳。充电宝验清晰 3C 标识、容量和召回批次，备用锂电池随身防短路。34 升容积待试装。"
+  ],
+  "cost": [],
+  "reserve": null,
+  "emergency": {
+    "紧急": "在中国大陆遇险立即呼叫 110、119，伤病同时联系 120。不等约定时间，优先脱离眼前危险并听从调度。",
+    "求救话术": "我在云南省迪庆州____县（市），最近的地名或路牌____。定位时间____，坐标系____，经度____，纬度____，精度____。全队____人，伤病____人，意识和呼吸____，周边危险____，回拨电话____。请按实际位置填写，勿使用天气参考点。",
+    "高原不适与撤离": "开始两天轻活动。新发头痛伴恶心、眩晕或异常乏力，停止上升并求医。症状加重、静息气促、走不稳或意识异常应立即求救，在专业人员指导陪护下尽快安全下降。回香格里拉的公路不能当成下降路线。",
+    "客运询问草稿": "1 月 7 日从香格里拉到西当温泉停车场，9 日反向，是否有按座班车？请告知站点、换乘、行李与退改规则。公开线索为香格里拉 0887-8223501，德钦 0887-8413322，未致电核实。",
+    "向导与救援咨询草稿": "请确认神瀑开放边界、合规向导资质与收费、行程登记、救援值守和最近医疗点。景区票务咨询线索 0887-8414949，非救援电话。当天拍下入口救援牌，提前保存离线地图，备纸图。无信号时用可用卫星求救或请旁人代报，避免独自找路。",
+    "保险核实草稿": "本次 1 月 4–10 日，最高徒步约 3,800 米，交通可能更高。是否覆盖开放线路徒步、高原病、医疗、搜救和转运？请确认全程最高点、生效日期、限额、免责、事先授权、报案及延误续保。未投保。",
+    "给留守人": "每天抵店报平安。1 月 8 日神瀑段暂缓，不按示例时间出发。当天 09:00 前告知实际住宿点及同行人，17:00 再报平安。若未收到消息，立即联系同行人、客栈与景区。17:15 仍无法确认安全就报警。有异常立即报警，不等到点。"
+  },
+  "days": [
+    {
+      "date": "2027-01-04",
+      "route": "上海 → 丽江",
+      "stay": "丽江站附近 · 丽庭大酒店候选",
+      "details": "05:25 到虹桥 2 号航站楼站，计划乘 05:45 市域机场线，约 06:25 到浦东机场。预留托运和安检时间。候选 9C6733，09:30 起飞，13:45 到丽江。先问机场大巴能否到丽江站，否则经古城南门按站牌转公交，争取 17:30 入住。",
+      "meals": "过检后装水，机场午餐，抵达后晚餐。",
+      "fallback": "提前核实首班机场线、航班及行李额度。赶不上就提前住机场附近或改签。",
+      "hike": null,
+      "links": [
+        [
+          "上海机场线",
+          "https://www.shanghai.gov.cn/nw17239/20260401/5131b375c3d44c22a2222266ede0a326.html"
+        ],
+        [
+          "9C6733 班期",
+          "https://flights.ch.com/flight-date/num-9C6733/"
+        ],
+        [
+          "住宿",
+          "https://m.ctrip.com/html5/hotel/hoteldetail/1880835.html"
+        ],
+        [
+          "机场快线",
+          "https://www.sohu.com/a/818162298_121117449"
+        ]
+      ],
+      "weigh": true,
+      "carryStored": true,
+      "stock": {
+        "water_ml": 1000
+      }
+    },
+    {
+      "date": "2027-01-05",
+      "route": "丽江适应海拔",
+      "stay": "原酒店续住",
+      "details": "10:00 后视状态坐公交至古城南门，在忠义市场附近轻松走 30 至 60 分钟。下午试背，检查防水、头灯和离线地图。晚上核实次日火车和天气。",
+      "meals": "市区三餐，买耐放路餐和应急粮。",
+      "fallback": "不适就取消外出，必要时就医。",
+      "hike": null,
+      "links": [
+        [
+          "公交参考",
+          "https://travelnews.qunar.com/qa_strategy/lijiang-attractions-public-transport-flight-booking-guide"
+        ]
+      ],
+      "weigh": true,
+      "carryStored": true,
+      "stock": {
+        "water_ml": 1000
+      }
+    },
+    {
+      "date": "2027-01-06",
+      "route": "丽江 → 香格里拉",
+      "stay": "客运站附近 · 格林豪泰候选",
+      "details": "06:35 到丽江站。候选 D3429，07:30 出发，08:54 到香格里拉，以 12306 为准。按站牌转公交至客运站。10:00 询问西当温泉往返班次、停靠点和退改条件。午后休息，18:00 前决定是否取消进村。",
+      "meals": "提前买早餐，在城内吃午晚餐，补齐进村午餐。",
+      "fallback": "回程车、路况或预约有一项没落实，就不进村。确认香格里拉能否续住，保留返程车票。",
+      "hike": null,
+      "links": [
+        [
+          "动车",
+          "https://train.qunar.com/train/tickets/lijiang-to-xianggelila/2027-01-06"
+        ],
+        [
+          "12306",
+          "https://mobile.12306.cn/weixin/wxcore/init"
+        ],
+        [
+          "公交",
+          "https://www.maigoo.com/goomai/735488.html"
+        ],
+        [
+          "住宿",
+          "https://hotels.ctrip.com/hotels/6728164.html"
+        ]
+      ],
+      "weigh": true,
+      "carryStored": true,
+      "stock": {
+        "water_ml": 1000
+      }
+    },
+    {
+      "date": "2027-01-07",
+      "route": "香格里拉 → 西当温泉 → 下雨崩（待确认）",
+      "stay": "下雨崩日月星客栈或香格里拉续住",
+      "details": "仅在通行、往返车位和住宿都确认后进村。08:15 到站，争取 09:00 出发、14:00 到西当温泉。这是询票目标，冬季班次待核。最迟 14:30 到停车场，且距末班接驳至少 1 小时。核验实名预约，另购下村接驳票，车程预留 45 至 60 分钟，争取 16:30 入住。公共区允许拍照时可停 8 分钟。",
+      "meals": "带路餐，落实晚饭、饮水、供暖和寄存。",
+      "fallback": "出发前未确认就留在香格里拉。中途停运请车站安排安全返程或住宿，不自行绕行。",
+      "hike": null,
+      "links": [
+        [
+          "旅客案例",
+          "https://trailheadchina.com/hikes/yubeng-village-trek/"
+        ],
+        [
+          "城际客运",
+          "https://www.yndaily.com/html/2026/yunxinwen_1030/145995.html"
+        ],
+        [
+          "景交",
+          "https://www.thepaper.cn/newsDetail_forward_34124897"
+        ],
+        [
+          "住宿",
+          "https://hotels.ctrip.com/hotels/123447074.html"
+        ],
+        [
+          "实名预约要求",
+          "https://www.thepaper.cn/newsDetail_forward_34784666"
+        ]
+      ],
+      "weigh": true,
+      "carryStored": true,
+      "stock": {
+        "water_ml": 1000
+      },
+      "photos": [
+        {
+          "title": "下村屋顶与山谷",
+          "access": "待核",
+          "minutes": 8,
+          "included": true,
+          "stand": "办好入住后，在客栈允许使用的平坦公共区站定。",
+          "face": "面向能同时看到屋顶与山脊的谷口，避开住客窗户。",
+          "light": "下午尚有自然光时，云盖住山顶就拍村屋。",
+          "frame": "手机横幅 1×。屋顶放在下方约五分之一，点亮处对焦，保住云层细节。",
+          "skip": "到店太晚、地面湿滑或需进入私人院落时不拍。",
+          "origin": "实拍参考",
+          "file": "p23.jpg",
+          "description": "高山与村屋",
+          "author": "christiali",
+          "taken": "2013-05-06",
+          "credit": "原图 23",
+          "url": "https://commons.wikimedia.org/wiki/File:Deqen,_Yunnan,_China_-_panoramio_(23).jpg",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-08",
+      "route": "下雨崩 ⇄ 神瀑观景处（暂缓）",
+      "stay": "在已确认的住处续住",
+      "details": "本次按取消徒步安排。已进村就留在客栈，未进村就留在香格里拉。09:00 报平安，午后检查衣物和返程票，17:00 再联系留守人。第 5 页仅模拟干燥、开放时的步行用时。按标识步道原路往返，资料约 12 公里，估时按 13 公里，止于允许观景处。冰湖、神湖、尼色湖不作备选。\n拍照试算　若回程额外停留拍照25分钟，全天停留由 60 增至 85 分钟。即使改为 09:05 出发，预计 12:40 才能往回走，仍比最晚折返时间 12:25 晚 15 分钟。",
+      "meals": "在住处用餐。仅在徒步对照方案中携带 2 升水、免煮午餐和备用粮。",
+      "fallback": "本次暂缓。遇冰雪、预警、路况不明或身体不适就取消。18:00 前复核出村车。",
+      "hike": {
+        "route": "下雨崩至神瀑允许观景处原路往返（仅干燥开放情形）",
+        "km": 13,
+        "up": 700,
+        "down": 700,
+        "high": 3800,
+        "terrain": "石阶栈道",
+        "start": "09:10",
+        "limit": "17:00",
+        "stop": 60,
+        "reserve": 60,
+        "roundtrip": true,
+        "localStart": true,
+        "localEnd": true,
+        "outboundMove": 180,
+        "returnMove": 165,
+        "returnStop": 25,
+        "alternateTerrain": "冰雪",
+        "timeline": "仅供复测。07:30 核查条件，09:10 出发，10:10 检查全队状态。去程步行 180 分钟，停留 35 分钟（含拍照 5 分钟）。回程步行预计 150 分钟，为稳妥按 165 分钟倒推折返时间。回程停留 25 分钟。",
+        "exit": "回程若需步行 195 分钟，最迟 12:20 就要往回走，即使还没到目标点。"
+      },
+      "links": [
+        [
+          "路线边界",
+          "https://www.thepaper.cn/newsDetail_forward_32754016"
+        ],
+        [
+          "未开放区域通告",
+          "https://www.thepaper.cn/newsDetail_forward_33085173"
+        ]
+      ],
+      "events": [
+        {
+          "name": "折返前共消耗（示例）",
+          "food_g": -290,
+          "water_ml": -800,
+          "fuel_g": 0
+        },
+        {
+          "name": "回下村后累计再扣（示例）",
+          "food_g": -160,
+          "water_ml": -700,
+          "fuel_g": 0
+        }
+      ],
+      "photos": [
+        {
+          "title": "林缘前景与远山",
+          "access": "待核",
+          "minutes": 3,
+          "included": true,
+          "stand": "只在步道允许停留的宽处取景，双脚留在铺装面。",
+          "face": "沿开阔处看向远处的林线，前景可用路旁的树干。",
+          "light": "去程遇到柔和侧光就拍，无需等动物出现。",
+          "frame": "横幅 1×。把前景放在左下交点，给山脊留空间。遇到动物保持距离。",
+          "skip": "挡路、需踩入草地或动物靠近时跳过。",
+          "origin": "实拍参考",
+          "file": "p42.jpg",
+          "description": "草地双马与林线",
+          "author": "christiali",
+          "taken": "2013-05-06",
+          "credit": "原图 42",
+          "url": "https://commons.wikimedia.org/wiki/File:Deqen,_Yunnan,_China_-_panoramio_(42).jpg",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+        },
+        {
+          "title": "观景边界内远看水线",
+          "access": "待核",
+          "minutes": 2,
+          "included": true,
+          "stand": "止于景区允许的远观处，选择远离落冰区的平地。",
+          "face": "从侧前方找明亮水线与深色崖壁的交界。",
+          "light": "只用抵达时的光线，山间逆光时压低曝光。",
+          "frame": "竖幅 2× 或主摄裁切。水线靠右，保留岩壁。样片只示意构图，勿复刻仰拍站位。",
+          "skip": "无法确认开放、落冰、看不见水线或接近折返时间，立即放弃。",
+          "origin": "实拍参考",
+          "file": "p37.jpg",
+          "description": "逆光崖壁飞瀑",
+          "author": "christiali",
+          "taken": "2013-05-06",
+          "credit": "原图 37",
+          "url": "https://commons.wikimedia.org/wiki/File:Deqen,_Yunnan,_China_-_panoramio_(37).jpg",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-09",
+      "route": "下雨崩 → 西当温泉 → 香格里拉",
+      "stay": "香格里拉站旁 · 麗枫候选",
+      "details": "若已进村，07:00 早餐、取行李。以下均为倒推目标，尚未确认班次。08:00 到乘车点，最迟 08:30 出村，09:30 抵西当温泉停车场，优先直达。若换乘，争取 10:15 出发、12:15 抵德钦，13:30 转车、17:30 到香格里拉。若未进村，休息并转住火车站附近。",
+      "meals": "带午餐和应急粮，晚餐在城里。",
+      "fallback": "停运就安全加住，通知留守人并改签后续车票和航班，不走峡谷追车。",
+      "hike": null,
+      "links": [
+        [
+          "乘客案例",
+          "https://www.reddit.com/r/chinatravel/comments/1wpx2a8/yubeng_road_update_25_september_xidangyubeng_road/"
+        ],
+        [
+          "住宿",
+          "https://hotels.ctrip.com/hotels/125606449.html"
+        ]
+      ],
+      "weigh": true,
+      "carryStored": true,
+      "stock": {
+        "water_ml": 1000
+      }
+    },
+    {
+      "date": "2027-01-10",
+      "route": "香格里拉 → 丽江 → 浦东 → 虹桥",
+      "stay": "回到上海",
+      "details": "06:30 到香格里拉站。候选 D3416，07:22 出发，08:32 到丽江，以 12306 为准。经古城南门换机场大巴，目标 12:00 到机场。候选 9C6734，14:30 起飞、17:45 到浦东。取行李后乘市域机场线，争取 19:30 回虹桥。",
+      "meals": "打包早餐，机场午餐，抵沪后晚餐。",
+      "fallback": "若赶不上，先核实改签。候选 9C6618 计划 20:15 至 23:40，落地已过机场线末班，需另核夜间交通、费用及跨日到家时间。",
+      "hike": null,
+      "links": [
+        [
+          "动车",
+          "https://train.qunar.com/train/tickets/xianggelila-to-lijiang/2027-01-10"
+        ],
+        [
+          "9C6734 班期",
+          "https://flights.ch.com/flight-date/num-9C6734/"
+        ],
+        [
+          "机场巴士",
+          "https://www.lijiang.cn/news/other/article/143597.html"
+        ],
+        [
+          "末班车",
+          "https://www.shanghai.gov.cn/nw17239/20260401/5131b375c3d44c22a2222266ede0a326.html"
+        ],
+        [
+          "备用航班 9C6618",
+          "https://flights.ch.com/flight-date/num-9C6618/"
+        ],
+        [
+          "12306 查票",
+          "https://mobile.12306.cn/weixin/wxcore/init"
+        ]
+      ],
+      "weigh": true,
+      "carryStored": true,
+      "stock": {
+        "water_ml": 1000
+      }
+    }
+  ],
+  "weatherNote": "2027 年 1 月 1 日 20:12 获取 Open-Meteo 模型数据，按 CC BY 4.0 整理。下村和高处用同一参考坐标、不同海拔估算。1 月 8 日下村理论日出 08:18、日落 18:44，山谷可能更早变暗。高处并非神瀑实测点，降雪量不等于积雪厚度。中国天气网德钦县 8 日至 9 日也提示雨雪趋势。县城预报不能替代路况。出发前 72 小时、24 小时及当天再查气象预警和景区公告。",
+  "costNote": "按 1 人独住、已有装备、与同伴同行且未聘向导估算。价格区间仅作模拟，票价和床位待核。向导费、住处往返虹桥、改签加住、临时购物及救援垫付未计。若取消进村，需按实际退改和续住费用重新计算。",
+  "supplyNote": "转场用寄存袋加 1 L 水和 700 g 食品举例，每天重补，尚未实测。D5 早饭后备卷饼 260 g、果干与能量棒等 190 g、独立备用餐 250 g，包装随身带回。回村若剩应急餐 250 g，次日需补 450 g 食物。全段不指望路边补给。若只有 1 L 可靠饮水，按示例差 1 L，先补齐再走。若需 3 L，缺 0.5 L 容量且至少超出 268 g，应重新安排。食水按个人实际需求核算。",
+  "region": "CN",
+  "conditions": [
+    "高海拔",
+    "冰雪"
+  ],
+  "firstSteps": "先确认 1 月 9 日能否出村，再决定是否进村。神瀑段暂缓，别按试算时间上山。将实际住宿、交通和报平安时间发给留守人。",
+  "budget": {
+    "people": 1,
+    "currency": "CNY",
+    "reserve": 1000,
+    "simulated": true,
+    "items": [
+      {
+        "name": "飞机及行李",
+        "unit": 2000,
+        "qty": 1,
+        "scope": "person",
+        "note": "上海往返，暂估",
+        "low": 1600,
+        "high": 2500
+      },
+      {
+        "name": "动车",
+        "unit": 133,
+        "qty": 1,
+        "scope": "person",
+        "note": "两程参考 63 + 70",
+        "low": null,
+        "high": null
+      },
+      {
+        "name": "客房",
+        "unit": 250,
+        "qty": 6,
+        "scope": "group",
+        "note": "一间，按晚",
+        "low": 200,
+        "high": 300
+      },
+      {
+        "name": "餐饮与路餐",
+        "unit": 120,
+        "qty": 7,
+        "scope": "person",
+        "note": "含水和备用餐",
+        "low": 100,
+        "high": 150
+      },
+      {
+        "name": "山区公路客运",
+        "unit": 400,
+        "qty": 1,
+        "scope": "person",
+        "note": "往返预留",
+        "low": 350,
+        "high": 500
+      },
+      {
+        "name": "当地公交",
+        "unit": 200,
+        "qty": 1,
+        "scope": "person",
+        "note": "含机场接驳",
+        "low": 160,
+        "high": 260
+      },
+      {
+        "name": "入园",
+        "unit": 100,
+        "qty": 1,
+        "scope": "person",
+        "note": "预留，需实名",
+        "low": null,
+        "high": null
+      },
+      {
+        "name": "西当景交",
+        "unit": 198,
+        "qty": 2,
+        "scope": "person",
+        "note": "上下各一次，试行价",
+        "low": null,
+        "high": null
+      },
+      {
+        "name": "保险",
+        "unit": 150,
+        "qty": 1,
+        "scope": "person",
+        "note": "保费预留",
+        "low": 100,
+        "high": 200
+      }
+    ]
+  },
+  "photoNote": " 三张图均为 christiali 的雨崩历史实拍，原题 Deqen, Yunnan, China - panoramio (编号).jpg，使用原站缩略图，未修改。"
+}

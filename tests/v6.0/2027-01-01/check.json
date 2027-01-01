@@ -1,0 +1,1507 @@
+{
+  "version": "6.0",
+  "budget": {
+    "people": 1,
+    "currency": "CNY",
+    "days": 7,
+    "simulated": true,
+    "complete": true,
+    "cap": null,
+    "reserve": 1000.0,
+    "balance": null,
+    "perPerson": 5719.0,
+    "group": 5719.0,
+    "daily": 817.0,
+    "withReserve": 6719.0,
+    "groupWithReserve": 6719.0,
+    "knownPerPerson": 5719.0,
+    "knownGroup": 5719.0,
+    "knownDaily": 817.0,
+    "knownWithReserve": 6719.0,
+    "knownGroupWithReserve": 6719.0,
+    "range": {
+      "low": 4739.0,
+      "high": 6939.0,
+      "withReserveLow": 5739.0,
+      "withReserveHigh": 7939.0
+    },
+    "items": [
+      {
+        "name": "飞机及行李",
+        "scope": "person",
+        "qty": 1.0,
+        "unit": 2000.0,
+        "low": 1600.0,
+        "high": 2500.0,
+        "note": "上海往返，暂估",
+        "group": 2000.0,
+        "perPerson": 2000.0
+      },
+      {
+        "name": "动车",
+        "scope": "person",
+        "qty": 1.0,
+        "unit": 133.0,
+        "low": 133.0,
+        "high": 133.0,
+        "note": "两程参考 63 + 70",
+        "group": 133.0,
+        "perPerson": 133.0
+      },
+      {
+        "name": "客房",
+        "scope": "group",
+        "qty": 6.0,
+        "unit": 250.0,
+        "low": 200.0,
+        "high": 300.0,
+        "note": "一间，按晚",
+        "group": 1500.0,
+        "perPerson": 1500.0
+      },
+      {
+        "name": "餐饮与路餐",
+        "scope": "person",
+        "qty": 7.0,
+        "unit": 120.0,
+        "low": 100.0,
+        "high": 150.0,
+        "note": "含水和备用餐",
+        "group": 840.0,
+        "perPerson": 840.0
+      },
+      {
+        "name": "山区公路客运",
+        "scope": "person",
+        "qty": 1.0,
+        "unit": 400.0,
+        "low": 350.0,
+        "high": 500.0,
+        "note": "往返预留",
+        "group": 400.0,
+        "perPerson": 400.0
+      },
+      {
+        "name": "当地公交",
+        "scope": "person",
+        "qty": 1.0,
+        "unit": 200.0,
+        "low": 160.0,
+        "high": 260.0,
+        "note": "含机场接驳",
+        "group": 200.0,
+        "perPerson": 200.0
+      },
+      {
+        "name": "入园",
+        "scope": "person",
+        "qty": 1.0,
+        "unit": 100.0,
+        "low": 100.0,
+        "high": 100.0,
+        "note": "预留，需实名",
+        "group": 100.0,
+        "perPerson": 100.0
+      },
+      {
+        "name": "西当景交",
+        "scope": "person",
+        "qty": 2.0,
+        "unit": 198.0,
+        "low": 198.0,
+        "high": 198.0,
+        "note": "上下各一次，试行价",
+        "group": 396.0,
+        "perPerson": 396.0
+      },
+      {
+        "name": "保险",
+        "scope": "person",
+        "qty": 1.0,
+        "unit": 150.0,
+        "low": 100.0,
+        "high": 200.0,
+        "note": "保费预留",
+        "group": 150.0,
+        "perPerson": 150.0
+      }
+    ],
+    "unknown": [],
+    "headline": "¥6,719",
+    "summary": "模拟预算。人均预计支出 ¥5,719，含机动金准备 ¥6,719。"
+  },
+  "simulated": true,
+  "replay": false,
+  "options": {
+    "mode": "公共交通与景区接驳",
+    "stay": "村内客栈",
+    "party": "按一人核价，结伴行走",
+    "capacity_ml": 2500,
+    "limit_g": 9000,
+    "maxKm": 14,
+    "maxUp": 800,
+    "maxMove": 360,
+    "condition": "与平时相近"
+  },
+  "issues": [
+    "通行许可待核",
+    "往返衔接待核",
+    "住宿补给待核",
+    "队伍状态待核"
+  ],
+  "blocked": [
+    "天气路况要求停行"
+  ],
+  "days": [
+    {
+      "day": 1,
+      "date": "2027-01-04",
+      "shoot": {
+        "count": 0,
+        "minutes": 0,
+        "extra": 0,
+        "returnExtra": 0
+      },
+      "load": {
+        "最高储水量_ml": 1000,
+        "储水峰值节点": "出发",
+        "可用容量_ml": 2500,
+        "容量缺口_ml": 0,
+        "固定背重_g": 6994,
+        "穿戴不计入_g": 2164,
+        "自设上限_g": 9000,
+        "峰值_g": 8694,
+        "峰值节点": "出发",
+        "是否超限": false,
+        "超出上限_g": 0,
+        "明细": [
+          {
+            "节点": "出发",
+            "食物_g": 700,
+            "水_ml": 1000,
+            "燃料_g": 0,
+            "背包重量_g": 8694,
+            "是否超限": false
+          }
+        ],
+        "book": {
+          "base_g": 6994,
+          "shared_g": 0,
+          "camera_g": 0,
+          "worn_g": 2164,
+          "limit_g": 9000,
+          "capacity_ml": 2500,
+          "start": {
+            "food_g": 700,
+            "water_ml": 1000,
+            "fuel_g": 0
+          },
+          "events": []
+        }
+      }
+    },
+    {
+      "day": 2,
+      "date": "2027-01-05",
+      "shoot": {
+        "count": 0,
+        "minutes": 0,
+        "extra": 0,
+        "returnExtra": 0
+      },
+      "load": {
+        "最高储水量_ml": 1000,
+        "储水峰值节点": "出发",
+        "可用容量_ml": 2500,
+        "容量缺口_ml": 0,
+        "固定背重_g": 6994,
+        "穿戴不计入_g": 2164,
+        "自设上限_g": 9000,
+        "峰值_g": 8694,
+        "峰值节点": "出发",
+        "是否超限": false,
+        "超出上限_g": 0,
+        "明细": [
+          {
+            "节点": "出发",
+            "食物_g": 700,
+            "水_ml": 1000,
+            "燃料_g": 0,
+            "背包重量_g": 8694,
+            "是否超限": false
+          }
+        ],
+        "book": {
+          "base_g": 6994,
+          "shared_g": 0,
+          "camera_g": 0,
+          "worn_g": 2164,
+          "limit_g": 9000,
+          "capacity_ml": 2500,
+          "start": {
+            "food_g": 700,
+            "water_ml": 1000,
+            "fuel_g": 0
+          },
+          "events": []
+        }
+      }
+    },
+    {
+      "day": 3,
+      "date": "2027-01-06",
+      "shoot": {
+        "count": 0,
+        "minutes": 0,
+        "extra": 0,
+        "returnExtra": 0
+      },
+      "load": {
+        "最高储水量_ml": 1000,
+        "储水峰值节点": "出发",
+        "可用容量_ml": 2500,
+        "容量缺口_ml": 0,
+        "固定背重_g": 6994,
+        "穿戴不计入_g": 2164,
+        "自设上限_g": 9000,
+        "峰值_g": 8694,
+        "峰值节点": "出发",
+        "是否超限": false,
+        "超出上限_g": 0,
+        "明细": [
+          {
+            "节点": "出发",
+            "食物_g": 700,
+            "水_ml": 1000,
+            "燃料_g": 0,
+            "背包重量_g": 8694,
+            "是否超限": false
+          }
+        ],
+        "book": {
+          "base_g": 6994,
+          "shared_g": 0,
+          "camera_g": 0,
+          "worn_g": 2164,
+          "limit_g": 9000,
+          "capacity_ml": 2500,
+          "start": {
+            "food_g": 700,
+            "water_ml": 1000,
+            "fuel_g": 0
+          },
+          "events": []
+        }
+      }
+    },
+    {
+      "day": 4,
+      "date": "2027-01-07",
+      "shoot": {
+        "count": 1,
+        "minutes": 8,
+        "extra": 0,
+        "returnExtra": 0
+      },
+      "load": {
+        "最高储水量_ml": 1000,
+        "储水峰值节点": "出发",
+        "可用容量_ml": 2500,
+        "容量缺口_ml": 0,
+        "固定背重_g": 6994,
+        "穿戴不计入_g": 2164,
+        "自设上限_g": 9000,
+        "峰值_g": 8694,
+        "峰值节点": "出发",
+        "是否超限": false,
+        "超出上限_g": 0,
+        "明细": [
+          {
+            "节点": "出发",
+            "食物_g": 700,
+            "水_ml": 1000,
+            "燃料_g": 0,
+            "背包重量_g": 8694,
+            "是否超限": false
+          }
+        ],
+        "book": {
+          "base_g": 6994,
+          "shared_g": 0,
+          "camera_g": 0,
+          "worn_g": 2164,
+          "limit_g": 9000,
+          "capacity_ml": 2500,
+          "start": {
+            "food_g": 700,
+            "water_ml": 1000,
+            "fuel_g": 0
+          },
+          "events": []
+        }
+      }
+    },
+    {
+      "day": 5,
+      "date": "2027-01-08",
+      "shoot": {
+        "count": 2,
+        "minutes": 5,
+        "extra": 0,
+        "returnExtra": 0
+      },
+      "load": {
+        "最高储水量_ml": 2000,
+        "储水峰值节点": "出发",
+        "可用容量_ml": 2500,
+        "容量缺口_ml": 0,
+        "固定背重_g": 5568,
+        "穿戴不计入_g": 2164,
+        "自设上限_g": 9000,
+        "峰值_g": 8268,
+        "峰值节点": "出发",
+        "是否超限": false,
+        "超出上限_g": 0,
+        "明细": [
+          {
+            "节点": "出发",
+            "食物_g": 700,
+            "水_ml": 2000,
+            "燃料_g": 0,
+            "背包重量_g": 8268,
+            "是否超限": false
+          },
+          {
+            "节点": "折返前共消耗（示例）",
+            "食物_g": 410,
+            "水_ml": 1200,
+            "燃料_g": 0,
+            "背包重量_g": 7178,
+            "是否超限": false
+          },
+          {
+            "节点": "回下村后累计再扣（示例）",
+            "食物_g": 250,
+            "水_ml": 500,
+            "燃料_g": 0,
+            "背包重量_g": 6318,
+            "是否超限": false
+          }
+        ],
+        "book": {
+          "base_g": 5568,
+          "shared_g": 0,
+          "camera_g": 0,
+          "worn_g": 2164,
+          "limit_g": 9000,
+          "capacity_ml": 2500,
+          "start": {
+            "food_g": 700,
+            "water_ml": 2000,
+            "fuel_g": 0
+          },
+          "events": [
+            {
+              "name": "折返前共消耗（示例）",
+              "food_g": -290,
+              "water_ml": -800,
+              "fuel_g": 0
+            },
+            {
+              "name": "回下村后累计再扣（示例）",
+              "food_g": -160,
+              "water_ml": -700,
+              "fuel_g": 0
+            }
+          ]
+        }
+      },
+      "time": {
+        "day": 1,
+        "hold": false,
+        "limitsHit": [],
+        "comp": {
+          "samples": [
+            {
+              "idx": 0,
+              "label": "模拟·白栎岭 · 入口至石台往返",
+              "minutes": 312
+            },
+            {
+              "idx": 1,
+              "label": "模拟·青瓦垭 · 林口至观景坪往返",
+              "minutes": 330
+            }
+          ],
+          "risks": [
+            {
+              "idx": 2,
+              "label": "模拟·寒杉坡 · 中途折返",
+              "reason": "提前下撤"
+            }
+          ],
+          "reject": {
+            "未完成、力竭或仅记山名": 1
+          },
+          "explain": [
+            "最高海拔超出所选样本，估时只供比较，先核对更短的备选段。",
+            "有下撤、未完成或力竭记录，先复盘当时的限制。"
+          ],
+          "low": 312,
+          "high": 330
+        },
+        "start": 550,
+        "end": 1020,
+        "binding": "当日时限",
+        "move": 330,
+        "budget": 350,
+        "arrive": 940,
+        "latest": 570,
+        "slack": 20,
+        "roundtrip": true,
+        "turn": 770,
+        "turnArrival": 765,
+        "turnSlack": 5,
+        "segmentMismatch": false,
+        "effectiveLatest": 555,
+        "effectiveSlack": 5,
+        "blocked": false,
+        "extra": []
+      },
+      "timing": {
+        "stop": 60,
+        "returnStop": 25
+      },
+      "alternate": {
+        "day": 1,
+        "hold": false,
+        "limitsHit": [],
+        "comp": {
+          "samples": [],
+          "risks": [
+            {
+              "idx": 2,
+              "label": "模拟·寒杉坡 · 中途折返",
+              "reason": "提前下撤"
+            }
+          ],
+          "reject": {
+            "未完成、力竭或仅记山名": 1
+          },
+          "explain": [
+            "冰雪或未分类路面不自动推算，需另做路线与能力评估。",
+            "有下撤、未完成或力竭记录，先复盘当时的限制。"
+          ],
+          "low": null,
+          "high": null
+        },
+        "start": 550,
+        "end": 1020,
+        "binding": "当日时限",
+        "move": null,
+        "budget": 350,
+        "arrive": null,
+        "latest": null,
+        "slack": null,
+        "roundtrip": true,
+        "turn": null,
+        "turnArrival": null,
+        "turnSlack": null,
+        "segmentMismatch": false,
+        "effectiveLatest": null,
+        "effectiveSlack": null,
+        "blocked": false,
+        "extra": [
+          "净走时间待核，尚不能与自设上限比较。",
+          "缺可比实绩，可填独立核实的净行走分钟。"
+        ]
+      },
+      "carry": {
+        "最高储水量_ml": 2000,
+        "储水峰值节点": "出发",
+        "可用容量_ml": 2500,
+        "容量缺口_ml": 0,
+        "固定背重_g": 6994,
+        "穿戴不计入_g": 2164,
+        "自设上限_g": 9000,
+        "峰值_g": 9694,
+        "峰值节点": "出发",
+        "是否超限": true,
+        "超出上限_g": 694,
+        "明细": [
+          {
+            "节点": "出发",
+            "食物_g": 700,
+            "水_ml": 2000,
+            "燃料_g": 0,
+            "背包重量_g": 9694,
+            "是否超限": true
+          },
+          {
+            "节点": "折返前共消耗（示例）",
+            "食物_g": 410,
+            "水_ml": 1200,
+            "燃料_g": 0,
+            "背包重量_g": 8604,
+            "是否超限": false
+          },
+          {
+            "节点": "回下村后累计再扣（示例）",
+            "食物_g": 250,
+            "水_ml": 500,
+            "燃料_g": 0,
+            "背包重量_g": 7744,
+            "是否超限": false
+          }
+        ],
+        "book": {
+          "base_g": 6994,
+          "shared_g": 0,
+          "camera_g": 0,
+          "worn_g": 2164,
+          "limit_g": 9000,
+          "capacity_ml": 2500,
+          "start": {
+            "food_g": 700,
+            "water_ml": 2000,
+            "fuel_g": 0
+          },
+          "events": [
+            {
+              "name": "折返前共消耗（示例）",
+              "food_g": -290,
+              "water_ml": -800,
+              "fuel_g": 0
+            },
+            {
+              "name": "回下村后累计再扣（示例）",
+              "food_g": -160,
+              "water_ml": -700,
+              "fuel_g": 0
+            }
+          ]
+        }
+      },
+      "carryTime": {
+        "day": 1,
+        "hold": false,
+        "limitsHit": [],
+        "comp": {
+          "samples": [
+            {
+              "idx": 1,
+              "label": "模拟·青瓦垭 · 林口至观景坪往返",
+              "minutes": 330
+            },
+            {
+              "idx": 0,
+              "label": "模拟·白栎岭 · 入口至石台往返",
+              "minutes": 312
+            }
+          ],
+          "risks": [
+            {
+              "idx": 2,
+              "label": "模拟·寒杉坡 · 中途折返",
+              "reason": "提前下撤"
+            }
+          ],
+          "reject": {
+            "未完成、力竭或仅记山名": 1
+          },
+          "explain": [
+            "背重、最高海拔超出所选样本，估时只供比较，先核对更短的备选段。",
+            "有下撤、未完成或力竭记录，先复盘当时的限制。"
+          ],
+          "low": 312,
+          "high": 330
+        },
+        "start": 550,
+        "end": 1020,
+        "binding": "当日时限",
+        "move": 330,
+        "budget": 350,
+        "arrive": 940,
+        "latest": 570,
+        "slack": 20,
+        "roundtrip": true,
+        "turn": null,
+        "turnArrival": null,
+        "turnSlack": null,
+        "segmentMismatch": false,
+        "effectiveLatest": null,
+        "effectiveSlack": null,
+        "blocked": false,
+        "extra": [
+          "去程和回程各要多久还得核实。仅凭全天剩余时间，无法判断能否按时到达折返点。"
+        ]
+      }
+    },
+    {
+      "day": 6,
+      "date": "2027-01-09",
+      "shoot": {
+        "count": 0,
+        "minutes": 0,
+        "extra": 0,
+        "returnExtra": 0
+      },
+      "load": {
+        "最高储水量_ml": 1000,
+        "储水峰值节点": "出发",
+        "可用容量_ml": 2500,
+        "容量缺口_ml": 0,
+        "固定背重_g": 6994,
+        "穿戴不计入_g": 2164,
+        "自设上限_g": 9000,
+        "峰值_g": 8694,
+        "峰值节点": "出发",
+        "是否超限": false,
+        "超出上限_g": 0,
+        "明细": [
+          {
+            "节点": "出发",
+            "食物_g": 700,
+            "水_ml": 1000,
+            "燃料_g": 0,
+            "背包重量_g": 8694,
+            "是否超限": false
+          }
+        ],
+        "book": {
+          "base_g": 6994,
+          "shared_g": 0,
+          "camera_g": 0,
+          "worn_g": 2164,
+          "limit_g": 9000,
+          "capacity_ml": 2500,
+          "start": {
+            "food_g": 700,
+            "water_ml": 1000,
+            "fuel_g": 0
+          },
+          "events": []
+        }
+      }
+    },
+    {
+      "day": 7,
+      "date": "2027-01-10",
+      "shoot": {
+        "count": 0,
+        "minutes": 0,
+        "extra": 0,
+        "returnExtra": 0
+      },
+      "load": {
+        "最高储水量_ml": 1000,
+        "储水峰值节点": "出发",
+        "可用容量_ml": 2500,
+        "容量缺口_ml": 0,
+        "固定背重_g": 6994,
+        "穿戴不计入_g": 2164,
+        "自设上限_g": 9000,
+        "峰值_g": 8694,
+        "峰值节点": "出发",
+        "是否超限": false,
+        "超出上限_g": 0,
+        "明细": [
+          {
+            "节点": "出发",
+            "食物_g": 700,
+            "水_ml": 1000,
+            "燃料_g": 0,
+            "背包重量_g": 8694,
+            "是否超限": false
+          }
+        ],
+        "book": {
+          "base_g": 6994,
+          "shared_g": 0,
+          "camera_g": 0,
+          "worn_g": 2164,
+          "limit_g": 9000,
+          "capacity_ml": 2500,
+          "start": {
+            "food_g": 700,
+            "water_ml": 1000,
+            "fuel_g": 0
+          },
+          "events": []
+        }
+      }
+    }
+  ],
+  "items": [
+    {
+      "type": "shoe",
+      "name": "防水鞋 · 双",
+      "brand": "Merrell",
+      "model": "Men's Moab 3 Mid Waterproof",
+      "role": "worn",
+      "url": "https://www.merrell.com/US/en/moab-3-mid-waterproof/52470M.html",
+      "grams": 970,
+      "qty": 1,
+      "bundle": false,
+      "uid": "2f12d565-21a9-49e7-9f02-591e14873219",
+      "source": "模拟",
+      "zone": "穿戴"
+    },
+    {
+      "type": "socks",
+      "name": "袜 · 双",
+      "brand": "Darn Tough",
+      "model": "Men's Hiker Micro Crew Midweight Hiking Socks (1466)",
+      "role": "worn",
+      "url": "https://darntough.com/products/mens-merino-wool-hiker-micro-crew-cushioned-midweight-hiking-socks",
+      "grams": 58,
+      "qty": 1,
+      "bundle": false,
+      "uid": "d50f5b18-dae8-4b51-8aa9-1211af312298",
+      "source": "模拟",
+      "zone": "穿戴"
+    },
+    {
+      "type": "base",
+      "name": "排汗上衣",
+      "brand": "Rab",
+      "model": "Men's Force LS Tee",
+      "role": "worn",
+      "url": "https://rab.equipment/us/mens-force-ls-tee-qcc-22",
+      "grams": 165,
+      "qty": 1,
+      "bundle": false,
+      "uid": "048f3b61-94a1-43bf-8b46-13bfd5b0b29e",
+      "source": "模拟",
+      "zone": "穿戴"
+    },
+    {
+      "type": "pants",
+      "name": "长裤",
+      "brand": "Rab",
+      "model": "Men's Incline Pants",
+      "role": "worn",
+      "url": "https://rab.equipment/us/incline-pants",
+      "grams": 350,
+      "qty": 1,
+      "bundle": false,
+      "uid": "5c63bb65-1483-4772-9438-c9cede7a7401",
+      "source": "模拟",
+      "zone": "穿戴"
+    },
+    {
+      "type": "thermal",
+      "name": "保暖打底裤",
+      "brand": "Patagonia",
+      "model": "Men’s Capilene Midweight Bottoms（44488）",
+      "role": "worn",
+      "url": "https://www.patagonia.com/product/mens-capilene-midweight-bottoms/44488.html",
+      "grams": 160,
+      "qty": 1,
+      "bundle": false,
+      "uid": "5aeee128-e6ea-4451-8e76-8fab6278b9f2",
+      "source": "模拟",
+      "zone": "穿戴"
+    },
+    {
+      "type": "hat",
+      "name": "遮阳帽",
+      "brand": "Outdoor Research",
+      "model": "Sun Runner Cap",
+      "role": "worn",
+      "url": "https://www.outdoorresearch.com/products/sun-runner-cap-300299",
+      "grams": 70,
+      "qty": 1,
+      "bundle": false,
+      "uid": "fff24628-5b68-473f-8185-366342213c55",
+      "source": "模拟",
+      "zone": "穿戴"
+    },
+    {
+      "type": "glasses",
+      "name": "太阳镜",
+      "brand": "Julbo",
+      "model": "SHIELD M SPECTRON（J5441120）",
+      "role": "worn",
+      "url": "https://www.julbo.com/en_gb/p/shield-m-spectron?v=J5441120",
+      "grams": 30,
+      "qty": 1,
+      "bundle": false,
+      "uid": "c561166b-b24c-413f-ba4f-9d0171fbf5fb",
+      "source": "模拟",
+      "zone": "穿戴"
+    },
+    {
+      "type": "other",
+      "name": "内衣",
+      "brand": "",
+      "model": "快干平角内裤 M",
+      "role": "worn",
+      "url": "",
+      "grams": 75,
+      "qty": 1,
+      "bundle": false,
+      "uid": "fbb35681-f3d9-4820-ac99-1121403c2fa6",
+      "source": "模拟",
+      "zone": "穿戴"
+    },
+    {
+      "type": "phone",
+      "name": "手机",
+      "brand": "",
+      "model": "iPhone 15 含壳",
+      "role": "worn",
+      "url": "",
+      "grams": 225,
+      "qty": 1,
+      "bundle": false,
+      "uid": "a35d4030-63e0-482c-9c08-f1fdf0f9e276",
+      "source": "模拟",
+      "zone": "穿戴"
+    },
+    {
+      "type": "idcard",
+      "name": "证件袋",
+      "brand": "",
+      "model": "身份证原件、现金及票据",
+      "role": "worn",
+      "url": "",
+      "grams": 40,
+      "qty": 1,
+      "bundle": false,
+      "uid": "52d8bdd2-a1ed-4f55-a3ea-76dd0865882d",
+      "source": "模拟",
+      "zone": "穿戴"
+    },
+    {
+      "type": "whistle",
+      "name": "哨",
+      "brand": "Lifesystems",
+      "model": "Safety Whistle",
+      "role": "worn",
+      "url": "https://www.lifesystems.co.uk/products/safety-whistle",
+      "grams": 13,
+      "qty": 1,
+      "bundle": false,
+      "uid": "c961599d-2453-4898-9696-96f10b723dc4",
+      "source": "模拟",
+      "zone": "穿戴"
+    },
+    {
+      "type": "soscard",
+      "name": "防水联络卡",
+      "brand": "",
+      "model": "A7 纸卡＋密封套",
+      "role": "worn",
+      "url": "",
+      "grams": 8,
+      "qty": 1,
+      "bundle": false,
+      "uid": "571f9394-2cbb-49fd-8caf-da8cbf4008c9",
+      "source": "模拟",
+      "zone": "穿戴"
+    },
+    {
+      "type": "pack",
+      "name": "背包",
+      "brand": "Osprey",
+      "model": "Stratos 34（含雨罩）",
+      "role": "base",
+      "url": "https://www.osprey.com/eu/stratos-34-s26",
+      "grams": 1430,
+      "qty": 1,
+      "bundle": false,
+      "uid": "f31fb662-afe5-4805-8329-e0ff5e062396",
+      "source": "模拟",
+      "zone": "背负"
+    },
+    {
+      "type": "packliner",
+      "name": "内衬袋",
+      "brand": "",
+      "model": "35 L 防水内胆",
+      "role": "base",
+      "url": "",
+      "grams": 60,
+      "qty": 1,
+      "bundle": false,
+      "uid": "6b793bbb-68bf-4155-9e15-adcb66d1d53d",
+      "source": "模拟",
+      "zone": "背负"
+    },
+    {
+      "type": "dry",
+      "name": "干衣袋",
+      "brand": "Sea to Summit",
+      "model": "Lightweight Dry Bag",
+      "role": "base",
+      "url": "https://seatosummit.com/products/lightweight-dry-bag",
+      "grams": 67,
+      "qty": 1,
+      "bundle": false,
+      "uid": "7662a076-c97e-495b-8ae6-a4275f4d9152",
+      "source": "模拟",
+      "zone": "背负"
+    },
+    {
+      "type": "pole",
+      "name": "杖 · 一对",
+      "brand": "Black Diamond",
+      "model": "Trail Trekking Poles",
+      "role": "base",
+      "url": "https://blackdiamondequipment.com/products/trail-trekking-poles",
+      "grams": 490,
+      "qty": 1,
+      "bundle": false,
+      "uid": "a78e8e79-bbf0-49d2-b024-b5c6c2e8ea30",
+      "source": "模拟",
+      "zone": "背负"
+    },
+    {
+      "type": "shell",
+      "name": "防水壳",
+      "brand": "Outdoor Research",
+      "model": "Men's Foray 3L Rain Jacket",
+      "role": "base",
+      "url": "https://www.outdoorresearch.com/products/mens-foray-3l-jacket-322088",
+      "grams": 410,
+      "qty": 1,
+      "bundle": false,
+      "uid": "4a1193e5-60b4-458c-8ba7-c60174605034",
+      "source": "模拟",
+      "zone": "背负"
+    },
+    {
+      "type": "rainpants",
+      "name": "雨裤",
+      "brand": "Outdoor Research",
+      "model": "Men's Foray 3L Rain Pant",
+      "role": "base",
+      "url": "https://www.outdoorresearch.com/products/mens-foray-3l-pants-322089",
+      "grams": 300,
+      "qty": 1,
+      "bundle": false,
+      "uid": "dd09b62e-1360-462f-95dc-8c79b9a1a5f7",
+      "source": "模拟",
+      "zone": "背负"
+    },
+    {
+      "type": "fleece",
+      "name": "抓绒",
+      "brand": "Rab",
+      "model": "Men's Nexus Pull-On",
+      "role": "base",
+      "url": "https://rab.equipment/us/mens-nexus-pull-on",
+      "grams": 295,
+      "qty": 1,
+      "bundle": false,
+      "uid": "984bc843-3ce9-4ae7-b7ba-8bf0b9226f75",
+      "source": "模拟",
+      "zone": "背负"
+    },
+    {
+      "type": "down",
+      "name": "保暖羽绒服",
+      "brand": "Rab",
+      "model": "Men's Microlight Alpine Down Hoody",
+      "role": "base",
+      "url": "https://rab.equipment/us/mens-microlight-alpine-down-jacket",
+      "grams": 430,
+      "qty": 1,
+      "bundle": false,
+      "uid": "64c94548-b719-48f0-aab7-99dde69e0531",
+      "source": "模拟",
+      "zone": "背负"
+    },
+    {
+      "type": "gloves",
+      "name": "内手套",
+      "brand": "Outdoor Research",
+      "model": "Men's Vigor Lightweight Sensor Glove",
+      "role": "base",
+      "url": "https://www.outdoorresearch.com/products/mens-vigor-lightweight-sensor-gloves-300560",
+      "grams": 64,
+      "qty": 1,
+      "bundle": false,
+      "uid": "97d424c6-d12b-44b7-b29e-8df1bd6f1efc",
+      "source": "模拟",
+      "zone": "背负"
+    },
+    {
+      "type": "other",
+      "name": "外手套",
+      "brand": "",
+      "model": "带保温层的防水连指手套",
+      "role": "base",
+      "url": "",
+      "grams": 132,
+      "qty": 1,
+      "bundle": false,
+      "uid": "72675f59-62c7-4a7d-a30a-0b90c4fa0b25",
+      "source": "模拟",
+      "zone": "背负"
+    },
+    {
+      "type": "beanie",
+      "name": "保暖帽",
+      "brand": "Patagonia",
+      "model": "Everyday Beanie（33431）",
+      "role": "base",
+      "url": "https://www.patagonia.com/product/everyday-beanie/33431.html",
+      "grams": 96,
+      "qty": 1,
+      "bundle": false,
+      "uid": "66739648-3dd8-488e-884f-5533225400a8",
+      "source": "模拟",
+      "zone": "背负"
+    },
+    {
+      "type": "buff",
+      "name": "面巾",
+      "brand": "BUFF",
+      "model": "Windproof Neckwear Logo Black",
+      "role": "base",
+      "url": "https://www.buff.com/gb/windproof-neckwear-buff-logo-black-black-132576999.html",
+      "grams": 46,
+      "qty": 1,
+      "bundle": false,
+      "uid": "5a3c43a2-03b0-4c6e-aee2-2069ea70810e",
+      "source": "模拟",
+      "zone": "背负"
+    },
+    {
+      "type": "spare",
+      "name": "干袜 · 双",
+      "brand": "Darn Tough",
+      "model": "Men’s Hiker Micro Crew Midweight（1466）",
+      "role": "base",
+      "url": "https://darntough.com/products/mens-merino-wool-hiker-micro-crew-cushioned-midweight-hiking-socks",
+      "grams": 58,
+      "qty": 1,
+      "bundle": false,
+      "uid": "dc7f5da6-4c28-4158-90f3-9ec395ad0559",
+      "source": "模拟",
+      "zone": "背负"
+    },
+    {
+      "type": "shirt",
+      "name": "干上衣",
+      "brand": "Patagonia",
+      "model": "Men’s Capilene Cool Daily Shirt（45216）",
+      "role": "base",
+      "url": "https://www.patagonia.com/product/mens-capilene-cool-daily-shirt/45216.html",
+      "grams": 145,
+      "qty": 1,
+      "bundle": false,
+      "uid": "8c078937-4a3c-4cda-b930-ade941d6ba81",
+      "source": "模拟",
+      "zone": "背负"
+    },
+    {
+      "type": "lamp",
+      "name": "头灯",
+      "brand": "Petzl",
+      "model": "ACTIK CORE 625 lm（E065AB02）",
+      "role": "base",
+      "url": "https://www.petzl.com/int/en/sport/products/multisport-headlamps/actik-core/ACTIK-CORE_SPO_a2mTx000000o12YIAQ.html",
+      "grams": 88,
+      "qty": 1,
+      "bundle": false,
+      "uid": "8cfa8397-3285-4e26-9854-e79b8fa5dbeb",
+      "source": "模拟",
+      "zone": "随行"
+    },
+    {
+      "type": "powercell",
+      "name": "备用电池",
+      "brand": "Petzl",
+      "model": "CORE 1250 mAh（E099EB00）",
+      "role": "base",
+      "url": "https://www.petzl.com/int/en/sport/products/rechargeable-batteries/core/CORE_SPO_a2mTx000000nGhyIAE.html",
+      "grams": 23,
+      "qty": 1,
+      "bundle": false,
+      "uid": "3a272e19-b8b7-4d03-8bf2-e7a46d307c0d",
+      "source": "模拟",
+      "zone": "随行"
+    },
+    {
+      "type": "bank",
+      "name": "充电宝",
+      "brand": "",
+      "model": "10,000 mAh / 37 Wh，3C 合规样品",
+      "role": "base",
+      "url": "",
+      "grams": 217,
+      "qty": 1,
+      "bundle": false,
+      "uid": "2339d5f0-06a5-4ca4-a153-26b4b867a610",
+      "source": "模拟",
+      "zone": "随行"
+    },
+    {
+      "type": "cable",
+      "name": "充电线",
+      "brand": "Apple",
+      "model": "60W USB-C 充电线（1 米）",
+      "role": "base",
+      "url": "https://www.apple.com.cn/shop/product/mw493fe/a",
+      "grams": 28,
+      "qty": 1,
+      "bundle": false,
+      "uid": "37cc9a9d-fba8-49e9-ab64-8bb73da415a6",
+      "source": "模拟",
+      "zone": "随行"
+    },
+    {
+      "type": "map",
+      "name": "纸图",
+      "brand": "",
+      "model": "当天开放步道和原路退出图 A4",
+      "role": "base",
+      "url": "",
+      "grams": 28,
+      "qty": 1,
+      "bundle": false,
+      "uid": "3bf63502-69f5-46b2-9330-8ee93017e078",
+      "source": "模拟",
+      "zone": "随行"
+    },
+    {
+      "type": "compass",
+      "name": "指北针",
+      "brand": "Suunto",
+      "model": "A-10 NH Compass",
+      "role": "base",
+      "url": "https://www.suunto.com/Products/Compasses/Suunto-A-10/Suunto-A-10-NH-Compass/",
+      "grams": 30,
+      "qty": 1,
+      "bundle": false,
+      "uid": "125cc03a-5f9f-43e4-b792-fecde7ab5b06",
+      "source": "模拟",
+      "zone": "随行"
+    },
+    {
+      "type": "aid",
+      "name": "急救包",
+      "brand": "Lifesystems",
+      "model": "Trek First Aid Kit",
+      "role": "base",
+      "url": "https://www.lifesystems.co.uk/products/trek",
+      "grams": 240,
+      "qty": 1,
+      "bundle": false,
+      "uid": "bd8d3fc2-81be-470b-83e6-e9781027edbf",
+      "source": "模拟",
+      "zone": "随行"
+    },
+    {
+      "type": "med",
+      "name": "个人用药",
+      "brand": "",
+      "model": "按个人医嘱备妥的随身药盒",
+      "role": "base",
+      "url": "",
+      "grams": 42,
+      "qty": 1,
+      "bundle": false,
+      "uid": "2b152dc8-3465-4d7d-8642-2fa283a9a448",
+      "source": "模拟",
+      "zone": "随行"
+    },
+    {
+      "type": "blister",
+      "name": "防磨贴",
+      "brand": "Compeed",
+      "model": "Medium Blister Plasters",
+      "role": "base",
+      "url": "https://www.compeed.co.uk/blisters/products/compeed-medium-blister-plasters",
+      "grams": 18,
+      "qty": 1,
+      "bundle": false,
+      "uid": "20c1d83e-cc9e-49a2-b175-d55e8e8d9149",
+      "source": "模拟",
+      "zone": "随行"
+    },
+    {
+      "type": "bivy",
+      "name": "应急保温袋",
+      "brand": "Lifesystems",
+      "model": "Heatshield Thermal Bag",
+      "role": "base",
+      "url": "https://www.lifesystems.co.uk/products/bivi-bag",
+      "grams": 110,
+      "qty": 1,
+      "bundle": false,
+      "uid": "f427a0e1-702f-49df-b2fe-e22dda4d7266",
+      "source": "模拟",
+      "zone": "随行"
+    },
+    {
+      "type": "repair",
+      "name": "修补贴",
+      "brand": "GEAR AID",
+      "model": "Tenacious Tape Repair Tape",
+      "role": "base",
+      "url": "https://www.gearaid.com/products/tenacious-tape-repair",
+      "grams": 22,
+      "qty": 1,
+      "bundle": false,
+      "uid": "37996219-f0b5-448c-a223-2f606bc7f7f6",
+      "source": "模拟",
+      "zone": "随行"
+    },
+    {
+      "type": "sun",
+      "name": "防晒霜",
+      "brand": "Lifesystems",
+      "model": "Sports Sun Cream Factor 50+（50 ml）",
+      "role": "base",
+      "url": "https://www.lifesystems.co.uk/products/sports-sun-cream-factor-50",
+      "grams": 70,
+      "qty": 1,
+      "bundle": false,
+      "uid": "d5643f69-3317-4be9-863e-7a4420dd008e",
+      "source": "模拟",
+      "zone": "随行"
+    },
+    {
+      "type": "trash",
+      "name": "垃圾袋",
+      "brand": "",
+      "model": "加厚密封袋 3 L",
+      "role": "base",
+      "url": "",
+      "grams": 18,
+      "qty": 1,
+      "bundle": false,
+      "uid": "747ef346-4f30-4a2c-923c-7c7e5ab0bff5",
+      "source": "模拟",
+      "zone": "随行"
+    },
+    {
+      "type": "wrap",
+      "name": "食品包装",
+      "brand": "",
+      "model": "午餐和备用餐包装，全部带回",
+      "role": "base",
+      "url": "",
+      "grams": 45,
+      "qty": 1,
+      "bundle": false,
+      "uid": "9b31b365-00b9-43d1-ae41-86976b455f24",
+      "source": "模拟",
+      "zone": "随行"
+    },
+    {
+      "type": "bottle",
+      "name": "饮水瓶",
+      "brand": "Nalgene",
+      "model": "32oz Wide Mouth Ultralite Bottle",
+      "role": "base",
+      "url": "https://nalgene.com/product/32oz-wide-mouth-ultralite-bottle/",
+      "grams": 106,
+      "qty": 1,
+      "bundle": false,
+      "uid": "d3c488c7-1a09-4c8e-908b-940dc33cea54",
+      "source": "模拟",
+      "zone": "随行"
+    },
+    {
+      "type": "other",
+      "name": "保温瓶",
+      "brand": "",
+      "model": "真空不锈钢 1 L",
+      "role": "base",
+      "url": "",
+      "grams": 410,
+      "qty": 1,
+      "bundle": false,
+      "uid": "bdab161d-5087-421e-82d5-3676e9560ce6",
+      "source": "模拟",
+      "zone": "随行"
+    },
+    {
+      "type": "other",
+      "name": "备用水袋",
+      "brand": "",
+      "model": "软水袋 0.5 L，空袋留余量",
+      "role": "base",
+      "url": "",
+      "grams": 50,
+      "qty": 1,
+      "bundle": false,
+      "uid": "30ad5254-5942-4d38-8a5a-0ac8559eee3b",
+      "source": "模拟",
+      "zone": "随行"
+    },
+    {
+      "type": "water",
+      "name": "初始水量",
+      "brand": "",
+      "model": "2,000 mL，仅作重量演算",
+      "role": "water",
+      "url": "",
+      "grams": 2000,
+      "qty": 1,
+      "bundle": false,
+      "uid": "ce904834-cc51-45b3-b5fd-ee033c061bfa",
+      "source": "模拟",
+      "zone": "随行"
+    },
+    {
+      "type": "food",
+      "name": "午餐",
+      "brand": "",
+      "model": "即食卷饼 2 份合计",
+      "role": "food",
+      "url": "",
+      "grams": 260,
+      "qty": 1,
+      "bundle": false,
+      "uid": "d161c597-27d6-4416-829a-7fca1c8cbd95",
+      "source": "模拟",
+      "zone": "随行"
+    },
+    {
+      "type": "food",
+      "name": "行进补给",
+      "brand": "",
+      "model": "坚果、果干和能量棒合计",
+      "role": "food",
+      "url": "",
+      "grams": 190,
+      "qty": 1,
+      "bundle": false,
+      "uid": "43f46d09-84e5-4249-8c06-54a0ef0ac9df",
+      "source": "模拟",
+      "zone": "随行"
+    },
+    {
+      "type": "reserve",
+      "name": "备用餐",
+      "brand": "",
+      "model": "独立免煮备用餐一份",
+      "role": "food",
+      "url": "",
+      "grams": 250,
+      "qty": 1,
+      "bundle": false,
+      "uid": "748612c1-8849-4d71-8169-d1a9ae5ff3cd",
+      "source": "模拟",
+      "zone": "随行"
+    },
+    {
+      "type": "wash",
+      "name": "洗漱袋",
+      "brand": "",
+      "model": "牙刷、牙膏、毛巾、洗漱用品",
+      "role": "base",
+      "url": "",
+      "grams": 225,
+      "qty": 1,
+      "bundle": false,
+      "uid": "f7817bc9-bae3-4962-9fbc-9adf310320e5",
+      "source": "模拟",
+      "zone": "寄存"
+    },
+    {
+      "type": "sleepwear",
+      "name": "睡衣",
+      "brand": "",
+      "model": "干燥长袖睡衣套装",
+      "role": "base",
+      "url": "",
+      "grams": 346,
+      "qty": 1,
+      "bundle": false,
+      "uid": "6b00d390-967d-4fd8-98fd-d3c36c9daa5c",
+      "source": "模拟",
+      "zone": "寄存"
+    },
+    {
+      "type": "other",
+      "name": "换洗内衣",
+      "brand": "",
+      "model": "速干内衣 M",
+      "role": "base",
+      "url": "",
+      "grams": 75,
+      "qty": 3,
+      "bundle": false,
+      "uid": "97e34ffd-c0c3-476a-9330-6b6fe56feed6",
+      "source": "模拟",
+      "zone": "寄存"
+    },
+    {
+      "type": "socks",
+      "name": "换洗袜 · 双",
+      "brand": "",
+      "model": "长途换洗中筒袜",
+      "role": "base",
+      "url": "",
+      "grams": 55,
+      "qty": 2,
+      "bundle": false,
+      "uid": "2faa3d2b-b517-4407-8f20-43105d86f241",
+      "source": "模拟",
+      "zone": "寄存"
+    },
+    {
+      "type": "other",
+      "name": "换洗裤",
+      "brand": "",
+      "model": "轻便长裤 M",
+      "role": "base",
+      "url": "",
+      "grams": 320,
+      "qty": 1,
+      "bundle": false,
+      "uid": "a4fed397-c2b9-44d3-8f3b-21f911dbfc69",
+      "source": "模拟",
+      "zone": "寄存"
+    },
+    {
+      "type": "other",
+      "name": "充电器",
+      "brand": "",
+      "model": "USB-C 双口 35 W",
+      "role": "base",
+      "url": "",
+      "grams": 90,
+      "qty": 1,
+      "bundle": false,
+      "uid": "bb0bee3d-a402-4d35-9ae6-ec97b312a330",
+      "source": "模拟",
+      "zone": "寄存"
+    },
+    {
+      "type": "other",
+      "name": "寄存袋",
+      "brand": "",
+      "model": "可上锁行李袋 12 L",
+      "role": "base",
+      "url": "",
+      "grams": 68,
+      "qty": 1,
+      "bundle": false,
+      "uid": "ba67e0eb-b86e-4eb5-a733-b25f07ae8fc2",
+      "source": "模拟",
+      "zone": "寄存"
+    },
+    {
+      "type": "other",
+      "name": "洗衣包",
+      "brand": "",
+      "model": "旅行洗衣片、晾衣绳和夹子",
+      "role": "base",
+      "url": "",
+      "grams": 42,
+      "qty": 1,
+      "bundle": false,
+      "uid": "fe3467dd-db5e-487f-98c1-7fa7e70f9b47",
+      "source": "模拟",
+      "zone": "寄存"
+    }
+  ]
+}
