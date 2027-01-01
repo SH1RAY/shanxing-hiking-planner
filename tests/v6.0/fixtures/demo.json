@@ -490,6 +490,7 @@
         "roundtrip": true,
         "localStart": true,
         "localEnd": true,
+        "outboundMove": 180,
         "returnMove": 165,
         "returnStop": 25,
         "alternateTerrain": "冰雪",

@@ -153,6 +153,52 @@ def test(skill,base,work):
     write(work/'split.json',state)
     a,h,_=build('split',work/'split.json',profile)
     ok('三人不能整除时按分向上备款',[a['budget']['withReserve'],a['budget']['balance'],'预计超出 ¥0.01' in h],[33.34,-0.01,True])
+    # 对比终点与折返点。清空文案和旧联络表，让用时本身决定能否通过。
+    def segment(tag, minutes=0, leg='回程', **changes):
+        state=read(original)
+        trip=state['days'][4]
+        trip['hike'].update(timeline='',exit='')
+        trip['hike'].update(changes)
+        if minutes:
+            trip['photos'][1].update(minutes=minutes,leg=leg,included=False)
+        state['emergency']={}
+        state['gates']=dict.fromkeys(state['gates'],'已核')
+        path=work/(tag+'.json')
+        write(path,state)
+        check,page,_=build(tag,path,profile)
+        return check['days'][4]['time'],page,check
+
+    t,page,a=segment('early',25,start='09:05')
+    ok('提前五分钟仍赶不上折返，整段停用',
+       [t['slack'],t['blocked'],bool(a['blocked'])],[0,True,True])
+    ok('去程到达与折返时限、余量和联合最晚起步',
+       [t[k] for k in ('turnArrival','turn','turnSlack','effectiveSlack','effectiveLatest')],
+       [760,745,-15,-15,530])
+    ok('报告可读出到点、折返和冲突分钟',
+       all(x in page for x in ('12:40','12:25','缺 15 分钟')),True)
+    t,_,_=segment('normal')
+    ok('原案受去程限制，全天上界不直接作为建议',
+       [t[k] for k in ('slack','turnSlack','effectiveLatest','effectiveSlack','blocked')],
+       [20,5,555,5,False])
+    t,_,_=segment('edge',5)
+    ok('恰好到折返线，保留整段机动且无额外余量',
+       [t['turnSlack'],t['effectiveSlack'],t['blocked']],[0,0,False])
+    t,_,_=segment('outbound',6,'去程')
+    ok('去程加拍延迟到点，全日尚有余量仍拦截',
+       [t['slack'],t['turnArrival'],t['turn'],t['turnSlack'],t['blocked']],[14,771,770,-1,True])
+    t,_,_=segment('shuttle',arrive='08:55',approach=25)
+    ok('到站整备后实际起步偏晚，按接驳核对折返',
+       [t['start'],t['slack'],t['turnSlack'],t['blocked']],[560,10,-5,True])
+    t,_,a=segment('unknown',outboundMove=None)
+    ok('去程未知时保留折返时限，不从保守回程猜出到点',
+       [t['turn'],t['turnArrival'],t['effectiveLatest'],t['effectiveSlack'],bool(a['issues'])],
+       [770,None,None,None,True])
+    t,_,a=segment('snow',terrain='冰雪')
+    ok('冰雪场景撤销原配速及去程判定',
+       [t['move'],t['turnArrival'],t['effectiveLatest'],bool(a['blocked'])],[None,None,None,True])
+    t,_,_=segment('short-outbound',outboundMove=150,returnMove=165)
+    ok('当全日时间约束较紧时仍按更早上限',
+       [t['slack'],t['turnSlack'],t['effectiveLatest'],t['effectiveSlack']],[20,35,570,20])
     return passed
 
 if __name__=='__main__':
