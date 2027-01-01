@@ -2,6 +2,12 @@
 
 [版本对照](../README.md) · [Skill](../../skills/v6.0/backpack-planner/SKILL.md) · [Markdown PE](../../prompts/v6.0.md) · [原版 PE](../../prompts/original/v6.0.txt)
 
+## 上海往返雨崩 7 天 · 2027 年 1 月 1 日复测
+
+**[在线体验雨崩七日计划](https://sh1ray.github.io/shanxing-hiking-planner/)**　·　[查看 13 页 PDF](https://sh1ray.github.io/shanxing-hiking-planner/plan.pdf)　·　[查看 1 月 1 日复测记录](2027-01-01/)
+
+核查版把第 5 天改为休整，保留[折返试算](https://sh1ray.github.io/shanxing-hiking-planner/#s5)供课堂演示。要对照上一次的天气和行程，请查看[原样复测版](https://sh1ray.github.io/shanxing-hiking-planner/replay.html)。
+
 ## 不知道去程要走多久，能确定最晚几点出发吗？
 
 [优化前答卷](answer.md) · [首轮题目](case.md) · [优化后答卷](answer-new.md) · [第二轮输入](follow-up.md) · [第二轮答卷](answer-follow-up.md) · [脚本结果](actual.json)
@@ -16,7 +22,7 @@
 
 在[上一版的题目](../v5.0/question.txt)中加入团队费用口径、带图机位、App 和新手提示。[扩展输入](fixtures/demo.json)保留原来的 60 分钟停留，包含 5 分钟拍摄。“回程额外停留拍照25分钟”在原计划之外单独计算，全天停留从 60 分钟增加到 85 分钟。
 
-[七日计划 PDF](yubeng.pdf) · [离线网页](yubeng.html) · [核算明细](check.json) · [固定输入](fixtures/) · [回归结果](results.json) · [浏览器测试](ui.json) · [手册测试](manual.txt)
+[七日计划 PDF](yubeng.pdf) · [在线查看原样复测](https://sh1ray.github.io/shanxing-hiking-planner/replay.html) · [核算明细](check.json) · [固定输入](fixtures/) · [回归结果](results.json) · [浏览器测试](ui.json) · [手册测试](manual.txt)
 
 [下载离线交互示例](https://raw.githubusercontent.com/SH1RAY/shanxing-hiking-planner/main/tests/v6.0/demo.zip)，解压后打开 yubeng.html，进入 D5，在「能按时往回走吗？」里拖动滑块，看看回程多停留拍照或晚出发会有什么影响。恢复原值后可继续测试临时费用和装备勾选。个人履历和装备均为模拟数据。演示按 2026 年 12 月 31 日的数据进行，不能用作现场通行依据。
 

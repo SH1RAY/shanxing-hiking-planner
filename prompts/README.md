@@ -4,6 +4,8 @@
 
 [阅读 V6.0 提示词](v6.0.md)　·　[复制 Markdown 原文](https://raw.githubusercontent.com/SH1RAY/shanxing-hiking-planner/main/prompts/v6.0.md)　·　[三版测试报告](../tests/)　·　[配套 Skill](../skills/)
 
+**[在线体验雨崩七日计划](https://sh1ray.github.io/shanxing-hiking-planner/)**　·　[查看 13 页 PDF](https://sh1ray.github.io/shanxing-hiking-planner/plan.pdf)　·　[查看 1 月 1 日复测记录](../tests/v6.0/2027-01-01/)
+
 ## 先看一次错误如何修正
 
 **回程额外停留拍照25分钟，提前5分钟出发够吗？**
@@ -18,7 +20,7 @@
 
 ## 复制后怎么测
 
-打开上方 Markdown 原文，复制全部内容。将「本次输入」里的占位文字替换为[首轮题目](../tests/v6.0/case.md)。等模型答完，再发[第二轮补充条件](../tests/v6.0/follow-up.md)。检验第一轮是否保留未知项，第二轮是否根据新增信息重算。
+在线行程由 V6.0 Skill 生成。要单独测试提示词，请打开上方 Markdown 原文，复制全部内容。将「本次输入」里的占位文字替换为[首轮题目](../tests/v6.0/case.md)。等模型答完，再发[第二轮补充条件](../tests/v6.0/follow-up.md)。检验第一轮是否保留未知项，第二轮是否根据新增信息重算。
 
 ## 各版独立 PE
 
