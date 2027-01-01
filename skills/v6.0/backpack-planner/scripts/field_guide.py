@@ -119,7 +119,7 @@ def photography(plan,result):
                 minutes=0,included=True,skip='没有核实安全站位或没有停留时间就跳过。'))
         else:
             return []
-    blocks=[dict(kind='note',text='只在允许停留的安全处拍摄。图示用于构图，不能证明现场开放或精确站位。先让行，赶车、风雪或接近折返线时跳过。'+plan.get('photoNote',''))]
+    blocks=[dict(kind='note',text='只在允许停留的安全处拍摄。图示用于构图，不能证明现场开放或精确站位。先给行人让路。赶车、遇到风雪或快到最晚折返时间时，就放弃拍照。'+plan.get('photoNote',''))]
     for i,sp in enumerate(all_spots,1):
         blocks.append(dict(kind='photo',item=sp,index=i))
     return blocks

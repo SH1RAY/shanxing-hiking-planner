@@ -72,11 +72,12 @@ tr:nth-child(even) td{background:#f1f6f2}
 .trial-head h3{margin:0}
 .trial-head button{padding:5px 11px;font-size:13px}
 .trial-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:4px 36px;margin:10px 0 4px;font-size:14px}
-.trial-fields b{color:var(--mid)}
+.trial-fields label{justify-content:flex-start}
+.trial-fields b{color:var(--mid);white-space:nowrap}
 .trial-fields input{width:100%;min-width:0;height:30px;margin:0;accent-color:var(--mid);cursor:pointer}
 .turn-trial output{display:block;padding:9px 12px;background:var(--cream);border-left:4px solid var(--mid);font-size:14px}
 .turn-trial output strong{font-size:15px;color:var(--deep)}
-.turn-trial output span{display:block;word-break:keep-all;text-wrap:balance}
+.turn-trial output span{display:block;text-wrap:pretty}
 .turn-trial.overdue output{border-color:#c16339;background:#fff0de}
 .turn-trial.overdue strong{color:#8d3517}
 .turn-trial .hint{margin-top:8px}

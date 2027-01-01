@@ -127,8 +127,8 @@ def test(skill,base,work):
     write(work/'shots.json',state)
     a,html,_=build('late-shot',work/'shots.json',profile)
     d=a['days'][4]
-    ok('回程加拍 25 分后改用备用方案',[d['time']['slack'],d['time']['turn'],d['withoutPhotos']['slack'],d['time']['blocked']],[-5,745,20,True])
-    ok('同步废止旧检查点、折返预案及留守人约定',[x in html for x in ['12:45 计划回转','提前到 12:20','12:45 争取报告回转','原联络时间表失效']],[False,False,False,True])
+    ok('回程额外停留拍照25分钟后，时间不够，改用备用方案',[d['time']['slack'],d['time']['turn'],d['withoutPhotos']['slack'],d['time']['blocked']],[-5,745,20,True])
+    ok('同步废止旧检查点、折返预案及留守人约定',[x in html for x in ['计划 12:45 开始往回走','最迟 12:20 就要往回走','计划 12:45 往回走时报告位置','原联络时间表失效']],[False,False,False,True])
     state=read(original)
     state['days'][4]['photos'][0]['minutes']=40
     write(work/'over.json',state)
@@ -169,35 +169,36 @@ def test(skill,base,work):
         return check['days'][4]['time'],page,check
 
     t,page,a=segment('early',25,start='09:05')
-    ok('提前五分钟仍赶不上折返，整段停用',
+    ok('提前5分钟出发仍不能按时折返，停用原计划',
        [t['slack'],t['blocked'],bool(a['blocked'])],[0,True,True])
-    ok('去程到达与折返时限、余量和联合最晚起步',
+    ok('核对预计折返时间、最晚折返时间、还剩多久和最晚出发时间',
        [t[k] for k in ('turnArrival','turn','turnSlack','effectiveSlack','effectiveLatest')],
        [760,745,-15,-15,530])
-    ok('报告可读出到点、折返和冲突分钟',
-       all(x in page for x in ('12:40','12:25','缺 15 分钟')),True)
+    ok('报告写明回程额外停留拍照25分钟后，为什么会晚15分钟',
+       page.count('回程额外停留拍照25分钟')>=2 and all(x in page for x in ('12:40','12:25','预计要晚 15 分钟折返')),True)
     t,_,_=segment('normal')
-    ok('原案受去程限制，全天上界不直接作为建议',
+    ok('原计划要按更早的折返要求倒推出发时间',
        [t[k] for k in ('slack','turnSlack','effectiveLatest','effectiveSlack','blocked')],
        [20,5,555,5,False])
     t,_,_=segment('edge',5)
-    ok('恰好到折返线，保留整段机动且无额外余量',
+    ok('刚好能按时折返，预留的应急时间没有减少',
        [t['turnSlack'],t['effectiveSlack'],t['blocked']],[0,0,False])
-    t,_,_=segment('outbound',6,'去程')
-    ok('去程加拍延迟到点，全日尚有余量仍拦截',
+    t,photo_page,_=segment('outbound',6,'去程')
+    assert '去程额外停留拍照6分钟' in photo_page
+    ok('去程额外停留拍照6分钟，全天时间够，但无法按时折返',
        [t['slack'],t['turnArrival'],t['turn'],t['turnSlack'],t['blocked']],[14,771,770,-1,True])
     t,_,_=segment('shuttle',arrive='08:55',approach=25)
-    ok('到站整备后实际起步偏晚，按接驳核对折返',
+    ok('接驳车到站后还要做准备，按实际出发时间重新判断能否按时折返',
        [t['start'],t['slack'],t['turnSlack'],t['blocked']],[560,10,-5,True])
     t,_,a=segment('unknown',outboundMove=None)
-    ok('去程未知时保留折返时限，不从保守回程猜出到点',
+    ok('去程用时未知时，只列最晚折返时间，不用回程用时猜到达时间',
        [t['turn'],t['turnArrival'],t['effectiveLatest'],t['effectiveSlack'],bool(a['issues'])],
        [770,None,None,None,True])
     t,_,a=segment('snow',terrain='冰雪')
     ok('冰雪场景撤销原配速及去程判定',
        [t['move'],t['turnArrival'],t['effectiveLatest'],bool(a['blocked'])],[None,None,None,True])
     t,_,_=segment('short-outbound',outboundMove=150,returnMove=165)
-    ok('当全日时间约束较紧时仍按更早上限',
+    ok('到终点的时间要求更严时，按它倒推最晚出发时间',
        [t['slack'],t['turnSlack'],t['effectiveLatest'],t['effectiveSlack']],[20,35,570,20])
     return passed
 

@@ -96,16 +96,22 @@ def _camera(sp, n):
 <g fill="#163f38" font-size="16" text-anchor="middle" font-weight="700"><text x="200" y="66">远处主体</text><text fill="#fff" x="340" y="275">前景引导</text></g></svg>'''
     title=_text(sp['title'])
     minutes=sp['minutes']
-    timing='已含在停留内' if sp.get('included') else '另计拍摄时间'
+    leg=_text(sp.get('leg',''))
+    if not minutes:
+        timing='不额外安排拍照时间'
+    elif sp.get('included'):
+        timing=f'{leg}拍照{minutes}分钟，已算在原定停留时间里'
+    else:
+        timing=f'{leg}额外停留拍照{minutes}分钟'
     if sp.get('status') in ('暂缓 · 仅供构图','原段不执行'):
-        timing='仅作假设'
+        timing='仅作假设，'+timing
     note=_text(sp['skip'])
     facts=[('站位',sp['stand']),('朝向',sp['face']),('拍法',sp['frame']),('光线',sp['light'])]
     lines=''.join(f'<div><dt>{k}</dt><dd>{_text(v)}</dd></div>' for k,v in facts)
     return f'''<figure class="viewpoint">
 <div class="framing"><button type="button" class="view-trigger" aria-label="放大查看{title}">{art}</button>
 <figcaption>{label} · {credit}</figcaption></div>
-<div class="view-copy"><div class="locator">D{sp['day']}　/　{_text(sp['status'])}　·　{minutes} 分钟，{timing}</div>
+<div class="view-copy"><div class="locator">D{sp['day']}　/　{_text(sp['status'])}　·　{timing}</div>
 <h3>{n:02}　{title}</h3><dl>{lines}</dl><p class="avoid">跳过条件　{note}</p></div></figure>'''
 
 
@@ -138,13 +144,13 @@ def _block(block, key):
         return f'''<div class="block turn-trial screen" data-start="{_text(block['start'])}"
         data-turn="{_text(block['turn'])}" data-ready="{_text(block['turnArrival'])}"
         data-slack="{_text(block['slack'])}" data-arrive="{_text(block['arrive'])}">
-        <div class="trial-head"><h3>折返试算</h3><button type="button" data-trial-reset>恢复原值</button></div>
+        <div class="trial-head"><h3>能按时往回走吗？</h3><button type="button" data-trial-reset>恢复原值</button></div>
         <div class="trial-fields">
-        <label>回程多停 <b>0 分钟</b><input type="range" min="0" max="60" step="1" value="0" data-trial="extra" autocomplete="off"></label>
-        <label>延迟起步 <b>0 分钟</b><input type="range" min="0" max="60" step="1" value="0" data-trial="delay" autocomplete="off"></label>
+        <label>回程额外停留拍照<b>0分钟</b><input type="range" min="0" max="60" step="1" value="0" data-trial="extra" autocomplete="off"></label>
+        <label>比原计划晚出发<b>0分钟</b><input type="range" min="0" max="60" step="1" value="0" data-trial="delay" autocomplete="off"></label>
         </div>
         <output aria-live="polite" aria-atomic="true"><strong></strong><span></span><span></span></output>
-        <p class="hint">只试算时间，保留原休息和机动。试算不解除暂缓，时间不足请缩短行程或取消加拍，不要赶路。</p>
+        <p class="hint">试算保留原定休息和应急时间，不会更改原计划或解除暂缓。时间不够就取消额外的拍照安排或缩短行程，不要赶路。</p>
         </div>'''
     elif kind == "budgetTry":
         cap = _text(block['cap'])

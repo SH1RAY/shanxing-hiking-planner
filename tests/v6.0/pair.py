@@ -52,13 +52,13 @@ def run(root, tag, extra, guide, *, outbound=None, start="09:10"):
     times = result["days"][4]["time"]
     costs = result["budget"]
     return {
-        "净走分钟": times["move"],
-        "到达": clock(times["arrive"]),
-        "机动后余量分钟": times["slack"],
-        "最晚折返": clock(times["turn"]),
-        "预计可回转": clock(times["turnArrival"]),
-        "折返余量分钟": times["turnSlack"],
-        "最晚起步上界": clock(times["effectiveLatest"]),
+        "步行用时（分钟）": times["move"],
+        "预计到达终点": clock(times["arrive"]),
+        "预留应急时间后全天还剩多少分钟（负数表示时间不够）": times["slack"],
+        "最晚折返时间": clock(times["turn"]),
+        "预计何时能往回走": clock(times["turnArrival"]),
+        "折返前还剩多少分钟（负数表示时间不够）": times["turnSlack"],
+        "同时满足两项时间要求的最晚出发时间": clock(times["effectiveLatest"]),
         "时间判定": "时间冲突" if times["blocked"] else (
             "分段待核" if times["effectiveSlack"] is None else "仅时间满足"
         ),
@@ -77,8 +77,8 @@ if __name__ == "__main__":
         before = run(Path(folder), "before", False, False)
         after = run(Path(folder), "after", True, True)
         results = {
-            "首轮 / 原案": before,
-            "首轮 / 加拍": after,
+            "首轮 / 原计划": before,
+            "首轮 / 回程额外停留拍照25分钟": after,
             "甲": run(Path(folder), "a", False, False, outbound=180),
             "乙": run(Path(folder), "b", True, True, outbound=180),
             "丙": run(Path(folder), "c", True, True, outbound=180, start="09:05"),

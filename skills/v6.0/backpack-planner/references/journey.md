@@ -57,7 +57,7 @@ python scripts/weather.py "原观景点" 2027-05-08 2027-05-10 --snapshot "工�
 {"km":10,"up":450,"down":450,"high":1300,"terrain":"普通山径","start":"08:00","limit":"16:00","stop":50,"reserve":60,"roundtrip":true,"outboundMove":165,"returnMove":150,"returnStop":20,"timeline":"核实沿途检查点与决策时间","exit":"写明实际退出点及条件","alternateTerrain":"冰雪","delay":30,"localStart":true,"localEnd":true}
 ```
 
-往返要把去程净走分钟写入 `outboundMove`，缺失填 null。不要只写在 timeline 里。stop 是全部停留，returnStop 是其中回程停留。回转前的休息和拍摄算在去程，回程净走 returnMove 使用保守值并注明加量。按[分段核算说明](mobility.md)检查两项余量，联络表与检查点必须使用重算后的时间。实际遇冰雪写实际地形，技术路段另设 technical 为 true，禁止从普通日段外推。缺乏同类履历时保留待定。经核实的团队耗时才填 manual。晚出发和寄存失败均重算，供比较的反事实不视为放行。
+往返时把去程步行用时（分钟）写入 `outboundMove`，缺失填 null。不要只写在 timeline 里。stop 是全部停留，returnStop 是其中回程停留。开始往回走之前的休息和拍照时间算在去程。回程步行用时 returnMove 取保守估计，写清比原估计多留了多少分钟。按[分段核算说明](mobility.md)分别检查能否按时折返和到达终点，联络表与检查点必须使用重算后的时间。实际遇冰雪写实际地形，技术路段另设 technical 为 true，禁止从普通日段外推。缺乏同类履历时保留待定。经核实的团队耗时才填 manual。晚出发和寄存失败均重算，用于比较的假设不代表可以出发。
 
 ## 验收并交付
 

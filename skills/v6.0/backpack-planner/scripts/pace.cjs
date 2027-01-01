@@ -122,11 +122,11 @@ function schedule({log=[],days=[],trip={},today}={}){
    }
    if(turn!==null&&turnArrival!==null){
     turnSlack=turn-turnArrival;
-    if(turnSlack<0)extra.push('预计到达折返点比最迟折返晚 '+(-turnSlack)+' 分钟，不能继续到原折返点。');
+    if(turnSlack<0)extra.push('按原计划要晚 '+(-turnSlack)+' 分钟才能往回走，请不要继续走到原定折返点。');
    }else if(turn!==null&&start!==null&&turn<=start){
-    extra.push('最迟折返已不晚于起步时间。');
+    extra.push('出发时就已到达或超过最晚折返时间。');
    }else if(!hold&&!unsuitable){
-    extra.push('往返分段时间待核，不能只按全天余量判断能否到折返点。');
+    extra.push('去程和回程各要多久还得核实。仅凭全天剩余时间，无法判断能否按时到达折返点。');
    }
   }
   const effectiveSlack=!roundtrip?slack:turnSlack===null?null:Math.min(slack,turnSlack);
@@ -135,7 +135,7 @@ function schedule({log=[],days=[],trip={},today}={}){
   const minimum=(move??0)+(isMin(d.stop)?d.stop:0)+(isMin(d.reserve)?d.reserve:0);
   const missedTurn=(turn!==null&&start!==null&&turn<=start)||(turnSlack!==null&&turnSlack<0);
   const blocked=missedTurn||(start??0)+minimum>(end??1439)||(start!==null&&start>=1440)||(end!==null&&end<=0)||(end!==null&&start!==null&&end<=start)||(latest!==null&&latest<0)||(budget!==null&&budget<=0)||(slack!==null&&slack<0);
-  if(blocked)extra.push('现有时限冲突。先改接驳、另择经核实的短段或改期，保留休息和机动。');
+  if(blocked)extra.push('时间不够。请调整接驳、改走已确认开放的短路线或改期，保留休息和应急时间。');
   return {day:n+1,hold,limitsHit,comp,start,end,binding:limits[0]?.[1]||null,move,budget,arrive,latest,slack,
    roundtrip,turn,turnArrival,turnSlack,segmentMismatch,effectiveLatest,effectiveSlack,blocked,extra}
  });

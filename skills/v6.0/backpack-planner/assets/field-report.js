@@ -75,7 +75,7 @@
 (() => {
   const pad = n => String(n).padStart(2, '0');
   const clock = m => m < 0 || m >= 1440 ? '跨日，需重排' : pad(Math.floor(m / 60)) + ':' + pad(m % 60);
-  const delta = m => (m < 0 ? '缺 ' : '余 ') + Math.abs(m) + ' 分钟';
+  const delta = m => m === 0 ? '刚好够用' : (m < 0 ? '还差' : '还剩') + Math.abs(m) + '分钟';
   for (const box of document.querySelectorAll('.turn-trial')) {
     const extra = box.querySelector('[data-trial="extra"]');
     const delay = box.querySelector('[data-trial="delay"]');
@@ -83,7 +83,7 @@
     const base = box.dataset;
     function update() {
       for (const field of [extra, delay]) {
-        const value = field.value + ' 分钟';
+        const value = field.value + '分钟';
         field.previousElementSibling.textContent = value;
         field.setAttribute('aria-valuetext', value);
       }
@@ -95,11 +95,12 @@
       const slack = turn - ready;
       const margin = Math.min(daily, slack);
       box.classList.toggle('overdue', margin < 0);
-      verdict.textContent = margin < 0 ? '超出时限，需调整行程' :
-        margin === 0 ? '刚好满足两项时限，没有额外余量' : '满足两项时限，较紧一项余 ' + margin + ' 分钟';
-      times.textContent = '起步 ' + clock(Number(base.start) + late) + ' · 预计可折返 ' + clock(ready)
-        + ' · 最迟折返 ' + clock(turn) + ' · 预计抵达 ' + clock(Number(base.arrive) + late + added);
-      margins.textContent = '全天' + delta(daily) + ' · 折返' + delta(slack);
+      verdict.textContent = margin < 0 ? '时间不够，需要调整行程。' :
+        margin === 0 ? '刚好能按时完成，不能再晚了。' : '两项时间要求都能满足。';
+      times.textContent = clock(Number(base.start) + late) + ' 出发，预计 ' + clock(ready)
+        + ' 能往回走，最迟必须在 ' + clock(turn) + ' 往回走。预计 ' + clock(Number(base.arrive) + late + added) + ' 到终点。';
+      margins.textContent = '全天时间' + delta(daily) + '，' + (slack === 0 ? '刚好按时折返' :
+        '预计比最晚折返时间' + (slack < 0 ? '晚' : '早') + Math.abs(slack) + '分钟') + '。';
     }
     box.addEventListener('input', update);
     box.querySelector('[data-trial-reset]').onclick = () => {

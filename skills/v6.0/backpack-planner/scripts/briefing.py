@@ -48,8 +48,16 @@ def margin(minutes):
     if minutes is None:
         return '待核'
     if minutes == 0:
-        return '无额外余量'
-    return ('余 ' if minutes > 0 else '缺 ') + str(abs(minutes)) + ' 分钟'
+        return '时间刚好够用'
+    return ('还剩 ' if minutes > 0 else '还差 ') + str(abs(minutes)) + ' 分钟'
+
+
+def turn_margin(minutes):
+    if minutes is None:
+        return '能否按时折返还需核实'
+    if minutes == 0:
+        return '刚好能按时折返'
+    return ('预计能提前 ' if minutes > 0 else '预计要晚 ') + str(abs(minutes)) + ' 分钟折返'
 
 
 def invalid_schedule(row):
@@ -61,31 +69,31 @@ def invalid_schedule(row):
 def timeblocks(h, r, logs):
     t=r['time']
     if invalid_schedule(r):
-        h={**h, 'exit':'原案停用，按备用安排重新核对。', 'timeline':'重排起步、检查点和联络时间后再决定是否出发。'}
+        h={**h, 'exit':'请先按备用安排重新核对时间。', 'timeline':'重新安排出发、途中检查和报平安的时间，再决定是否出发。'}
     c=t['comp']
-    normal=f"起步 {clock(t['start'])}，预计抵达 {clock(t['arrive'])}，时限 {clock(t['end'])}。"
+    normal=f"{clock(t['start'])} 出发，预计 {clock(t['arrive'])} 到终点，最迟须在 {clock(t['end'])} 到达。"
     if t['slack'] is not None:
-        normal+=f"净走 {t['move']} 分钟，停留 {h['stop']} 分钟，另留机动 {h['reserve']} 分钟。全天{margin(t['slack'])}。"
+        normal+=f"步行 {t['move']} 分钟，停留 {h['stop']} 分钟，另留 {h['reserve']} 分钟应急。全天{margin(t['slack'])}。"
     elif t['budget'] is not None:
-        normal+=f"可用净走时间 {t['budget']} 分钟。缺少有效估时，不能推算抵达。"
+        normal+=f"可用于步行的时间为 {t['budget']} 分钟。步行用时还不确定，暂时无法预计到达时间。"
     if t['roundtrip']:
         if t['turnSlack'] is None:
-            normal+='往返分段待核，不能确认最晚起步。'
+            normal+='往返各段的用时还需核实，无法确定最晚几点出发。'
         else:
-            normal+=f"折返{margin(t['turnSlack'])}。两项合看，最晚起步上界 {clock(t['effectiveLatest'])}。"
+            normal+=f"{turn_margin(t['turnSlack'])}。要同时按时折返和到达终点，最晚要在 {clock(t['effectiveLatest'])} 出发。"
     else:
-        normal+='最晚起步 '+clock(t['latest'])+'。'
+        normal+='最晚出发时间为 '+clock(t['latest'])+'。'
     warn=t['blocked'] or t['hold'] or t['limitsHit'] or t['segmentMismatch']
-    blocks=[table('徒步段预算','里程km 升m 降m 最高m 路面 计划峰值',[[h.get(k) for k in ('km','up','down','high','terrain')]+[kg(r['load'].get('峰值_g'))]]),
+    blocks=[table('这段路要走多远','里程km 爬升m 下降m 最高海拔m 路面 最大背重',[[h.get(k) for k in ('km','up','down','high','terrain')]+[kg(r['load'].get('峰值_g'))]]),
             text(normal,'时间试算','warn' if warn else 'note')]
     if t['roundtrip']:
-        line='回程时间或约束不全，最迟折返待核。'
+        line='还缺回程用时或到达时限，无法确定最迟几点往回走。'
         if t['turn'] is not None:
-            line=f"最迟 {clock(t['turn'])} 回转。保守回程 {h['returnMove']} 分钟，回程停留 {h['returnStop']} 分钟，机动 {h['reserve']} 分钟。"
+            line=f"最迟 {clock(t['turn'])} 必须往回走。回程按步行 {h['returnMove']} 分钟、停留 {h['returnStop']} 分钟估算，另留 {h['reserve']} 分钟应急。"
             if t['turnArrival'] is not None:
-                line=f"去程净走 {h['outboundMove']} 分钟，停留 {h['stop']-h['returnStop']} 分钟，预计 {clock(t['turnArrival'])} 可回转。"+line
+                line=f"去程步行 {h['outboundMove']} 分钟，停留 {h['stop']-h['returnStop']} 分钟，预计 {clock(t['turnArrival'])} 能往回走。"+line
             else:
-                line+='去程资料不全，无法确认能到原折返点。'
+                line+='缺少去程用时，无法确定能否按时到达折返点。'
         blocks.append(text(line+' '+h.get('exit',''),'何时折返'))
         if t['turnSlack'] is not None and not t['segmentMismatch']:
             blocks.append(dict(kind='turnTrial',**{key:t[key] for key in ('start','turn','turnArrival','slack','arrive')}))
@@ -99,11 +107,11 @@ def timeblocks(h, r, logs):
         verdict=v['reason']+'，排除' if 'reason' in v else '折算 '+str(v['minutes'])+' 分钟'
         rows.append(['下撤或未完成样本' if 'reason' in v else source.get('name','可比样本'),source.get('km'),source.get('up'),source.get('down'),source.get('load'),source.get('minutes'),verdict])
     if rows:
-        blocks.append(table('参照与排除的记录','履历 km 升m 降m kg 净走分 判断',rows))
+        blocks.append(table('哪些徒步记录可以参考','路线 里程km 爬升m 下降m 背重kg 步行用时（分钟） 判断',rows))
     flags=c['explain']+t['extra']
     if flags:
         blocks.append(text(' '.join(flags)))
-    cases=[['原条件',f"预计 {clock(t['arrive'])} 抵达，全天{margin(t['slack'])}。"+(f"折返{margin(t['turnSlack'])}。" if t['roundtrip'] else '')]]
+    cases=[['原条件',f"预计 {clock(t['arrive'])} 抵达，全天{margin(t['slack'])}。"+(f"{turn_margin(t['turnSlack'])}。" if t['roundtrip'] else '')]]
     if 'alternate' in r:
         alt=r['alternate']
         cases.append([h['alternateTerrain'],'不沿用原路面成绩。'+('停止自动估时，改用备用安排。' if alt['move'] is None else '净走 '+str(alt['move'])+' 分钟，预计 '+clock(alt['arrive'])+' 到达。')])
@@ -112,12 +120,12 @@ def timeblocks(h, r, logs):
         diff=t['slack']-delay
         result='全天'+margin(diff)+'。'
         if t['roundtrip']:
-            result+='折返'+margin(None if t['turnSlack'] is None else t['turnSlack']-delay)+'，最迟折返不顺延。'
+            result+=turn_margin(None if t['turnSlack'] is None else t['turnSlack']-delay)+'，最晚折返时间不变。'
         if diff<0 or (t['effectiveSlack'] is not None and t['effectiveSlack']<delay):
-            result+='放弃原全程。'
+            result+='请改走较短的路线或取消行程。'
         cases.append([f'晚出发 {delay} 分钟',result])
     if 'carry' in r:
-        cases.append(['无法寄存',describe(r['carry'])+'。重新比较后的预计到达为 '+clock(r['carryTime']['arrive'])+'。负重改变后另核分段用时，超限先调整计划。'])
+        cases.append(['无法寄存',describe(r['carry'])+'。预计到达时间改为 '+clock(r['carryTime']['arrive'])+'。背重变化后要重新估算各段用时，超出上限就先调整计划。'])
     blocks.append(group('cases','条件变化时如何调整',cases))
     return blocks
 
@@ -161,7 +169,7 @@ def prepare(p,r,profile):
     for i,(d,o) in enumerate(zip(days,r['days']),1):
         name=f"D{i}　{d['date']}　{d['route']}"
         if o['shoot']['count']:
-            name+=f"　·　可选拍摄 {o['shoot']['minutes']} 分" 
+            name+=f"　·　可选拍照时间 {o['shoot']['minutes']} 分钟"
         daily.extend([text(d.get('details'),name),text('食宿　'+(d['stay'] or '待核')+'。'+(d['meals'] or '待核')+'\n退出　'+(d['fallback'] or '待核'),'','note')])
         if d.get('links'):
             daily.append(group('links','',d['links']))
@@ -178,13 +186,19 @@ def prepare(p,r,profile):
         blocks=[text(d['fallback'],'若当天条件不满足','warn')]+timeblocks(h,row,profile['log'])
         shot=row['shoot']
         if shot['count']:
-            caption=f"共 {shot['minutes']} 分钟，原停留已含 {shot['minutes']-shot['extra']} 分钟，新增 {shot['extra']} 分钟。"
+            caption=f"原定停留时间里已包含 {shot['minutes']-shot['extra']} 分钟拍照时间。"
+            if shot['extra']:
+                for leg in ('去程','途中','回程'):
+                    minutes=sum(p['minutes'] for p in d['photos'] if p.get('access')!='关闭'
+                                and not p.get('included') and p.get('leg','去程')==leg)
+                    if minutes:
+                        caption+=f"{leg}额外停留拍照{minutes}分钟。"
             if 'withoutPhotos' in row:
                 base=row['withoutPhotos']
-                caption+='取消新增拍摄后预计 '+clock(base['arrive'])+' 到。'
+                caption+='取消额外的拍照安排后，预计 '+clock(base['arrive'])+' 到。'
                 if base['roundtrip']:
-                    caption+='最迟折返 '+clock(base['turn'])+'，折返'+margin(base['turnSlack'])+'。'
-            blocks.append(text(caption+'请保留休息和机动时间。','拍照留时'))
+                    caption+='最迟折返 '+clock(base['turn'])+'，'+turn_margin(base['turnSlack'])+'。'
+            blocks.append(text(caption+'请保留休息和应急时间。','拍照要留多久'))
         if row.get('kit'):
             blocks.append(table('当天独立清单，按此替代通用清单','分区 品名 型号 件数 单重g',[[g['zone'],g['name'],g['brand']+' '+g['model'],g['qty'],g['grams']] for g in row['kit']]))
         add(name,'D'+str(row['day']),blocks,'路线')
@@ -231,7 +245,7 @@ def prepare(p,r,profile):
     for key,val in emergency.items():
         if key!='紧急':
             if '留守' in key and any(invalid_schedule(o) for _,o in hikes):
-                sos.append(text('时限或行程条件变化，原联络时间表失效。重新核对起步、折返、返抵与逾时求助时间，发送给留守人后再出发。遇险立即求助。',key,'warn'))
+                sos.append(text('时限或行程条件变化，原联络时间表失效。请重新确认出发、折返、到达终点和超时求助的时间，发给留守人后再出发。遇险立即求助。',key,'warn'))
             else:
                 sos.append(text(val,key))
     sos.append(group('fields','随身联络卡，填写后打印',['留守人及电话','同伴及电话','过夜点与电话','向导及电话','本地救援值守','报案电话与保单号']))

@@ -2,23 +2,23 @@
 
 [版本对照](../README.md) · [Skill](../../skills/v6.0/backpack-planner/SKILL.md) · [Markdown PE](../../prompts/v6.0.md) · [原版 PE](../../prompts/original/v6.0.txt)
 
-## 缺少去程资料时，应该给出起步建议吗？
+## 不知道去程要走多久，能确定最晚几点出发吗？
 
-[优化前答卷](answer.md) · [首轮原题](case.md) · [优化后答卷](answer-new.md) · [第二轮输入](follow-up.md) · [第二轮答卷](answer-follow-up.md) · [脚本结果](actual.json)
+[优化前答卷](answer.md) · [首轮题目](case.md) · [优化后答卷](answer-new.md) · [第二轮输入](follow-up.md) · [第二轮答卷](answer-follow-up.md) · [脚本结果](actual.json)
 
-给定总用时与保守回程，仍无法推算实际去程。首轮只报已知时间。第二轮补齐去程后，只有原案在时间上满足要求。回程加拍 25 分钟会错过折返线 20 分钟，提前 5 分钟起步仍晚 15 分钟。
+只知道全程用时和保守估计的回程用时，无法推算去程要走多久。第一轮只列能算出的时间。第二轮补充了去程步行用时，只有原计划能按时折返并到达出口。若回程额外停留拍照25分钟，按原时间出发会晚 20 分钟折返。即使提前 5 分钟出发，仍会晚 15 分钟。
 
-![原案全天余 20 分钟，折返仅余 5 分钟。加拍后即使提前 5 分钟起步，仍晚 15 分钟。](margin.png)
+![原计划全天还剩20分钟，能提前5分钟折返。回程额外停留拍照25分钟，即使提前5分钟出发，仍要晚15分钟才能折返。](margin.png)
 
 [逐项复算与限制](../README.md) · [复测脚本](pair.py) · [48 项回归](results.json)
 
 ## 雨崩固定样本
 
-在[上一版的题目](../v5.0/question.txt)中加入团队费用口径、带图机位、App 和新手提示。[扩展输入](fixtures/demo.json)保留原来的 60 分钟停留，包含 5 分钟拍摄。另加 25 分钟回程拍摄的情形单独复算。
+在[上一版的题目](../v5.0/question.txt)中加入团队费用口径、带图机位、App 和新手提示。[扩展输入](fixtures/demo.json)保留原来的 60 分钟停留，包含 5 分钟拍摄。“回程额外停留拍照25分钟”在原计划之外单独计算，全天停留从 60 分钟增加到 85 分钟。
 
 [七日计划 PDF](yubeng.pdf) · [离线网页](yubeng.html) · [核算明细](check.json) · [固定输入](fixtures/) · [回归结果](results.json) · [浏览器测试](ui.json) · [手册测试](manual.txt)
 
-[下载离线交互示例](https://raw.githubusercontent.com/SH1RAY/shanxing-hiking-planner/main/tests/v6.0/demo.zip)，解压后打开 yubeng.html，进入 D5，拖动「折返试算」里的两个滑块。恢复原值后可继续测试临时费用和装备勾选。个人履历和装备均为模拟数据。演示按 2026 年 12 月 31 日的数据进行，不能用作现场通行依据。
+[下载离线交互示例](https://raw.githubusercontent.com/SH1RAY/shanxing-hiking-planner/main/tests/v6.0/demo.zip)，解压后打开 yubeng.html，进入 D5，在「能按时往回走吗？」里拖动滑块，看看回程多停留拍照或晚出发会有什么影响。恢复原值后可继续测试临时费用和装备勾选。个人履历和装备均为模拟数据。演示按 2026 年 12 月 31 日的数据进行，不能用作现场通行依据。
 
 ## 复现方法
 
