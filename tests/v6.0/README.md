@@ -2,13 +2,15 @@
 
 [版本对照](../README.md) · [Skill](../../skills/v6.0/backpack-planner/SKILL.md) · [Markdown PE](../../prompts/v6.0.md) · [原版 PE](../../prompts/original/v6.0.txt)
 
-## Markdown PE 和 Skill 同题复测
+## 缺少去程资料时，应该给出起步建议吗？
 
-[本次输入](case.md) · [独立 PE 答卷](answer.md) · [Skill 实测数值](actual.json) · [复测脚本](pair.py)
+[优化前答卷](answer.md) · [首轮原题](case.md) · [优化后答卷](answer-new.md) · [第二轮输入](follow-up.md) · [第二轮答卷](answer-follow-up.md) · [脚本结果](actual.json)
 
-两边都得到 16:05 抵达、缺 5 分钟机动、最迟 12:25 折返。两人已知费用合计 700 元，另备机动金后共 2700 元。向导未报价时保持总额待定。
+给定总用时与保守回程，仍无法推算实际去程。首轮只报已知时间。第二轮补齐去程后，只有原案在时间上满足要求。回程加拍 25 分钟会错过折返线 20 分钟，提前 5 分钟起步仍晚 15 分钟。
 
-**答卷复核**　PE 建议提前至 09:05 出发，只解决了全天时间差。没有去程分段用时，不能据此承诺能走到原定折返点。按固定样例去程 180 分钟加停留 35 分钟推算，届时会晚 15 分钟。完整讨论见[对比报告](../README.md)。
+![原案全天余 20 分钟，折返仅余 5 分钟。加拍后即使提前 5 分钟起步，仍晚 15 分钟。](margin.png)
+
+[逐项复算与限制](../README.md) · [复测脚本](pair.py) · [48 项回归](results.json)
 
 ## 雨崩固定样本
 
@@ -16,7 +18,7 @@
 
 [七日计划 PDF](yubeng.pdf) · [离线网页](yubeng.html) · [核算明细](check.json) · [固定输入](fixtures/) · [回归结果](results.json) · [浏览器测试](ui.json) · [手册测试](manual.txt)
 
-HTML 文件请下载后用浏览器打开。个人履历和装备均为模拟数据。演示按 2026 年 12 月 31 日的数据进行，不能用作现场通行依据。
+[下载离线交互示例](https://raw.githubusercontent.com/SH1RAY/shanxing-hiking-planner/main/tests/v6.0/demo.zip)，解压后打开 yubeng.html，进入 D5，拖动「折返试算」里的两个滑块。恢复原值后可继续测试临时费用和装备勾选。个人履历和装备均为模拟数据。演示按 2026 年 12 月 31 日的数据进行，不能用作现场通行依据。
 
 ## 复现方法
 

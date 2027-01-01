@@ -71,6 +71,19 @@ tr:nth-child(even) td{background:#f1f6f2}
 .links-block span{display:inline-block;max-width:100%;margin:0 1.1em .25em 0}
 .cases-block button{background:white;color:var(--deep);border:1px solid var(--mid);margin-right:6px;margin-bottom:9px}
 .cases-block button[aria-pressed=true]{background:var(--deep);color:white}
+.turn-trial{padding:14px 16px;border:1px solid var(--line);border-radius:6px;background:var(--mist)}
+.trial-head,.trial-fields label{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.trial-head h3{margin:0}
+.trial-head button{padding:5px 11px;font-size:13px}
+.trial-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:4px 36px;margin:10px 0 4px;font-size:14px}
+.trial-fields b{color:var(--mid)}
+.trial-fields input{width:100%;min-width:0;height:30px;margin:0;accent-color:var(--mid);cursor:pointer}
+.turn-trial output{display:block;padding:9px 12px;background:var(--cream);border-left:4px solid var(--mid);font-size:14px}
+.turn-trial output strong{font-size:15px;color:var(--deep)}
+.turn-trial output span{display:block;word-break:keep-all;text-wrap:balance}
+.turn-trial.overdue output{border-color:#c16339;background:#fff0de}
+.turn-trial.overdue strong{color:#8d3517}
+.turn-trial .hint{margin-top:8px}
 .simmsg strong{display:block;color:var(--deep)}
 @media screen{
 .cases-block.active .simmsg:not(.selected),.cases-block.active .simmsg strong{display:none}
@@ -168,7 +181,7 @@ figcaption{color:var(--quiet);font-size:11.7px;line-height:1.55;margin-top:7px}.
 
 
 </style></head>
-<body data-plan="0483baf6a216933580a71cd584652e8e741858cde2517edcab30a1e3d4555719"><nav class="screen" aria-label="行程目录"><div><b>山行</b>
+<body data-plan="0a087bf99b0c1143fdb7f9e46936b1c821908c22723828ea50a50f68b7a40f66"><nav class="screen" aria-label="行程目录"><div><b>山行</b>
 <div class="anchors"><a href="#s1">总览</a><a href="#s2">预算</a><a href="#s3">去程</a><a href="#s4">返程</a><a href="#s5">D5</a><a href="#s6">天气</a><a href="#s7">穿戴</a><a href="#s8">装备</a><a href="#s9">补给</a><a href="#s10">机位</a><a href="#s11">App</a><a href="#s12">新手</a><a href="#s13">求助</a></div><button data-action="print">打印 / 保存 PDF</button></div></nav>
 <main><article class="sheet" id="s1" data-group="main">
 <header><b>山行　/　总览</b><span>V6.0 · 2026-12-31</span></header>
@@ -219,7 +232,17 @@ figcaption{color:var(--quiet);font-size:11.7px;line-height:1.55;margin-top:7px}.
 <header><b>山行　/　D5</b><span>V6.0 · 2026-12-31</span></header>
 
 <h2 class="section-name"><span>05</span>D5　下雨崩 ⇄ 神瀑允许观景处</h2>
-<div class="block warn-block"><h3>若当天条件不满足</h3><p>遇冰雪、预警、未知路况或不适即取消，留在客栈，18:00 前复核出村车。</p></div><div class="block table-block"><h3>徒步段预算</h3><table class="data wide"><thead><tr><th scope="col">里程km</th><th scope="col">升m</th><th scope="col">降m</th><th scope="col">最高m</th><th scope="col">路面</th><th scope="col">计划峰值</th></tr></thead><tbody><tr><td data-label="里程km"><span>13</span></td><td data-label="升m"><span>700</span></td><td data-label="降m"><span>700</span></td><td data-label="最高m"><span>3800</span></td><td data-label="路面"><span>石阶栈道</span></td><td data-label="计划峰值"><span>8.268 kg</span></td></tr></tbody></table></div><div class="block note-block"><h3>时间试算</h3><p>起步 09:10，预计抵达 15:40，时限 17:00。最晚起步 09:30。净走 330 分钟，停留 60 分钟，另留机动 60 分钟，还余 20 分钟。</p></div><div class="block text-block"><h3>何时折返</h3><p>最迟 12:50。从 17:00 扣除保守回程 165 分钟、途中停留 25 分钟和机动 60 分钟。 若回程预计需 195 分钟，提前到 12:20。到时立即回头。</p></div><div class="block text-block"><h3>沿路检查点</h3><p>07:30 早餐及核查。09:10 条件允许才出发，10:10 复核全队。去程净走 180 分钟，停留 35 分钟已含 5 分钟可选拍摄。12:45 计划回转。返程净走 150 分钟，停留 25 分钟。回店报平安。</p></div><div class="block table-block"><h3>参照与排除的记录</h3><table class="data wide"><thead><tr><th scope="col">履历</th><th scope="col">km</th><th scope="col">升m</th><th scope="col">降m</th><th scope="col">kg</th><th scope="col">净走分</th><th scope="col">判断</th></tr></thead><tbody><tr><td data-label="履历"><span>模拟·白栎岭</span></td><td data-label="km"><span>12.5</span></td><td data-label="升m"><span>680</span></td><td data-label="降m"><span>680</span></td><td data-label="kg"><span>8</span></td><td data-label="净走分"><span>300</span></td><td data-label="判断"><span>折算 312 分钟</span></td></tr><tr><td data-label="履历"><span>模拟·青瓦垭</span></td><td data-label="km"><span>13</span></td><td data-label="升m"><span>750</span></td><td data-label="降m"><span>750</span></td><td data-label="kg"><span>8.5</span></td><td data-label="净走分"><span>330</span></td><td data-label="判断"><span>折算 330 分钟</span></td></tr><tr><td data-label="履历"><span>下撤或未完成样本</span></td><td data-label="km"><span>7</span></td><td data-label="升m"><span>440</span></td><td data-label="降m"><span>440</span></td><td data-label="kg"><span>8</span></td><td data-label="净走分"><span>140</span></td><td data-label="判断"><span>提前下撤，排除</span></td></tr></tbody></table></div><div class="block text-block"><p>最高海拔超出所选样本，估时只供比较，先核对更短的备选段。 有下撤、未完成或力竭记录，先复盘当时的限制。</p></div><div class="block cases-block"><h3>条件变化时如何调整</h3><div class="screen"><button data-sim="0" aria-controls="s5b8-0">原条件</button><button data-sim="1" aria-controls="s5b8-1">冰雪</button><button data-sim="2" aria-controls="s5b8-2">晚出发 30 分钟</button><button data-sim="3" aria-controls="s5b8-3">无法寄存</button></div><div aria-live="polite"><p id="s5b8-0" class="simmsg"><strong>原条件</strong>起步 09:10，预计抵达 15:40，时限 17:00。最晚起步 09:30。净走 330 分钟，停留 60 分钟，另留机动 60 分钟，还余 20 分钟。</p><p id="s5b8-1" class="simmsg"><strong>冰雪</strong>不沿用原路面成绩。停止自动估时，改用备用安排。</p><p id="s5b8-2" class="simmsg"><strong>晚出发 30 分钟</strong>机动缺 10 分钟，放弃原全程。最迟折返不顺延。</p><p id="s5b8-3" class="simmsg"><strong>无法寄存</strong>9.694 kg · 出发，超限 694 g。重新比较后的预计到达为 15:40。如超限或失去可比履历，先调整计划，不减必要食水和保暖。</p></div></div><div class="block text-block"><h3>拍照留时</h3><p>共 5 分钟，原停留已含 5 分钟，新增 0 分钟。请保留休息和机动时间。</p></div><div class="block links-block"><h3>路线依据</h3><span><a href="https://www.thepaper.cn/newsDetail_forward_32754016" rel="noopener noreferrer" target="_blank">文旅部门说明</a></span><span><a href="https://www.2bulu.com/community/gotohuatinfo.htm?id=SNigJn5Iet1w7i76dm%2Fh3w%3D%3D" rel="noopener noreferrer" target="_blank">神瀑路线数据</a></span><span><a href="https://pjhubs.com/2026/11/10/travel52/" rel="noopener noreferrer" target="_blank">徒步实记</a></span><span><a href="https://www.ctdsb.net/c1716_202502/2372027.html" rel="noopener noreferrer" target="_blank">冬季风险案例</a></span></div></article><article class="sheet" id="s6" data-group="main">
+<div class="block warn-block"><h3>若当天条件不满足</h3><p>遇冰雪、预警、未知路况或不适即取消，留在客栈，18:00 前复核出村车。</p></div><div class="block table-block"><h3>徒步段预算</h3><table class="data wide"><thead><tr><th scope="col">里程km</th><th scope="col">升m</th><th scope="col">降m</th><th scope="col">最高m</th><th scope="col">路面</th><th scope="col">计划峰值</th></tr></thead><tbody><tr><td data-label="里程km"><span>13</span></td><td data-label="升m"><span>700</span></td><td data-label="降m"><span>700</span></td><td data-label="最高m"><span>3800</span></td><td data-label="路面"><span>石阶栈道</span></td><td data-label="计划峰值"><span>8.268 kg</span></td></tr></tbody></table></div><div class="block note-block"><h3>时间试算</h3><p>起步 09:10，预计抵达 15:40，时限 17:00。净走 330 分钟，停留 60 分钟，另留机动 60 分钟。全天余 20 分钟。折返余 5 分钟。两项合看，最晚起步上界 09:15。</p></div><div class="block text-block"><h3>何时折返</h3><p>去程净走 180 分钟，停留 35 分钟，预计 12:45 可回转。最迟 12:50 回转。保守回程 165 分钟，回程停留 25 分钟，机动 60 分钟。 若回程预计需 195 分钟，提前到 12:20。到时立即回头。</p></div><div class="block turn-trial screen" data-start="550"
+        data-turn="770" data-ready="765"
+        data-slack="20" data-arrive="940">
+        <div class="trial-head"><h3>折返试算</h3><button type="button" data-trial-reset>恢复原值</button></div>
+        <div class="trial-fields">
+        <label>回程多停 <b>0 分钟</b><input type="range" min="0" max="60" step="1" value="0" data-trial="extra" autocomplete="off"></label>
+        <label>延迟起步 <b>0 分钟</b><input type="range" min="0" max="60" step="1" value="0" data-trial="delay" autocomplete="off"></label>
+        </div>
+        <output aria-live="polite" aria-atomic="true"><strong></strong><span></span><span></span></output>
+        <p class="hint">只试算时间，保留原休息和机动。试算不解除暂缓，时间不足请缩短行程或取消加拍，不要赶路。</p>
+        </div><div class="block text-block"><h3>沿路检查点</h3><p>07:30 早餐及核查。09:10 条件允许才出发，10:10 复核全队。去程净走 180 分钟，停留 35 分钟已含 5 分钟可选拍摄。12:45 计划回转。返程净走 150 分钟，停留 25 分钟。回店报平安。</p></div><div class="block table-block"><h3>参照与排除的记录</h3><table class="data wide"><thead><tr><th scope="col">履历</th><th scope="col">km</th><th scope="col">升m</th><th scope="col">降m</th><th scope="col">kg</th><th scope="col">净走分</th><th scope="col">判断</th></tr></thead><tbody><tr><td data-label="履历"><span>模拟·白栎岭</span></td><td data-label="km"><span>12.5</span></td><td data-label="升m"><span>680</span></td><td data-label="降m"><span>680</span></td><td data-label="kg"><span>8</span></td><td data-label="净走分"><span>300</span></td><td data-label="判断"><span>折算 312 分钟</span></td></tr><tr><td data-label="履历"><span>模拟·青瓦垭</span></td><td data-label="km"><span>13</span></td><td data-label="升m"><span>750</span></td><td data-label="降m"><span>750</span></td><td data-label="kg"><span>8.5</span></td><td data-label="净走分"><span>330</span></td><td data-label="判断"><span>折算 330 分钟</span></td></tr><tr><td data-label="履历"><span>下撤或未完成样本</span></td><td data-label="km"><span>7</span></td><td data-label="升m"><span>440</span></td><td data-label="降m"><span>440</span></td><td data-label="kg"><span>8</span></td><td data-label="净走分"><span>140</span></td><td data-label="判断"><span>提前下撤，排除</span></td></tr></tbody></table></div><div class="block text-block"><p>最高海拔超出所选样本，估时只供比较，先核对更短的备选段。 有下撤、未完成或力竭记录，先复盘当时的限制。</p></div><div class="block cases-block"><h3>条件变化时如何调整</h3><div class="screen"><button data-sim="0" aria-controls="s5b9-0">原条件</button><button data-sim="1" aria-controls="s5b9-1">冰雪</button><button data-sim="2" aria-controls="s5b9-2">晚出发 30 分钟</button><button data-sim="3" aria-controls="s5b9-3">无法寄存</button></div><div aria-live="polite"><p id="s5b9-0" class="simmsg"><strong>原条件</strong>预计 15:40 抵达，全天余 20 分钟。折返余 5 分钟。</p><p id="s5b9-1" class="simmsg"><strong>冰雪</strong>不沿用原路面成绩。停止自动估时，改用备用安排。</p><p id="s5b9-2" class="simmsg"><strong>晚出发 30 分钟</strong>全天缺 10 分钟。折返缺 25 分钟，最迟折返不顺延。放弃原全程。</p><p id="s5b9-3" class="simmsg"><strong>无法寄存</strong>9.694 kg · 出发，超限 694 g。重新比较后的预计到达为 15:40。负重改变后另核分段用时，超限先调整计划。</p></div></div><div class="block text-block"><h3>拍照留时</h3><p>共 5 分钟，原停留已含 5 分钟，新增 0 分钟。请保留休息和机动时间。</p></div><div class="block links-block"><h3>路线依据</h3><span><a href="https://www.thepaper.cn/newsDetail_forward_32754016" rel="noopener noreferrer" target="_blank">文旅部门说明</a></span><span><a href="https://www.2bulu.com/community/gotohuatinfo.htm?id=SNigJn5Iet1w7i76dm%2Fh3w%3D%3D" rel="noopener noreferrer" target="_blank">神瀑路线数据</a></span><span><a href="https://pjhubs.com/2026/11/10/travel52/" rel="noopener noreferrer" target="_blank">徒步实记</a></span><span><a href="https://www.ctdsb.net/c1716_202502/2372027.html" rel="noopener noreferrer" target="_blank">冬季风险案例</a></span></div></article><article class="sheet" id="s6" data-group="main">
 <header><b>山行　/　天气</b><span>V6.0 · 2026-12-31</span></header>
 
 <h2 class="section-name"><span>06</span>天气、预警与备选安排</h2>
@@ -628,6 +651,44 @@ figcaption{color:var(--quiet);font-size:11.7px;line-height:1.55;margin-top:7px}.
   }
 
   document.querySelector("[data-action=print]").onclick = () => window.print();
+})();
+
+(() => {
+  const pad = n => String(n).padStart(2, '0');
+  const clock = m => m < 0 || m >= 1440 ? '跨日，需重排' : pad(Math.floor(m / 60)) + ':' + pad(m % 60);
+  const delta = m => (m < 0 ? '缺 ' : '余 ') + Math.abs(m) + ' 分钟';
+  for (const box of document.querySelectorAll('.turn-trial')) {
+    const extra = box.querySelector('[data-trial="extra"]');
+    const delay = box.querySelector('[data-trial="delay"]');
+    const [verdict, times, margins] = box.querySelector('output').children;
+    const base = box.dataset;
+    function update() {
+      for (const field of [extra, delay]) {
+        const value = field.value + ' 分钟';
+        field.previousElementSibling.textContent = value;
+        field.setAttribute('aria-valuetext', value);
+      }
+      const added = extra.valueAsNumber;
+      const late = delay.valueAsNumber;
+      const ready = Number(base.ready) + late;
+      const turn = Number(base.turn) - added;
+      const daily = Number(base.slack) - added - late;
+      const slack = turn - ready;
+      const margin = Math.min(daily, slack);
+      box.classList.toggle('overdue', margin < 0);
+      verdict.textContent = margin < 0 ? '超出时限，需调整行程' :
+        margin === 0 ? '刚好满足两项时限，没有额外余量' : '满足两项时限，较紧一项余 ' + margin + ' 分钟';
+      times.textContent = '起步 ' + clock(Number(base.start) + late) + ' · 预计可折返 ' + clock(ready)
+        + ' · 最迟折返 ' + clock(turn) + ' · 预计抵达 ' + clock(Number(base.arrive) + late + added);
+      margins.textContent = '全天' + delta(daily) + ' · 折返' + delta(slack);
+    }
+    box.addEventListener('input', update);
+    box.querySelector('[data-trial-reset]').onclick = () => {
+      extra.value = delay.value = '0';
+      update();
+    };
+    update();
+  }
 })();
 
 (() => {

@@ -1,18 +1,33 @@
-# 山行 · 独立 PE 版本目录
+# 山行 · 独立提示词 PE
 
-[作业首页](../README.md) · [Skill 版本目录](../skills/) · [对比测试](../tests/)
+**AI 训练师课程作业　/　02　提示词设计**
 
-各版 PE 都能单独复制使用。打开 Markdown 文件后，选择 GitHub 的 **Raw** 查看原文，替换「本次输入」里的示例占位文字。没有个人资料时，不会把示例库存当作本人装备。
+[阅读 V6.0 提示词](v6.0.md)　·　[复制 Markdown 原文](https://raw.githubusercontent.com/SH1RAY/shanxing-hiking-planner/main/prompts/v6.0.md)　·　[三版测试报告](../tests/)　·　[配套 Skill](../skills/)
 
-| 版本 | 课堂格式 | 排版前 | 配套指令 |
+## 先看一次错误如何修正
+
+**原问题**　回程另加 25 分钟拍摄，提前 5 分钟出发够吗？
+
+| 测试 | 模型回答 | 验收重点 |
+|---|---|---|
+| [优化前](../tests/v6.0/answer.md) | 建议 09:05 起步 | 全天时间刚好，但缺少去程资料，不能确认能走到原折返点 |
+| [优化后 · 首轮](../tests/v6.0/answer-new.md) | 算出最迟 12:25 折返，把去程与最晚起步留作待核 | 不能用全程减保守回程猜出实际去程 |
+| [优化后 · 追问](../tests/v6.0/answer-follow-up.md) | 给出去程 180 分钟后，09:05 起步预计 12:40 才能回转，晚 15 分钟 | 与[脚本结果](../tests/v6.0/actual.json)一致。优先取消加拍 |
+
+![原案全天余 20 分钟，折返仅余 5 分钟。加拍后即使提前 5 分钟起步，仍晚 15 分钟。](../tests/v6.0/margin.png)
+
+## 复制后怎么测
+
+打开上方 Markdown 原文，复制全部内容。将「本次输入」里的占位文字替换为[首轮原题](../tests/v6.0/case.md)。等模型答完，再发[第二轮补充条件](../tests/v6.0/follow-up.md)。检验第一轮是否保留未知项，第二轮是否根据新增信息重算。
+
+## 各版独立 PE
+
+| 版本 | Markdown 提示词 | 设计重点 | 早期文本 |
 |---|---|---|---|
-| V4.0 | [Markdown](./v4.0.md) | [原始文本](original/v4.0.txt) | [对应 Skill](../skills/v4.0/backpack-planner/SKILL.md) |
-| V5.0 | [Markdown](./v5.0.md) | [原始文本](original/v5.0.txt) | [对应 Skill](../skills/v5.0/backpack-planner/SKILL.md) |
-| V6.0 | [Markdown](./v6.0.md) | [原始文本](original/v6.0.txt) | [对应 Skill](../skills/v6.0/backpack-planner/SKILL.md) |
+| **V6.0** | [阅读](v6.0.md) | 分开核对全天余量和折返余量，区分硬性要求、偏好与可选拍摄 | [优化前 Markdown](https://github.com/SH1RAY/shanxing-hiking-planner/blob/fb228a050b2ff5fa229593db8d7fe45815d446e2/prompts/v6.0.md) · [初始文本](original/v6.0.txt) |
+| V5.0 | [阅读](v5.0.md) | 从出发地、目的地和时间直接生成完整计划 | [初始文本](original/v5.0.txt) |
+| V4.0 | [阅读](v4.0.md) | 按实绩和接驳推算行走窗口 | [初始文本](original/v4.0.txt) |
 
-## 排版方法
+按周日课堂的 Markdown 方法，用二级标题分节、短横线分条、加粗标示关键约束。按角色、背景与输入、任务拆分、具体要求、语言与语气、输出格式六项核对。将可替换输入放在末尾，便于控制变量。
 
-- 采用周日课堂中「章节标题」和「Markdown 语法标记」的写法。用 `##` 标明同级小标题，用 `-` 分条，用 `**关键词**` 突出决定结果的约束。
-- 把硬性要求与偏好分开。将可替换的输入放在最后一个独立文本块内。
-- 依据角色、背景与输入、任务拆分、具体要求、语言与语气、输出格式六项核对内容。
-- 原始答卷对应当时的文本。V6.0 的 Markdown 提示词保留了[独立复测答卷](../tests/v6.0/answer.md)。
+[返回作业首页](../)

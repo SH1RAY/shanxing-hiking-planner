@@ -458,9 +458,15 @@
         "arrive": 940,
         "latest": 570,
         "slack": 20,
+        "roundtrip": true,
+        "turn": 770,
+        "turnArrival": 765,
+        "turnSlack": 5,
+        "segmentMismatch": false,
+        "effectiveLatest": 555,
+        "effectiveSlack": 5,
         "blocked": false,
-        "extra": [],
-        "turn": 770
+        "extra": []
       },
       "timing": {
         "stop": 60,
@@ -497,12 +503,18 @@
         "arrive": null,
         "latest": null,
         "slack": null,
+        "roundtrip": true,
+        "turn": null,
+        "turnArrival": null,
+        "turnSlack": null,
+        "segmentMismatch": false,
+        "effectiveLatest": null,
+        "effectiveSlack": null,
         "blocked": false,
         "extra": [
           "净走时间待核，尚不能与自设上限比较。",
           "缺可比实绩，可填独立核实的净行走分钟。"
-        ],
-        "turn": null
+        ]
       },
       "carry": {
         "最高储水量_ml": 2000,
@@ -612,9 +624,17 @@
         "arrive": 940,
         "latest": 570,
         "slack": 20,
+        "roundtrip": true,
+        "turn": null,
+        "turnArrival": null,
+        "turnSlack": null,
+        "segmentMismatch": false,
+        "effectiveLatest": null,
+        "effectiveSlack": null,
         "blocked": false,
-        "extra": [],
-        "turn": 770
+        "extra": [
+          "往返分段时间待核，不能只按全天余量判断能否到折返点。"
+        ]
       }
     },
     {
