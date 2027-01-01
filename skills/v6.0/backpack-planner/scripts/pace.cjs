@@ -70,7 +70,7 @@ function schedule({log=[],days=[],trip={},today}={}){
  const exit=outbound!==null&&isMin(trip.transfer)?outbound-trip.transfer:null;
  const results=days.map((d,n)=>{
   if(!d||typeof d!=='object')throw Error('日段格式不正确');
-  const comp=compare(log,d,Number.isInteger(d.stage) && d.stage>0 ? d.stage : n+1,now);
+  const comp=compare(log,d.technical?{...d,terrain:'其他'}:d,Number.isInteger(d.stage) && d.stage>0 ? d.stage : n+1,now);
   const first=n===0,last=n===days.length-1;
   const opening=clock(d.start),close=clock(d.limit),extra=[];
   const sources=[[opening,'计划起步'],[first?ready:null,'去程接驳']].filter(a=>a[0]!==null).sort((a,b)=>b[0]-a[0]);
@@ -78,7 +78,8 @@ function schedule({log=[],days=[],trip={},today}={}){
   const start=sources[0]?.[0]??null,end=limits[0]?.[0]??null;
   const override=isMin(d.manual,1)?d.manual:null;
   const hold=trip.condition==='尚未恢复或不适';
-  const move=hold?null:override===null?comp.high:Math.max(override,comp.high??0);
+  const unsuitable=d.technical||d.terrain==='冰雪'||d.terrain==='其他';
+  const move=hold||unsuitable?null:override===null?comp.high:Math.max(override,comp.high??0);
   const limitsHit=[];
   if(trip.condition==='近期训练减少')extra.push('近期训练减少，优先找更短、能提前结束的日段，复核实测耗时。');
   if(hold)extra.push('当前状态尚未恢复或不适，先暂停计划，不沿用历史配速。');
@@ -102,11 +103,41 @@ function schedule({log=[],days=[],trip={},today}={}){
   const arrive=start!==null&&move!==null&&isMin(d.stop)?start+move+d.stop:null;
   const latest=end!==null&&move!==null&&overhead!==null?end-overhead-move:null;
   const slack=budget!==null&&move!==null?budget-move:null;
+  const roundtrip=d.roundtrip??(has(d,'returnMove')||has(d,'outboundMove'));
+  let turn=null,turnArrival=null,turnSlack=null,segmentMismatch=false;
+  if(roundtrip){
+   if(has(d,'outboundMove')&&(!isMin(d.outboundMove,1)||(move!==null&&d.outboundMove>=move)))
+    throw Error('去程净走分钟必须为正整数且小于全程净走分钟');
+   if(isMin(d.stop)&&d.returnStop>d.stop)
+    throw Error('回程停留不能超过全天停留');
+   if(move!==null&&isMin(d.outboundMove,1)&&isMin(d.returnMove,1)&&d.outboundMove+d.returnMove<move){
+    segmentMismatch=true;
+    extra.push('去程与保守回程合计少于全程净走，分段时长需复核。');
+   }
+   if(move!==null&&isMin(d.returnStop)){
+    if(close!==null&&isMin(d.returnMove,1)&&isMin(d.reserve))
+     turn=end-d.returnMove-d.returnStop-d.reserve;
+    if(start!==null&&isMin(d.outboundMove,1)&&isMin(d.stop))
+     turnArrival=start+d.outboundMove+(d.stop-d.returnStop);
+   }
+   if(turn!==null&&turnArrival!==null){
+    turnSlack=turn-turnArrival;
+    if(turnSlack<0)extra.push('预计到达折返点比最迟折返晚 '+(-turnSlack)+' 分钟，不能继续到原折返点。');
+   }else if(turn!==null&&start!==null&&turn<=start){
+    extra.push('最迟折返已不晚于起步时间。');
+   }else if(!hold&&!unsuitable){
+    extra.push('往返分段时间待核，不能只按全天余量判断能否到折返点。');
+   }
+  }
+  const effectiveSlack=!roundtrip?slack:turnSlack===null?null:Math.min(slack,turnSlack);
+  const effectiveLatest=!roundtrip?latest:effectiveSlack===null?null:start+effectiveSlack;
   // Unknown parts are omitted only to prove a lower bound on duration.
   const minimum=(move??0)+(isMin(d.stop)?d.stop:0)+(isMin(d.reserve)?d.reserve:0);
-  const blocked=(start??0)+minimum>(end??1439)||(start!==null&&start>=1440)||(end!==null&&end<=0)||(end!==null&&start!==null&&end<=start)||(latest!==null&&latest<0)||(budget!==null&&budget<=0)||(slack!==null&&slack<0);
+  const missedTurn=(turn!==null&&start!==null&&turn<=start)||(turnSlack!==null&&turnSlack<0);
+  const blocked=missedTurn||(start??0)+minimum>(end??1439)||(start!==null&&start>=1440)||(end!==null&&end<=0)||(end!==null&&start!==null&&end<=start)||(latest!==null&&latest<0)||(budget!==null&&budget<=0)||(slack!==null&&slack<0);
   if(blocked)extra.push('现有时限冲突。先改接驳、另择经核实的短段或改期，保留休息和机动。');
-  return {day:n+1,hold,limitsHit,comp,start,end,binding:limits[0]?.[1]||null,move,budget,arrive,latest,slack,blocked,extra}
+  return {day:n+1,hold,limitsHit,comp,start,end,binding:limits[0]?.[1]||null,move,budget,arrive,latest,slack,
+   roundtrip,turn,turnArrival,turnSlack,segmentMismatch,effectiveLatest,effectiveSlack,blocked,extra}
  });
  return {ready,exit,results}
 }

@@ -21,6 +21,25 @@ const {chromium}=require('playwright'), path=require('path'), fs=require('fs'), 
    }
    await p.locator('.entry input').first().fill('临时联系电话');await p.reload();
    assert.equal(await p.locator('.entry input').first().inputValue(),'');
+   const panel=p.locator('.turn-trial');
+   const extra=panel.locator('[data-trial="extra"]'), delay=panel.locator('[data-trial="delay"]');
+   const read=()=>panel.locator('output').textContent();
+   assert.match(await read(),/全天余 20 分钟.*折返余 5 分钟/);
+   await extra.fill('5');
+   assert.match(await read(),/没有额外余量/);
+   await extra.fill('10');
+   assert.match(await read(),/超出时限.*全天余 10 分钟.*折返缺 5 分钟/);
+   await extra.fill('25');
+   assert.match(await read(),/最迟折返 12:25.*全天缺 5 分钟.*折返缺 20 分钟/);
+   await delay.fill('5');
+   const timeTrial=await read();
+   assert.match(timeTrial,/起步 09:15.*12:50.*12:25.*全天缺 10 分钟.*折返缺 25 分钟/);
+   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+   await panel.locator('[data-trial-reset]').click();
+   assert.match(await read(),/全天余 20 分钟.*折返余 5 分钟/);
+   await p.emulateMedia({media:'print'});
+   assert.equal(await panel.isVisible(),false);
+   await p.emulateMedia({media:'screen'});
    const pictures=p.locator('.view-trigger img');
    assert.equal(await pictures.count(),3);await p.waitForFunction(()=>[...document.querySelectorAll('.view-trigger img')].every(el=>el.naturalWidth>0));
    for(const viewer of await p.locator('.view-trigger').all()){
@@ -37,7 +56,7 @@ const {chromium}=require('playwright'), path=require('path'), fs=require('fs'), 
    assert.match(trial,/7,419.*超出 ¥419/);
    const ids=await p.locator('.sheet').evaluateAll(ls=>ls.filter(l=>l.querySelector('.extra-cost,.viewpoint,.app-guide,.learn-item')).map(l=>l.id));
    assert.deepEqual(ids,['s2','s10','s11','s12']);
-   assert.deepEqual(errors,[]);result.push({width,checks:55,mass:8268,scenarios:4,images:3,apps:3,tips:16,trial,errors});
+   assert.deepEqual(errors,[]);result.push({width,checks:55,mass:8268,scenarios:4,images:3,apps:3,tips:16,timeTrial,trial,errors});
    if(width===390)await p.screenshot({path:path.join(path.dirname(path.resolve(process.argv[2])),'mobile5.png')});
    await p.close();
   }

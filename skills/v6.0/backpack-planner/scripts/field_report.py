@@ -134,6 +134,18 @@ def _block(block, key):
     items = block.get("items", [])
     if kind in ("text", "warn", "note"):
         body = f'<p>{_text(block["text"])}</p>'
+    elif kind == "turnTrial":
+        return f'''<div class="block turn-trial screen" data-start="{_text(block['start'])}"
+        data-turn="{_text(block['turn'])}" data-ready="{_text(block['turnArrival'])}"
+        data-slack="{_text(block['slack'])}" data-arrive="{_text(block['arrive'])}">
+        <div class="trial-head"><h3>折返试算</h3><button type="button" data-trial-reset>恢复原值</button></div>
+        <div class="trial-fields">
+        <label>回程多停 <b>0 分钟</b><input type="range" min="0" max="60" step="1" value="0" data-trial="extra" autocomplete="off"></label>
+        <label>延迟起步 <b>0 分钟</b><input type="range" min="0" max="60" step="1" value="0" data-trial="delay" autocomplete="off"></label>
+        </div>
+        <output aria-live="polite" aria-atomic="true"><strong></strong><span></span><span></span></output>
+        <p class="hint">只试算时间，保留原休息和机动。试算不解除暂缓，时间不足请缩短行程或取消加拍，不要赶路。</p>
+        </div>'''
     elif kind == "budgetTry":
         cap = _text(block['cap'])
         body = f"""<div class="extra-cost screen" data-currency="{_text(block['currency'])}" data-base="{_text(block['base'])}" data-people="{_text(block['people'])}" data-complete="{int(block['complete'])}">

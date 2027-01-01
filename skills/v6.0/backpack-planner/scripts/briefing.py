@@ -44,29 +44,55 @@ def describe(load):
     return msg
 
 
+def margin(minutes):
+    if minutes is None:
+        return '待核'
+    if minutes == 0:
+        return '无额外余量'
+    return ('余 ' if minutes > 0 else '缺 ') + str(abs(minutes)) + ' 分钟'
+
+
+def invalid_schedule(row):
+    t=row['time']
+    return (row['shoot']['extra'] or t['blocked'] or t['hold'] or t['limitsHit']
+            or t['segmentMismatch'] or t['start'] is None or t['move'] is None)
+
+
 def timeblocks(h, r, logs):
     t=r['time']
-    if r['shoot']['extra']:
-        h={**h, 'exit':'新增拍摄后，原折返预案待重排。重核前不执行。', 'timeline':'请按新停留时长重新核对沿途检查点和报平安时间，或取消新增拍摄。'}
+    if invalid_schedule(r):
+        h={**h, 'exit':'原案停用，按备用安排重新核对。', 'timeline':'重排起步、检查点和联络时间后再决定是否出发。'}
     c=t['comp']
-    normal='起步 '+clock(t['start'])+'，预计抵达 '+clock(t['arrive'])+'，时限 '+clock(t['end'])+'。最晚起步 '+clock(t['latest'])+'。'
+    normal=f"起步 {clock(t['start'])}，预计抵达 {clock(t['arrive'])}，时限 {clock(t['end'])}。"
     if t['slack'] is not None:
-        normal+=f"净走 {t['move']} 分钟，停留 {h['stop']} 分钟，另留机动 {h['reserve']} 分钟，"+('还余 ' if t['slack']>=0 else '缺 ')+str(abs(t['slack']))+' 分钟。'
+        normal+=f"净走 {t['move']} 分钟，停留 {h['stop']} 分钟，另留机动 {h['reserve']} 分钟。全天{margin(t['slack'])}。"
     elif t['budget'] is not None:
         normal+=f"可用净走时间 {t['budget']} 分钟。缺少有效估时，不能推算抵达。"
+    if t['roundtrip']:
+        if t['turnSlack'] is None:
+            normal+='往返分段待核，不能确认最晚起步。'
+        else:
+            normal+=f"折返{margin(t['turnSlack'])}。两项合看，最晚起步上界 {clock(t['effectiveLatest'])}。"
+    else:
+        normal+='最晚起步 '+clock(t['latest'])+'。'
+    warn=t['blocked'] or t['hold'] or t['limitsHit'] or t['segmentMismatch']
     blocks=[table('徒步段预算','里程km 升m 降m 最高m 路面 计划峰值',[[h.get(k) for k in ('km','up','down','high','terrain')]+[kg(r['load'].get('峰值_g'))]]),
-            text(normal,'时间试算','warn' if t['blocked'] or t['hold'] or t['limitsHit'] else 'note')]
-    if h.get('roundtrip') or t['turn'] is not None:
-        line='缺少可靠回程时间，最晚折返待核。不能用起步时限代替。'
+            text(normal,'时间试算','warn' if warn else 'note')]
+    if t['roundtrip']:
+        line='回程时间或约束不全，最迟折返待核。'
         if t['turn'] is not None:
-            line=f"最迟 {clock(t['turn'])}。从 {clock(t['end'])} 扣除保守回程 {h['returnMove']} 分钟、途中停留 {h['returnStop']} 分钟和机动 {h['reserve']} 分钟。"
-            if t['blocked'] or t['hold']:
-                line='时间冲突或状态不适，原案停用。'+line
+            line=f"最迟 {clock(t['turn'])} 回转。保守回程 {h['returnMove']} 分钟，回程停留 {h['returnStop']} 分钟，机动 {h['reserve']} 分钟。"
+            if t['turnArrival'] is not None:
+                line=f"去程净走 {h['outboundMove']} 分钟，停留 {h['stop']-h['returnStop']} 分钟，预计 {clock(t['turnArrival'])} 可回转。"+line
+            else:
+                line+='去程资料不全，无法确认能到原折返点。'
         blocks.append(text(line+' '+h.get('exit',''),'何时折返'))
+        if t['turnSlack'] is not None and not t['segmentMismatch']:
+            blocks.append(dict(kind='turnTrial',**{key:t[key] for key in ('start','turn','turnArrival','slack','arrive')}))
     elif h.get('exit'):
         blocks.append(text(h['exit'],'撤离条件'))
     if h.get('timeline'):
-        blocks.append(text(h['timeline'],'沿路检查点'))
+        blocks.append(text(h['timeline'],'沿路检查点' if t['effectiveSlack'] is not None else '沿路检查点待复核'))
     rows=[]
     for v in c['samples']+c['risks']:
         source=logs[v['idx']]
@@ -77,16 +103,21 @@ def timeblocks(h, r, logs):
     flags=c['explain']+t['extra']
     if flags:
         blocks.append(text(' '.join(flags)))
-    cases=[['原条件',normal]]
+    cases=[['原条件',f"预计 {clock(t['arrive'])} 抵达，全天{margin(t['slack'])}。"+(f"折返{margin(t['turnSlack'])}。" if t['roundtrip'] else '')]]
     if 'alternate' in r:
         alt=r['alternate']
         cases.append([h['alternateTerrain'],'不沿用原路面成绩。'+('停止自动估时，改用备用安排。' if alt['move'] is None else '净走 '+str(alt['move'])+' 分钟，预计 '+clock(alt['arrive'])+' 到达。')])
     if t['slack'] is not None:
         delay=h.get('delay',30)
         diff=t['slack']-delay
-        cases.append([f'晚出发 {delay} 分钟',('机动缺 '+str(-diff)+' 分钟，放弃原全程。' if diff<0 else f'扣除机动后余 {diff} 分钟。')+'最迟折返不顺延。'])
+        result='全天'+margin(diff)+'。'
+        if t['roundtrip']:
+            result+='折返'+margin(None if t['turnSlack'] is None else t['turnSlack']-delay)+'，最迟折返不顺延。'
+        if diff<0 or (t['effectiveSlack'] is not None and t['effectiveSlack']<delay):
+            result+='放弃原全程。'
+        cases.append([f'晚出发 {delay} 分钟',result])
     if 'carry' in r:
-        cases.append(['无法寄存',describe(r['carry'])+'。重新比较后的预计到达为 '+clock(r['carryTime']['arrive'])+'。如超限或失去可比履历，先调整计划，不减必要食水和保暖。'])
+        cases.append(['无法寄存',describe(r['carry'])+'。重新比较后的预计到达为 '+clock(r['carryTime']['arrive'])+'。负重改变后另核分段用时，超限先调整计划。'])
     blocks.append(group('cases','条件变化时如何调整',cases))
     return blocks
 
@@ -150,7 +181,9 @@ def prepare(p,r,profile):
             caption=f"共 {shot['minutes']} 分钟，原停留已含 {shot['minutes']-shot['extra']} 分钟，新增 {shot['extra']} 分钟。"
             if 'withoutPhotos' in row:
                 base=row['withoutPhotos']
-                caption+='取消新增拍摄后预计 '+clock(base['arrive'])+' 到，最晚折返 '+clock(base['turn'])+'。'
+                caption+='取消新增拍摄后预计 '+clock(base['arrive'])+' 到。'
+                if base['roundtrip']:
+                    caption+='最迟折返 '+clock(base['turn'])+'，折返'+margin(base['turnSlack'])+'。'
             blocks.append(text(caption+'请保留休息和机动时间。','拍照留时'))
         if row.get('kit'):
             blocks.append(table('当天独立清单，按此替代通用清单','分区 品名 型号 件数 单重g',[[g['zone'],g['name'],g['brand']+' '+g['model'],g['qty'],g['grams']] for g in row['kit']]))
@@ -197,8 +230,8 @@ def prepare(p,r,profile):
     sos=[text(emergency.get('紧急','请核实所在地报警、救援与医疗急救渠道。'),'遇险优先求助','warn')]
     for key,val in emergency.items():
         if key!='紧急':
-            if '留守' in key and any(o['shoot']['extra'] for _,o in hikes):
-                sos.append(text('新增拍摄导致原联络时间表失效。重新核对起步、折返、返抵与逾时求助时间，发送给留守人后再出发。遇险立即求助。',key,'warn'))
+            if '留守' in key and any(invalid_schedule(o) for _,o in hikes):
+                sos.append(text('时限或行程条件变化，原联络时间表失效。重新核对起步、折返、返抵与逾时求助时间，发送给留守人后再出发。遇险立即求助。',key,'warn'))
             else:
                 sos.append(text(val,key))
     sos.append(group('fields','随身联络卡，填写后打印',['留守人及电话','同伴及电话','过夜点与电话','向导及电话','本地救援值守','报案电话与保单号']))

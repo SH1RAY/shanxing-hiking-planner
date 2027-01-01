@@ -54,10 +54,10 @@ python scripts/weather.py "原观景点" 2027-05-08 2027-05-10 --snapshot "工�
 - hike 为 null 表示转场或休整，若为徒步则填[日段字段](mobility.md)。脚本按实际选物计算背重并套用履历，忽略手填 load。明确出发点和终点无需接驳时，分别令 localStart、localEnd 为 true。需要接驳时用 arrive 和 approach、depart 和 transfer。可用以下形状，所有数字须按当日重填。
 
 ```json
-{"km":10,"up":450,"down":450,"high":1300,"terrain":"普通山径","start":"08:00","limit":"16:00","stop":50,"reserve":60,"roundtrip":true,"returnMove":150,"returnStop":20,"timeline":"核实沿途检查点与决策时间","exit":"写明实际退出点及条件","alternateTerrain":"冰雪","delay":30,"localStart":true,"localEnd":true}
+{"km":10,"up":450,"down":450,"high":1300,"terrain":"普通山径","start":"08:00","limit":"16:00","stop":50,"reserve":60,"roundtrip":true,"outboundMove":165,"returnMove":150,"returnStop":20,"timeline":"核实沿途检查点与决策时间","exit":"写明实际退出点及条件","alternateTerrain":"冰雪","delay":30,"localStart":true,"localEnd":true}
 ```
 
-往返须按剩余回程净走 returnMove、停留 returnStop 和机动 reserve 倒推折返线。来回分配应与总时长一致，标明保守加量。实际遇冰雪写实际地形，技术路段另设 technical 为 true，禁止从普通日段外推。缺乏同类履历时保留待定。经核实的团队耗时才填 manual。晚出发和寄存失败均重算，供比较的反事实不视为放行。
+往返要把去程净走分钟写入 `outboundMove`，缺失填 null。不要只写在 timeline 里。stop 是全部停留，returnStop 是其中回程停留。回转前的休息和拍摄算在去程，回程净走 returnMove 使用保守值并注明加量。按[分段核算说明](mobility.md)检查两项余量，联络表与检查点必须使用重算后的时间。实际遇冰雪写实际地形，技术路段另设 technical 为 true，禁止从普通日段外推。缺乏同类履历时保留待定。经核实的团队耗时才填 manual。晚出发和寄存失败均重算，供比较的反事实不视为放行。
 
 ## 验收并交付
 

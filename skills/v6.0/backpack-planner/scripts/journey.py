@@ -200,8 +200,6 @@ def weigh(items, opts, day, carry=False):
 
 def pace(hike, log, opts, weight, day, checked):
     obj = dict(hike, load=weight/1000 if weight is not None else None, stage=day)
-    if obj.get('terrain') in ('冰雪','其他') or obj.get('technical'):
-        obj.update(terrain='冰雪' if obj.get('terrain')=='冰雪' else '其他', manual=None)
     travel = {k:opts[k] for k in ('maxKm','maxUp','maxMove','condition') if k in opts}
     travel.update({k:obj[k] for k in ('arrive','approach','depart','transfer') if k in obj})
     data = dict(today=checked,log=log,trip=travel,days=[obj])
@@ -213,16 +211,6 @@ def pace(hike, log, opts, weight, day, checked):
     row['extra'] = [s for s in row['extra'] if not (
         (s.startswith('首日抵达') and hike.get('localStart') is True)
         or (s.startswith('返程时限') and hike.get('localEnd') is True))]
-    row['turn']=None
-    if row['hold']:
-        row['extra'].append('当前状态不采用折返试算。')
-    if (row['end'] is not None and row['move'] is not None and not any('缺当日' in x for x in row['extra'])
-        and all(type(obj.get(k)) is int and obj[k]>=0 for k in ('returnMove','returnStop','reserve')) and obj['returnMove']>0):
-        turn = row['end']-obj['returnMove']-obj['returnStop']-obj['reserve']
-        row['turn']=turn
-        if row['start'] is not None and turn<=row['start']:
-            row['blocked']=True
-            row['extra'].append('最迟折返点已不晚于起步时间。')
     return row
 
 
@@ -305,20 +293,25 @@ def compute(plan, profile, replay=False):
                 if hike.get('timeline') or hike.get('exit') or any('留守' in k for k in plan['emergency']):
                     blocked.append(name+' 新增拍摄，重排检查点与联络时间后再执行')
                 result['withoutPhotos']=pace(d['hike'],history,opts,load.get('峰值_g'),stage,checked)
-            if normal['slack'] is not None and normal['slack']<0:
+            if normal['blocked']:
                 issues.append(name+' 时间不足，先取消拍摄再复算')
         if normal['blocked'] or normal['hold'] or normal['limitsHit'] or hike.get('terrain')=='冰雪' or hike.get('technical'):
             blocked.append(name+' 本段暂缓，采用备用安排')
         if normal['move'] is not None and not normal['comp']['samples']:
             issues.append(name+' 采用独立核实时长，非个人配速')
-        if normal['slack'] is None or any('缺当日' in s for s in normal['extra']) or (hike.get('roundtrip') and normal['turn'] is None) or any('接驳待核' in s for s in normal['extra']):
+        if normal['slack'] is None or any('缺当日' in s or '接驳待核' in s for s in normal['extra']):
             issues.append(name+' 时间或接驳待核')
+        if normal['roundtrip'] and normal['turnSlack'] is None:
+            issues.append(name+' 往返分段时长或折返条件待核')
+        if normal['segmentMismatch']:
+            issues.append(name+' 分段与全程净走时长需复核')
+        changed=dict(hike,roundtrip=normal['roundtrip'],manual=None,outboundMove=None,returnMove=None)
         if hike.get('alternateTerrain') and hike.get('terrain') not in ('冰雪','其他') and not hike.get('technical'):
-            result['alternate']=pace(dict(hike,terrain=hike['alternateTerrain']),history,opts,load.get('峰值_g'),stage,checked)
+            result['alternate']=pace(dict(changed,terrain=hike['alternateTerrain']),history,opts,load.get('峰值_g'),stage,checked)
         if any(j['zone']=='寄存' for j in use) and not d.get('carryStored'):
             alt=weigh(use,opts,d,True)
             result['carry']=alt
-            result['carryTime']=pace(hike,history,opts,alt.get('峰值_g'),stage,checked)
+            result['carryTime']=pace(changed,history,opts,alt.get('峰值_g'),stage,checked)
     if not any('time' in row for row in outcomes):
         issues.append('没有已排定的徒步段')
     return dict(version='6.0',budget=budget,simulated=profile['simulated'],replay=replay,options=opts,

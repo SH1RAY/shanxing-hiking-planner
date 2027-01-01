@@ -17,12 +17,15 @@ def read(path):
 
 
 def clock(minutes):
+    if minutes is None:
+        return None
     return f"{minutes // 60:02}:{minutes % 60:02}"
 
 
-def run(root, tag, extra, guide):
+def run(root, tag, extra, guide, *, outbound=None, start="09:10"):
     plan = read(DATA / "demo.json")
     day = plan["days"][4]
+    day["hike"].update(outboundMove=outbound, start=start, timeline="", exit="")
     for d in plan["days"]:
         for spot in d.get("photos", []):
             spot.pop("file", None)
@@ -53,6 +56,12 @@ def run(root, tag, extra, guide):
         "到达": clock(times["arrive"]),
         "机动后余量分钟": times["slack"],
         "最晚折返": clock(times["turn"]),
+        "预计可回转": clock(times["turnArrival"]),
+        "折返余量分钟": times["turnSlack"],
+        "最晚起步上界": clock(times["effectiveLatest"]),
+        "时间判定": "时间冲突" if times["blocked"] else (
+            "分段待核" if times["effectiveSlack"] is None else "仅时间满足"
+        ),
         "旧联络表失效提示": "原联络时间表失效" in (dest / "plan.html").read_text("utf8"),
         "全队已知支出": costs["knownGroup"],
         "人均已知支出": costs["knownPerPerson"],
@@ -67,6 +76,12 @@ if __name__ == "__main__":
     with TemporaryDirectory() as folder:
         before = run(Path(folder), "before", False, False)
         after = run(Path(folder), "after", True, True)
-    print(json.dumps({"原案及原预算": before, "加拍及待询价向导": after},
-                     indent=2, ensure_ascii=False))
+        results = {
+            "首轮 / 原案": before,
+            "首轮 / 加拍": after,
+            "甲": run(Path(folder), "a", False, False, outbound=180),
+            "乙": run(Path(folder), "b", True, True, outbound=180),
+            "丙": run(Path(folder), "c", True, True, outbound=180, start="09:05"),
+        }
+    print(json.dumps(results, indent=2, ensure_ascii=False))
 
